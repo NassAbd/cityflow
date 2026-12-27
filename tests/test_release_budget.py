@@ -5,41 +5,45 @@ import pytest
 from src import budget
 
 
-def test_new_checkout_starts_with_own_allowance(tmp_path, monkeypatch):
+def test_two_keys_only_has_no_global_cap(tmp_path, monkeypatch):
     monkeypatch.setattr(budget, "LEDGER", tmp_path / "budget.sqlite3")
-    monkeypatch.setenv("CITYFLOW_MAX_CALLS", "12")
-    assert budget.reserve("nebius") == {"calls": 12, "tokens": 200000, "usd": 0.04}
-    assert budget.reserve("tavily") == {"credits": 6}
+    for name in (
+        "CITYFLOW_MAX_USD",
+        "CITYFLOW_MAX_CALLS",
+        "CITYFLOW_MAX_TOKENS",
+        "CITYFLOW_MAX_TAVILY",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    assert budget.reserve("nebius") == {}
+    for _ in range(32):
+        budget.reserve("nebius", tokens=3, units=5)
+        budget.reserve("tavily", web=True)
     with sqlite3.connect(budget.LEDGER) as db:
-        assert db.execute("SELECT SUM(spent) FROM budget").fetchone() == (0,)
-    monkeypatch.delenv("CITYFLOW_MAX_CALLS")
-    assert budget.reserve("nebius")["calls"] == 12
+        assert dict(db.execute("SELECT metric,spent FROM budget")) == {
+            "calls": 32,
+            "tokens": 96,
+            "usd": 160,
+            "credits": 32,
+        }
 
 
-def test_existing_ledger_requires_explicit_renewal(tmp_path, monkeypatch):
+def test_old_registries_keep_spend_and_use_current_configuration(tmp_path, monkeypatch):
     monkeypatch.setattr(budget, "LEDGER", tmp_path / "budget.sqlite3")
     with sqlite3.connect(budget.LEDGER) as db:
         db.execute(
-            "CREATE TABLE budget(metric TEXT PRIMARY KEY, spent INTEGER, ceiling INTEGER)"
+            "CREATE TABLE budget(metric TEXT PRIMARY KEY, spent INTEGER NOT NULL, ceiling INTEGER NOT NULL)"
         )
-        db.execute("INSERT INTO budget VALUES('calls',245,245)")
-    monkeypatch.setenv("CITYFLOW_MAX_CALLS", "275")
-    assert budget.reserve("nebius")["calls"] == 0
-    budget.raise_ceiling("calls", 245, 275)
-    assert budget.reserve("nebius")["calls"] == 30
+        db.executemany(
+            "INSERT INTO budget VALUES(?,?,?)",
+            [("calls", 245, 245), ("usd", 1053386, 1500000)],
+        )
+    monkeypatch.setenv("CITYFLOW_MAX_USD", "0.15")
+    assert budget.reserve("nebius") == {"usd": 0.0446614}
+    budget.reserve("nebius", tokens=1, units=1)
+    monkeypatch.setenv("CITYFLOW_MAX_USD", "0.1053387")
     with pytest.raises(budget.Blocked):
-        budget.raise_ceiling("calls", 245, 275)
+        budget.reserve("nebius", tokens=1, units=1)
     with sqlite3.connect(budget.LEDGER) as db:
         assert db.execute(
             "SELECT spent FROM budget WHERE metric='calls'"
-        ).fetchone() == (245,)
-
-
-def test_grant_window_does_not_move_with_reservations(tmp_path, monkeypatch):
-    monkeypatch.setattr(budget, "LEDGER", tmp_path / "budget.sqlite3")
-    grant = budget.attested_grant("first-session", 100)
-    budget.reserve("nebius", tokens=20, units=80, grant=grant)
-    assert budget.attested_grant("first-session", 100) == 100
-    with pytest.raises(budget.Blocked):
-        budget.reserve("nebius", tokens=12, units=22, grant=grant)
-    assert budget.attested_grant("new-attestation", 12) == 92
+        ).fetchone() == (246,)

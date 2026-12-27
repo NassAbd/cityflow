@@ -3,7 +3,6 @@
 import json
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime, timedelta
 
 import httpx
 import pytest
@@ -55,14 +54,14 @@ def offline(tmp_path, monkeypatch):
 
 @pytest.fixture
 def configured(offline, monkeypatch):
-    now = datetime.now(UTC)
     for k, v in {
         "NEBIUS_API_KEY": "synthetic-key",
-        "NEBIUS_GRANT_ONLY": "1",
-        "NEBIUS_CHECKED_AT": now.isoformat(),
-        "NEBIUS_GRANT_EXPIRES": (now + timedelta(days=1)).isoformat(),
-        "NEBIUS_GRANT_USD": "1",
         "TAVILY_API_KEY": "synthetic-key",
+        "CITYFLOW_MAX_USD": "0.15",
+        "CITYFLOW_MAX_CALLS": "245",
+        "CITYFLOW_MAX_TOKENS": "1400000",
+        "CITYFLOW_MAX_TAVILY": "30",
+        "CITYFLOW_TAVILY_FREE_ONLY": "1",
     }.items():
         monkeypatch.setenv(k, v)
     return offline
@@ -108,22 +107,23 @@ def test_local_status_never_contacts_providers(configured):
     assert "synthetic-key" not in json.dumps(status)
 
 
-@pytest.mark.parametrize(
-    ("name", "value"),
-    [
-        ("NEBIUS_GRANT_ONLY", "0"),
-        ("NEBIUS_GRANT_USD", "0"),
-        ("NEBIUS_CHECKED_AT", "2020-01-01T10:00:00+00:00"),
-        ("NEBIUS_GRANT_EXPIRES", "2020-01-01T10:00:00+00:00"),
-        ("NEBIUS_INPUT_USD_PER_M", "0.15"),
-        ("NEBIUS_OUTPUT_USD_PER_M", "NaN"),
-    ],
-)
-def test_bad_grant_blocks_before_catalog(configured, monkeypatch, name, value):
-    monkeypatch.setenv(name, value)
-    with pytest.raises(Blocked):
-        configured.chat(PROMPT)
-    assert configured.usage["calls"] == 0
+def test_only_keys_allow_generation_search_and_extraction(offline, monkeypatch):
+    monkeypatch.setenv("NEBIUS_API_KEY", "synthetic")
+    monkeypatch.setenv("TAVILY_API_KEY", "synthetic")
+    monkeypatch.setattr(providers, "_nebius_request", model_stub)
+    calls = []
+
+    def record(*args):
+        calls.append(args[1])
+        return web_stub(*args)
+
+    monkeypatch.setattr(providers, "_tavily_request", record)
+    offline.chat(PROMPT)
+    offline.search("Paris exposition")
+    offline.extract(EVENT)
+    assert calls == ["search", "extract"]
+    assert offline.usage["calls"] == 1
+    assert offline.usage["tavily_reserved"] == 2
 
 
 def test_missing_model(configured, monkeypatch):
@@ -176,14 +176,16 @@ def test_study_caps_are_shared_and_atomic(configured, monkeypatch):
     assert not configured.local_status()["nebius"]["ready"]
 
 
-def test_cap_reduction_survives_restart_and_failed_charge(configured, monkeypatch):
+def test_failed_reservation_preserves_usage_across_config_changes(
+    configured, monkeypatch
+):
     monkeypatch.setenv("CITYFLOW_MAX_TOKENS", "932391")
     monkeypatch.setattr(providers, "_nebius_request", model_stub)
     with pytest.raises(Blocked):
         configured.chat(PROMPT)
     monkeypatch.delenv("CITYFLOW_MAX_TOKENS")
     after = Providers().local_status()["nebius"]["remaining"]
-    assert after == {"calls": 10, "tokens": 1, "usd": 0.0492106}
+    assert after == {"calls": 10, "usd": 0.0492106}
 
 
 @pytest.mark.parametrize(
@@ -202,8 +204,8 @@ def test_extract_allows_only_canonical_event_pages(configured, url):
     assert configured.usage["tavily_reserved"] == 0
 
 
-@pytest.mark.parametrize("key_value", [None, 1, 80])
-def test_ambiguous_or_paid_tavily_blocked(configured, monkeypatch, key_value):
+@pytest.mark.parametrize("key_value", [1, 80])
+def test_paid_overage_blocked_in_personal_free_mode(configured, monkeypatch, key_value):
     def usage(key, action, body):
         assert action == "usage"
         return QUOTA | {"account": QUOTA["account"] | {"paygo_limit": key_value}}
@@ -241,17 +243,31 @@ def test_failure_keeps_charge_and_only_stops_affected_provider(
 
 
 @pytest.mark.parametrize(
-    ("balance", "remaining"), [("0.15", 0.0492106), ("0.01", 0.005)]
+    ("service", "code"), [("nebius", 402), ("tavily", 432), ("tavily", 433)]
 )
-def test_half_of_current_grant_caps_only_new_reservations(
-    configured, monkeypatch, balance, remaining
+def test_provider_credit_errors_keep_reservation_and_hide_remote_body(
+    configured, monkeypatch, service, code
 ):
-    monkeypatch.setenv("NEBIUS_GRANT_EXPIRES", "no-expiry")
-    monkeypatch.setenv("NEBIUS_GRANT_USD", balance)
-    monkeypatch.setattr(providers, "_nebius_request", model_stub)
-    assert configured.local_status()["nebius"]["remaining"]["usd"] == remaining
-    configured.chat(PROMPT)
-    assert 0 < Providers().local_status()["nebius"]["remaining"]["usd"] < remaining
+    def refused(*args):
+        if service == "nebius" and args[1] is None:
+            return model_stub(*args)
+        if service == "tavily" and args[1] == "usage":
+            return QUOTA
+        response = httpx.Response(
+            code, request=httpx.Request("POST", "https://example.invalid")
+        )
+        raise httpx.HTTPStatusError(
+            "synthetic-key", request=response.request, response=response
+        )
+
+    monkeypatch.setattr(providers, "_" + service + "_request", refused)
+    with pytest.raises(Blocked, match=f"HTTP {code}") as error:
+        if service == "nebius":
+            configured.chat(PROMPT)
+        else:
+            configured.search("Paris exposition")
+    assert "synthetic-key" not in str(error.value)
+    assert configured.usage["calls"] + configured.usage["tavily_reserved"] == 1
 
 
 def test_sdk_sends_the_selected_model_to_nebius_only(monkeypatch):

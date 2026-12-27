@@ -15,7 +15,6 @@ An event listing may cover several months. A session can have a conflicting UTC 
 Use [uv](https://docs.astral.sh/uv/), Python 3.13 and Node.js 24.14.0 with npm. Both dependency trees are locked. Run from this directory. The first installation needs a network connection. The demo itself needs no keys, account, model download or external requests.
 
 ```sh
-make install
 make demo
 ```
 
@@ -40,16 +39,20 @@ Stop the demo with Ctrl-C. The backend reads `.env` in the project root. On a ne
 chmod 600 .env
 ```
 
-Set `NEBIUS_API_KEY` and `TAVILY_API_KEY` in the private file. To inspect your own cumulative reservations and start a live session:
+Fill in the two values in `.env`. These are the only required settings.
+
+```dotenv
+NEBIUS_API_KEY=
+TAVILY_API_KEY=
+```
 
 ```sh
-make budget
 make run
 ```
 
-Confirm the actual credit balance, expiry, model rates and disabled automatic billing in the terminal. Open [CityFlow](http://127.0.0.1:8000), switch **Démo hors ligne → En direct**, select **Standard** or **Agentique**, then submit your French request with a future date and a walking window from and back to Châtelet. The initial example uses replay. If port 8000 is occupied, use `CITYFLOW_PORT=8001 make run` and open port 8001. Restart the live session after its one-hour attestation expires.
+Make installs the locked dependencies and builds the frontend as needed. Startup runs without prompts or provider requests. Open [CityFlow](http://127.0.0.1:8000), select **Démo hors ligne → En direct**, choose **Standard** or **Agentique**, then submit your French request. Include a future date and a walking window from and back to Châtelet. If the port is occupied, use `CITYFLOW_PORT=8001 make run`.
 
-Each fresh installation starts with zero consumption. Existing installations retain their own SQLite ledger. [Budget controls and renewal](docs/budgets.md)
+Each installation tracks its own usage. Per-mission limits apply by default. You can set optional cumulative limits in `.env` and inspect reservations with `make budget`. **Provider accounts control billing. CityFlow cannot guarantee zero charges when a provider allows spending beyond prepaid credits or the free quota.** [Budget settings and upgrade behavior](docs/budgets.md)
 
 Completed live missions, including unsuccessful searches, are saved privately under `.local/missions/<id>/`. The JSON contains the structured result, evidence, tool decisions, timestamps and usage. Successful exports include `plan.ics`. The original request text, keys, headers and raw provider exchanges are excluded from the archive format. Submit only non-personal outing requests. To prepare screenshots later, open **Ouvrir la mission enregistrée** or visit `http://127.0.0.1:8000/?mission=<id>` with either server running. The read-only view works after restart and issues no provider calls. Set `CITYFLOW_RECORD_LIVE=0` to opt out. Saved missions remain local until you remove them.
 

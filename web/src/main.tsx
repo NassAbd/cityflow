@@ -524,10 +524,22 @@ function App() {
             {origin === 'live' && (
               <div className="notice">
                 <CircleDot />
-                {cfg?.services.nebius.ready
-                  ? `En direct · Solde local de ${cfg.services.nebius.remaining?.calls} générations Nebius. ${cfg.services.tavily.ready ? cfg.services.tavily.remaining?.credits + ' crédits Tavily disponibles.' : 'Tavily indisponible.'} N’indiquez aucune donnée privée.`
-                  : cfg?.services.nebius.reason +
-                    ' Le rejeu hors ligne reste accessible.'}
+                {cfg?.services.nebius.ready ? (
+                  <>
+                    En direct · Nebius configuré.
+                    {cfg.services.nebius.remaining?.calls !== undefined &&
+                      ` Jusqu’à ${cfg.services.nebius.remaining.calls} générations restantes.`}
+                    {cfg.services.tavily.ready
+                      ? cfg.services.tavily.remaining?.credits === undefined
+                        ? ' Tavily configuré.'
+                        : ` Jusqu’à ${cfg.services.tavily.remaining.credits} crédits Tavily restants.`
+                      : ' Tavily indisponible.'}
+                    {' N’indiquez aucune donnée privée.'}
+                  </>
+                ) : (
+                  cfg?.services.nebius.reason +
+                  ' Le rejeu hors ligne reste accessible.'
+                )}
               </div>
             )}
             {origin === 'replay' &&

@@ -4,13 +4,11 @@ import json
 import os
 import re
 import time
-from datetime import UTC, datetime, timedelta
-from decimal import Decimal
 from threading import RLock
 
 import httpx
 import openai
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src import budget
 from src.budget import Blocked
@@ -25,15 +23,9 @@ MISSION_CAPS = {"TOKENS": MAX_TOKENS, "CALLS": MAX_CALLS, "TAVILY": MAX_WEB}
 TIMEOUTS = {"nebius": 30, "tavily": 20}
 ENV_VARS = (
     "NEBIUS_API_KEY",
-    "NEBIUS_GRANT_USD",
-    "NEBIUS_GRANT_ONLY",
-    "NEBIUS_CHECKED_AT",
-    "NEBIUS_GRANT_EXPIRES",
-    "NEBIUS_INPUT_USD_PER_M",
-    "NEBIUS_OUTPUT_USD_PER_M",
     "TAVILY_API_KEY",
-    "TAVILY_PAYGO_OFF",
-    *(v[1] for v in budget.LIMITS.values()),
+    "CITYFLOW_TAVILY_FREE_ONLY",
+    *budget.LIMITS.values(),
     *("CITYFLOW_MISSION_" + name for name in MISSION_CAPS),
     *(f"CITYFLOW_{name.upper()}_TIMEOUT" for name in TIMEOUTS),
 )
@@ -58,14 +50,6 @@ def _timeout(service: str) -> float:
     return value
 
 
-class Grant(BaseModel):
-    amount: Decimal = Field(gt=0, allow_inf_nan=False)
-    checked: AwareDatetime
-    expires: AwareDatetime | None
-    input_rate: Decimal
-    output_rate: Decimal
-
-
 class Account(BaseModel):
     model_config = ConfigDict(strict=True)
     current_plan: str
@@ -79,34 +63,6 @@ class KeyQuota(BaseModel):
     model_config = ConfigDict(strict=True)
     usage: int = Field(ge=0)
     limit: int | None
-
-
-def _grant() -> int:
-    if os.getenv("NEBIUS_GRANT_ONLY") != "1":
-        raise Blocked("Couverture exclusive par crédits Nebius non attestée.")
-    expiry = os.getenv("NEBIUS_GRANT_EXPIRES", "")
-    try:
-        g = Grant.model_validate(
-            {
-                "amount": os.getenv("NEBIUS_GRANT_USD"),
-                "checked": os.getenv("NEBIUS_CHECKED_AT"),
-                "expires": None if expiry == "no-expiry" else expiry,
-                "input_rate": os.getenv("NEBIUS_INPUT_USD_PER_M", "0.1"),
-                "output_rate": os.getenv("NEBIUS_OUTPUT_USD_PER_M", "0.3"),
-            }
-        )
-    except ValidationError:
-        raise Blocked("Solde, tarifs ou dates de contrôle Nebius incomplets.") from None
-    now = datetime.now(UTC)
-    if not timedelta(0) <= now - g.checked <= timedelta(hours=1) or (
-        g.expires and g.expires <= now + timedelta(minutes=2)
-    ):
-        raise Blocked("Contrôle du compte périmé ou expiration imminente.")
-    if (g.input_rate, g.output_rate) != (Decimal("0.1"), Decimal("0.3")):
-        raise Blocked("Les tarifs Nebius doivent être vérifiés.")
-    # Keep half the verified grant untouched, in addition to the cumulative local cap.
-    new_allowance = int(min(g.amount, Decimal(1)) * budget.USD_UNITS / 2)
-    return budget.attested_grant(g.checked.isoformat(), new_allowance)
 
 
 def _nebius_request(key: str, body: dict | None) -> dict:
@@ -161,9 +117,8 @@ def _quota(data: dict) -> int:
         account.current_plan.casefold() not in ("researcher", "free")
         or account.paygo_usage != 0
         or account.paygo_limit not in (0, None)
-        or (account.paygo_limit is None and os.getenv("TAVILY_PAYGO_OFF") != "1")
     ):
-        raise Blocked("Offre gratuite et dépassement désactivé non établis.")
+        raise Blocked("Compte Tavily incompatible avec la protection du quota gratuit.")
     available = account.plan_limit - account.plan_usage
     if key.limit is not None:
         available = min(available, key.limit - key.usage)
@@ -184,7 +139,7 @@ class Providers:
         }
         self._tokens = 0
         self._catalog_key = ""
-        self._web_key: tuple[str, str | None] = ("", None)
+        self._web_key = ""
         self._web_verified_until = 0.0
         self._stopped: set[str] = set()
         self._lock = RLock()
@@ -204,6 +159,13 @@ class Providers:
                 retry = exc.response.headers.get("Retry-After", "")
                 seconds = int(retry) if re.fullmatch(r"\d{1,8}", retry) else 60
                 budget.pause(service, max(60, seconds))
+                raise Blocked(
+                    f"Limite fournisseur atteinte pour {service} (HTTP 429)."
+                ) from None
+            if code == 402 or (service == "tavily" and code in {432, 433}):
+                raise Blocked(
+                    f"Crédits ou quota insuffisants pour {service} (HTTP {code})."
+                ) from None
             raise Blocked(f"{service} a répondu HTTP {code}.") from None
         except (openai.APITimeoutError, httpx.TimeoutException, TimeoutError):
             budget.pause(service, 60)
@@ -228,7 +190,7 @@ class Providers:
             raise Blocked(f"Clé {service} absente.")
         _timeout(service)
         if service == "nebius":
-            remaining = budget.reserve(service, grant=_grant())
+            remaining = budget.reserve(service)
             if (
                 not all(remaining.values())
                 or self.usage["calls"] >= _mission_cap("CALLS")
@@ -244,21 +206,25 @@ class Providers:
                 self._catalog_key = key
         else:
             remaining = budget.reserve(service)
-            if not remaining["credits"] or self.usage[
+            if remaining.get("credits") == 0 or self.usage[
                 "tavily_reserved"
             ] >= _mission_cap("TAVILY"):
                 raise Blocked("Plafond Tavily atteint.")
-            signature = (key, os.getenv("TAVILY_PAYGO_OFF"))
-            if remote and (
-                self._web_key != signature
-                or time.monotonic() >= self._web_verified_until
-            ):
-                available = _quota(self._request(service, key, "usage"))
-                self._web_key = signature
-                # Only cache when the account could cover all remaining local reservations.
-                self._web_verified_until = time.monotonic() + (
-                    60 if available >= remaining["credits"] else 0
-                )
+            free_only = os.getenv("CITYFLOW_TAVILY_FREE_ONLY", "0")
+            if free_only not in {"0", "1"}:
+                raise Blocked("Configuration du quota gratuit Tavily invalide.")
+            if remote:
+                if free_only == "1" and (
+                    self._web_key != key or time.monotonic() >= self._web_verified_until
+                ):
+                    available = _quota(self._request(service, key, "usage"))
+                    # Concurrent missions share the global ledger. Cache only when
+                    # that entire allowance fits in the observed remote quota.
+                    headroom = remaining.get("credits")
+                    self._web_verified_until = time.monotonic() + (
+                        60 if headroom is not None and available >= headroom else 0
+                    )
+                self._web_key = key
         return remaining
 
     def _status(self, remote: bool) -> dict:
@@ -267,6 +233,12 @@ class Providers:
             for service in ("nebius", "tavily"):
                 try:
                     left = self._check(service, remote)
+                    if (
+                        remote
+                        and service == "tavily"
+                        and os.getenv("CITYFLOW_TAVILY_FREE_ONLY", "0") == "0"
+                    ):
+                        self._request(service, self._web_key, "usage")
                     result[service] = {
                         "ready": True,
                         "remaining": left,
@@ -283,7 +255,7 @@ class Providers:
         return self._status(False)
 
     def preflight(self) -> dict:
-        """Check model visibility and free quota independently. No inference."""
+        """Check model visibility and optional free-tier eligibility. No inference."""
         return self._status(True)
 
     def chat(
@@ -317,7 +289,6 @@ class Providers:
                 "nebius",
                 tokens=estimated,
                 units=allowance + 3 * max_tokens,
-                grant=_grant(),
             )
             self._tokens += estimated
             self.usage["calls"] += 1
@@ -346,7 +317,7 @@ class Providers:
             budget.reserve("tavily", web=True)
             self.usage["tavily_reserved"] += 1
             reply = self._request(
-                "tavily", self._web_key[0], action, payload | {"include_usage": True}
+                "tavily", self._web_key, action, payload | {"include_usage": True}
             )
             usage = reply.get("usage")
             credits = usage.get("credits") if isinstance(usage, dict) else None

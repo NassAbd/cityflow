@@ -1,6 +1,5 @@
 """One local SQLite ledger shared by all missions and worker processes."""
 
-import argparse
 import os
 import sqlite3
 import time
@@ -14,13 +13,15 @@ USD_UNITS = (
     10_000_000  # Units of $0.0000001. Per-token prices are integral in this unit.
 )
 
-# Defaults apply only to inserts in a new installation.
 LIMITS = {
-    "usd": (400_000, "CITYFLOW_MAX_USD"),
-    "calls": (30, "CITYFLOW_MAX_CALLS"),
-    "tokens": (200_000, "CITYFLOW_MAX_TOKENS"),
-    "credits": (6, "CITYFLOW_MAX_TAVILY"),
+    "usd": "CITYFLOW_MAX_USD",
+    "calls": "CITYFLOW_MAX_CALLS",
+    "tokens": "CITYFLOW_MAX_TOKENS",
+    "credits": "CITYFLOW_MAX_TAVILY",
 }
+
+# Legacy registries require a non-null SQLite ceiling.
+UNLIMITED = -1
 
 
 class Blocked(RuntimeError):
@@ -28,10 +29,9 @@ class Blocked(RuntimeError):
 
 
 def _ceiling(metric: str) -> int:
-    default, variable = LIMITS[metric]
-    raw = os.getenv(variable)
+    raw = os.getenv(LIMITS[metric])
     if raw is None:
-        return default
+        return UNLIMITED
     try:
         value = Decimal(raw)
         if not value.is_finite() or not 0 <= value <= 2**53 - 1:
@@ -57,10 +57,10 @@ def _transaction() -> Generator[sqlite3.Connection]:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS cooldown(service TEXT PRIMARY KEY, until REAL NOT NULL)"
             )
-            for metric, (_, variable) in LIMITS.items():
+            for metric in LIMITS:
                 db.execute(
-                    "INSERT INTO budget VALUES(?,0,?) ON CONFLICT(metric) DO UPDATE SET ceiling=min(budget.ceiling,excluded.ceiling) WHERE ?",
-                    (metric, _ceiling(metric), variable in os.environ),
+                    "INSERT INTO budget VALUES(?,0,?) ON CONFLICT(metric) DO UPDATE SET ceiling=excluded.ceiling WHERE budget.ceiling != excluded.ceiling",
+                    (metric, _ceiling(metric)),
                 )
             yield db
     except (sqlite3.Error, OSError):
@@ -80,14 +80,9 @@ def reserve(
     *,
     tokens: int = 0,
     units: int = 0,
-    grant: int | None = None,
     web: bool = False,
 ) -> dict:
-    """Check all dimensions and debit them together, or debit nothing.
-
-    Returning from the transaction before raising a cap error preserves any
-    configured reduction even when the requested reservation fails.
-    """
+    """Atomically reserve usage. Return headroom for configured limits only."""
     if service not in ("nebius", "tavily") or tokens < 0 or units < 0:
         raise Blocked("Réservation budgétaire invalide.")
     if service == "nebius":
@@ -104,10 +99,8 @@ def reserve(
         for metric, spent, ceiling in db.execute(
             "SELECT metric,spent,ceiling FROM budget"
         ):
-            if metric not in charges:
+            if metric not in charges or ceiling == UNLIMITED:
                 continue
-            if metric == "usd" and grant is not None:
-                ceiling = min(ceiling, grant)
             remaining[metric] = max(0, ceiling - spent)
             if charges[metric] > remaining[metric]:
                 failure = "Plafond global atteint pour " + service + "."
@@ -125,54 +118,21 @@ def reserve(
     return remaining
 
 
-def raise_ceiling(metric: str, previous: int, approved: int) -> None:
-    """Apply one explicit local authorization without altering reservations."""
-    if metric not in LIMITS or not 0 <= previous < approved <= 2**53 - 1:
-        raise Blocked("Relèvement du plafond invalide.")
-    with _transaction() as db:
-        changed = db.execute(
-            "UPDATE budget SET ceiling=? WHERE metric=? AND ceiling=?",
-            (approved, metric, previous),
-        )
-        if changed.rowcount != 1:
-            raise Blocked("Le plafond a changé. Vérifiez le registre.")
-
-
-def attested_grant(checked: str, allowance: int) -> int:
-    """Anchor a verified remaining grant to a single persistent opening balance."""
-    with _transaction() as db:
-        db.execute(
-            "CREATE TABLE IF NOT EXISTS grant_session(checked TEXT PRIMARY KEY, opening INTEGER NOT NULL)"
-        )
-        db.execute(
-            "INSERT OR IGNORE INTO grant_session SELECT ?,spent FROM budget WHERE metric='usd'",
-            (checked,),
-        )
-        opening = db.execute(
-            "SELECT opening FROM grant_session WHERE checked=?", (checked,)
-        ).fetchone()[0]
-        return opening + allowance
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Local CityFlow reservation ledger")
-    parser.add_argument(
-        "--raise-calls", nargs=2, type=int, metavar=("CURRENT", "APPROVED")
-    )
-    args = parser.parse_args()
     try:
-        if args.raise_calls:
-            raise_ceiling("calls", *args.raise_calls)
         with _transaction() as db:
             for metric, spent, ceiling in db.execute(
                 "SELECT metric,spent,ceiling FROM budget ORDER BY metric"
             ):
-                if metric == "usd":
-                    print(
-                        f"{metric}: {spent / USD_UNITS:.7f} / {ceiling / USD_UNITS:.7f}"
+                used = f"{spent / USD_UNITS:.7f}" if metric == "usd" else str(spent)
+                limit = "sans plafond global"
+                if ceiling != UNLIMITED:
+                    limit = (
+                        f"{ceiling / USD_UNITS:.7f}"
+                        if metric == "usd"
+                        else str(ceiling)
                     )
-                else:
-                    print(f"{metric}: {spent} / {ceiling}")
+                print(f"{metric}: {used} / {limit}")
     except Blocked as exc:
         raise SystemExit(str(exc)) from None
 
