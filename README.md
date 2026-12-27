@@ -129,7 +129,7 @@ make test
 | Study | Evidence included |
 | --- | --- |
 | [Feasibility](docs/history/phase-0.md) | Municipal session coverage, winter offset anomaly, IGN walking routes |
-| [Agentic benchmark](docs/history/phase-0.1.md) and [hybrid validation](docs/history/phase-0.2.md) | Historical decision reports and [reproducible benchmark tables](docs/benchmarks.md) |
+| [Agentic benchmark](docs/history/phase-0.1.md) and [hybrid validation](docs/history/hybrid-decision.md) | Historical decision reports and [reproducible benchmark tables](docs/benchmarks.md) |
 | [MVP integration](docs/validation.md) | Real successful plans, captured inputs and validator checks |
 | [Paired live missions](validation/phase1.1/README.md) | Eight runs on four requests, individual traces, screenshots, two calendars and the offline replay |
 
