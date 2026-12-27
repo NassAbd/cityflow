@@ -1,0 +1,55 @@
+{
+  "B": {
+    "prompt": "Dimanche 24 janvier 2027, je veux visiter une exposition gratuite à Paris entre 13 h et 18 h. Je pars de Châtelet à pied et je dois y revenir avant 18 h, sans réservation.",
+    "day": "2027-01-24",
+    "start": "13:00",
+    "end": "18:00",
+    "goals": [
+      "exposition"
+    ],
+    "strict": true
+  },
+  "C": {
+    "prompt": "Samedi 30 janvier 2027, je voudrais une exposition puis un concert gratuits à Paris. Je pars de Châtelet à 10 h, à pied, et je dois revenir à Châtelet au plus tard à 23 h.",
+    "day": "2027-01-30",
+    "start": "10:00",
+    "end": "23:00",
+    "goals": [
+      "exposition",
+      "concert"
+    ],
+    "strict": false
+  },
+  "A": {
+    "prompt": "Le samedi 6 février 2027, propose-moi deux activités culturelles gratuites à Paris. Départ de Châtelet à 9 h et retour à Châtelet au plus tard à 22 h. Je marche uniquement.",
+    "day": "2027-02-06",
+    "start": "09:00",
+    "end": "22:00",
+    "goals": [
+      "culture",
+      "culture"
+    ],
+    "strict": false
+  },
+  "D": {
+    "prompt": "Le vendredi 29 janvier 2027, je veux un concert gratuit à Paris de 17 h à 17 h 20, avec départ et retour à Châtelet à pied.",
+    "day": "2027-01-29",
+    "start": "17:00",
+    "end": "17:20",
+    "goals": [
+      "concert"
+    ],
+    "strict": false
+  },
+  "E": {
+    "prompt": "Le 9 janvier 2027, je veux une exposition puis un concert gratuits à Paris. Je pars de Châtelet à 8 h et je rentre à Châtelet au plus tard à 23 h, uniquement à pied.",
+    "day": "2027-01-09",
+    "start": "08:00",
+    "end": "23:00",
+    "strict": false,
+    "goals": [
+      "exposition",
+      "concert"
+    ]
+  }
+}

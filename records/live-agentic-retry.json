@@ -1,0 +1,53 @@
+{
+  "prompt": "Le samedi 23 janvier 2027, je veux visiter une exposition gratuite à Paris entre 10 h et 20 h. Je pars de Châtelet et j’y reviens à pied.",
+  "utc": "2026-12-26T20:33:24.255482+00:00",
+  "result": {
+    "id": "0fe2b4d6f873442e9bfac59b8b55dad7",
+    "mode": "agentic",
+    "origin": "live",
+    "status": "clarification",
+    "message": "L’intention n’a pas pu être lue. Précisez la date, les horaires et les activités souhaitées.",
+    "model": "",
+    "recorded_at": "",
+    "time_ms": 1548,
+    "tool_calls": 0,
+    "cache_hits": 0,
+    "usage": {
+      "calls": 1,
+      "tokens_in": 348,
+      "tokens_out": 300,
+      "cost_usd": 0.0001248,
+      "tavily_credits": 0,
+      "tavily_reserved": 0
+    },
+    "recorded_usage": null,
+    "activated": false,
+    "recovered": false,
+    "trigger": "",
+    "intent": null,
+    "steps": [
+      {
+        "label": "Compréhension de la demande",
+        "kind": "model",
+        "tool": "intent",
+        "status": "error",
+        "ms": 1547,
+        "summary": "L’intention n’a pas pu être lue. Précisez la date, les horaires et les activités souhaitées.",
+        "params": {
+          "date_de_référence": "2026-12-26",
+          "fuseau": "Europe/Paris"
+        },
+        "arguments_valid": true,
+        "source": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      }
+    ],
+    "findings": [],
+    "segments": [],
+    "total_cents": null,
+    "calendar_url": null,
+    "counts": {}
+  }
+}

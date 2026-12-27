@@ -1,0 +1,27 @@
+[project]
+name = "cityflow"
+version = "1.0.0"
+description = "Verified cultural walks from Châtelet"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.168.5",
+    "httpx>=0.29.0",
+    "icalendar>=7.3.3",
+    "openai>=3.76.1",
+    "pydantic>=2.14.4",
+    "uvicorn>=0.58.0",
+]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+[tool.ruff.lint]
+extend-select = ["I"]
+[tool.ty.src]
+exclude = [".local","web"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]

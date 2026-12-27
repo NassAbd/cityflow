@@ -1,0 +1,80 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CityFlow//Phase 0.2 Paris//FR
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+COMMENT:This timezone only works from 2026-02-06 to 2028-02-06.
+BEGIN:STANDARD
+DTSTART:20260206T000000
+TZNAME:CET
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0100
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20260329T030000
+RDATE:20270328T030000
+TZNAME:CEST
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:20261025T030000
+RDATE:20271031T030000
+TZNAME:CET
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+SUMMARY:Marche vers Bibliothèque Saint-Eloi\, 23 rue du Colonel Rozanoff 
+ (marge incluse)
+DTSTART;TZID=Europe/Paris:20270206T090000
+DTEND;TZID=Europe/Paris:20270206T100600
+DTSTAMP:20261226T203205Z
+UID:da5c2a48e452068a5b60b32a@cityflow.invalid
+DESCRIPTION:Estimation piétonne IGN BD TOPO\, arrondie à la minute supé
+ rieure\, avec cinq minutes de marge.
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Plume à la page\, spécial "Prix des lecteurs et lectrices"
+DTSTART;TZID=Europe/Paris:20270206T103000
+DTEND;TZID=Europe/Paris:20270206T120000
+DTSTAMP:20261226T203205Z
+UID:930f174c5b6539bc05f898b8@cityflow.invalid
+DESCRIPTION:Séance annoncée. Accès sous réserve de capacité. Source :
+  Ville de Paris / Que faire à Paris\, ODbL.
+LOCATION:Bibliothèque Saint-Eloi\, 23 rue du Colonel Rozanoff
+URL:https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecte
+ urs-et-lectrices-127011
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Marche vers Mairie du 9e arrondissement\, 6 rue Drouot (marge incl
+ use)
+DTSTART;TZID=Europe/Paris:20270206T120000
+DTEND;TZID=Europe/Paris:20270206T133000
+DTSTAMP:20261226T203205Z
+UID:0ff66df8466f1838827479ee@cityflow.invalid
+DESCRIPTION:Estimation piétonne IGN BD TOPO\, arrondie à la minute supé
+ rieure\, avec cinq minutes de marge.
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Une journée à Versailles
+DTSTART;TZID=Europe/Paris:20270206T160000
+DTEND;TZID=Europe/Paris:20270206T173000
+DTSTAMP:20261226T203205Z
+UID:4ce322f7684bf6fc31b96a9f@cityflow.invalid
+DESCRIPTION:Séance annoncée. Accès sous réserve de capacité. Source :
+  Ville de Paris / Que faire à Paris\, ODbL.
+LOCATION:Mairie du 9e arrondissement\, 6 rue Drouot
+URL:https://www.paris.fr/evenements/une-journee-a-versailles-126632
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Marche vers Châtelet (marge incluse)
+DTSTART;TZID=Europe/Paris:20270206T173000
+DTEND;TZID=Europe/Paris:20270206T180900
+DTSTAMP:20261226T203205Z
+UID:829756d4b5bf0d45d08abaa8@cityflow.invalid
+DESCRIPTION:Estimation piétonne IGN BD TOPO\, arrondie à la minute supé
+ rieure\, avec cinq minutes de marge.
+END:VEVENT
+END:VCALENDAR

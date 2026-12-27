@@ -1,0 +1,481 @@
+{
+  "prompt": "Le samedi 23 janvier 2027, je veux visiter une exposition gratuite à Paris entre 10 h et 20 h. Je pars de Châtelet et j’y reviens à pied.",
+  "utc": "2026-12-26T20:37:03.650202+00:00",
+  "result": {
+    "id": "8e6d78ae89d040e0aabd21b6d25ecf77",
+    "mode": "agentic",
+    "origin": "live",
+    "status": "success",
+    "message": "Programme vérifié sur les séances publiées.",
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "recorded_at": "",
+    "time_ms": 2171,
+    "tool_calls": 9,
+    "cache_hits": 3,
+    "usage": {
+      "calls": 1,
+      "tokens_in": 197,
+      "tokens_out": 65,
+      "cost_usd": 3.92e-05,
+      "tavily_credits": 0,
+      "tavily_reserved": 0
+    },
+    "recorded_usage": null,
+    "activated": false,
+    "recovered": true,
+    "trigger": "Thème ou nombre de séances manquant",
+    "intent": {
+      "day": "2027-01-23",
+      "timezone": "Europe/Paris",
+      "start": "10:00:00",
+      "end": "20:00:00",
+      "origin": "Châtelet",
+      "destination": "Châtelet",
+      "goals": [
+        "exposition"
+      ],
+      "max_eur": 0,
+      "modes": [
+        "marche"
+      ],
+      "min_minutes": null,
+      "preferences": []
+    },
+    "steps": [
+      {
+        "label": "Compréhension de la demande",
+        "kind": "model",
+        "tool": "intent",
+        "status": "ok",
+        "ms": 699,
+        "summary": "Interprétation structurée reçue de Nebius.",
+        "params": {
+          "date_de_référence": "2026-12-26",
+          "fuseau": "Europe/Paris"
+        },
+        "arguments_valid": true,
+        "source": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Contrôle des contraintes",
+        "kind": "validation",
+        "tool": "check_intent",
+        "status": "ok",
+        "ms": 0,
+        "summary": "1 activité(s), 2027-01-23 de 10:00 à 20:00. Marche, gratuité et retour à Châtelet.",
+        "params": {},
+        "arguments_valid": true,
+        "source": "Pydantic",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Recherche dans Paris Data",
+        "kind": "tool",
+        "tool": "search_events",
+        "status": "ok",
+        "ms": 282,
+        "summary": "100 fiches consultées, 6 séances correspondant aux thèmes.",
+        "params": {
+          "jour": "2027-01-23",
+          "page": 1,
+          "taille": 100
+        },
+        "arguments_valid": true,
+        "source": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Vérification des séances",
+        "kind": "validation",
+        "tool": "verify_event",
+        "status": "warning",
+        "ms": 1,
+        "summary": "0 admissibles sur 6. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+        "params": {},
+        "arguments_valid": true,
+        "source": "Paris Data · Europe/Paris",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Repli déterministe",
+        "kind": "decision",
+        "tool": "fixed_transition",
+        "status": "ok",
+        "ms": 0,
+        "summary": "Lire une autre page du catalogue municipal",
+        "params": {
+          "itération": 1,
+          "cible": "2"
+        },
+        "arguments_valid": true,
+        "source": "Règles CityFlow",
+        "alternatives": [
+          "Lire une autre page du catalogue municipal · 2"
+        ],
+        "action": "next_page",
+        "reason": "Le catalogue contient d’autres résultats."
+      },
+      {
+        "label": "Recherche dans Paris Data",
+        "kind": "tool",
+        "tool": "search_events",
+        "status": "ok",
+        "ms": 317,
+        "summary": "66 fiches consultées, 13 séances correspondant aux thèmes.",
+        "params": {
+          "jour": "2027-01-23",
+          "page": 2,
+          "taille": 100
+        },
+        "arguments_valid": true,
+        "source": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Vérification des séances",
+        "kind": "validation",
+        "tool": "verify_event",
+        "status": "ok",
+        "ms": 1,
+        "summary": "2 admissibles sur 19. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+        "params": {},
+        "arguments_valid": true,
+        "source": "Paris Data · Europe/Paris",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Localisation de Châtelet",
+        "kind": "tool",
+        "tool": "geocode_location",
+        "status": "ok",
+        "ms": 1,
+        "summary": "Point de départ et de retour localisé par IGN.",
+        "params": {
+          "lieu": "Place du Châtelet 75001 Paris"
+        },
+        "arguments_valid": true,
+        "source": "https://data.geopf.fr/geocodage/search",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Itinéraire piéton",
+        "kind": "tool",
+        "tool": "calculate_route",
+        "status": "ok",
+        "ms": 86,
+        "summary": "3424 m · 3414 s avant arrondi et marge.",
+        "params": {
+          "départ": "Châtelet",
+          "arrivée": "129277-0",
+          "profil": "pedestrian",
+          "marge_min": 5
+        },
+        "arguments_valid": true,
+        "source": "https://data.geopf.fr/navigation/itineraire",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Itinéraire piéton",
+        "kind": "tool",
+        "tool": "calculate_route",
+        "status": "ok",
+        "ms": 251,
+        "summary": "3424 m · 3414 s avant arrondi et marge.",
+        "params": {
+          "départ": "129277-0",
+          "arrivée": "Châtelet",
+          "profil": "pedestrian",
+          "marge_min": 5
+        },
+        "arguments_valid": true,
+        "source": "https://data.geopf.fr/navigation/itineraire",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Itinéraire piéton",
+        "kind": "tool",
+        "tool": "calculate_route",
+        "status": "ok",
+        "ms": 273,
+        "summary": "4065 m · 4056 s avant arrondi et marge.",
+        "params": {
+          "départ": "Châtelet",
+          "arrivée": "128530-0",
+          "profil": "pedestrian",
+          "marge_min": 5
+        },
+        "arguments_valid": true,
+        "source": "https://data.geopf.fr/navigation/itineraire",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Itinéraire piéton",
+        "kind": "tool",
+        "tool": "calculate_route",
+        "status": "ok",
+        "ms": 242,
+        "summary": "4065 m · 4056 s avant arrondi et marge.",
+        "params": {
+          "départ": "128530-0",
+          "arrivée": "Châtelet",
+          "profil": "pedestrian",
+          "marge_min": 5
+        },
+        "arguments_valid": true,
+        "source": "https://data.geopf.fr/navigation/itineraire",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Construction du parcours",
+        "kind": "tool",
+        "tool": "solve_schedule",
+        "status": "ok",
+        "ms": 0,
+        "summary": "1 combinaison(s) réalisable(s). Sélection selon les préférences et la marche.",
+        "params": {
+          "séances": 2,
+          "trajets": 4
+        },
+        "arguments_valid": true,
+        "source": "Solveur Python",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Contrôle indépendant",
+        "kind": "validation",
+        "tool": "validate_plan",
+        "status": "ok",
+        "ms": 1,
+        "summary": "Aucun chevauchement. Budget nul, durée, marges et échéance de retour respectés.",
+        "params": {},
+        "arguments_valid": true,
+        "source": "CityFlow",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      },
+      {
+        "label": "Génération du calendrier",
+        "kind": "tool",
+        "tool": "export_calendar",
+        "status": "ok",
+        "ms": 9,
+        "summary": "3 entrées relues, heures locales et identifiants vérifiés.",
+        "params": {
+          "fuseau": "Europe/Paris"
+        },
+        "arguments_valid": true,
+        "source": "icalendar",
+        "alternatives": [],
+        "action": "",
+        "reason": ""
+      }
+    ],
+    "findings": [
+      {
+        "title": "Exposition Edo Tokyo Kirari",
+        "reason": "aucune heure locale explicite et applicable",
+        "url": "https://www.paris.fr/evenements/exposition-edo-tokyo-kirari-128581",
+        "status": "Unknown"
+      },
+      {
+        "title": "Urbex & Graffiti : Immersion en raffinerie",
+        "reason": "ordre des heures invalide",
+        "url": "https://www.paris.fr/evenements/urbex-graffiti-immersion-en-raffinerie-128750",
+        "status": "Contradicted"
+      },
+      {
+        "title": "Photo-graphismes : exposition du Club Les Maréchaux",
+        "reason": "aucune heure locale explicite et applicable",
+        "url": "https://www.paris.fr/evenements/photo-graphismes-exposition-du-club-les-marechaux-128852",
+        "status": "Unknown"
+      },
+      {
+        "title": "La célèbre brasserie «Le Select» à Montparnasse invite l'artiste Yumiko Seki en janvier.",
+        "reason": "ordre des heures invalide",
+        "url": "https://www.paris.fr/evenements/la-celebre-brasserie-le-select-a-montparnasse-invite-l-artiste-yumiko-seki-en-janvier-te-yumiko-seki-128889",
+        "status": "Contradicted"
+      },
+      {
+        "title": "Elles vécurent heureuses : une exposition gratuite sur les contes de fées à découvrir en janvier",
+        "reason": "aucune heure locale explicite et applicable",
+        "url": "https://www.paris.fr/evenements/elles-vecurent-heureuses-une-exposition-gratuite-sur-les-contes-de-fees-a-decouvrir-en-janvier-129513",
+        "status": "Unknown"
+      },
+      {
+        "title": "Exposition « Réparer, re-parer… rhabillées pour l'hiver » de l'EPAT au Centre Paris Anim' Maurice Ravel",
+        "reason": "aucune heure locale explicite et applicable",
+        "url": "https://www.paris.fr/evenements/exposition-reparer-re-parer-rhabillees-pour-l-hiver-de-l-epat-au-centre-paris-anim-maurice-ravel-129785",
+        "status": "Unknown"
+      },
+      {
+        "title": "Galerie du Haut Pavé : exposition d'Azul Andrea",
+        "reason": "aucune heure locale explicite et applicable",
+        "url": "https://www.paris.fr/evenements/galerie-du-haut-pave-exposition-d-azul-andrea-130013",
+        "status": "Unknown"
+      },
+      {
+        "title": "En roue libre | Alexia Ghinwa Bezain",
+        "reason": "aucune heure locale explicite et applicable",
+        "url": "https://www.paris.fr/evenements/en-roue-libre-alexia-ghinwa-bezain-130093",
+        "status": "Unknown"
+      }
+    ],
+    "segments": [
+      {
+        "type": "trajet",
+        "start": "2027-01-23T10:00:00+01:00",
+        "end": "2027-01-23T11:13:00+01:00",
+        "cents": 0,
+        "title": "",
+        "description": "",
+        "location": "",
+        "url": "",
+        "id": "",
+        "category": "",
+        "proofs": [],
+        "a": "Châtelet",
+        "b": "128530-0",
+        "margin_min": 5,
+        "seconds_engine": 4056.0,
+        "distance_m": 4065.3
+      },
+      {
+        "type": "activité",
+        "start": "2027-01-23T17:00:00+01:00",
+        "end": "2027-01-23T18:00:00+01:00",
+        "cents": 0,
+        "title": "Vernissage d'exposition \"La Ville\" - restitution de résidence artistique",
+        "description": "Expo · Peinture · Photo · Tout public. Entrée gratuite, sans réservation obligatoire.",
+        "location": "Médiathèque Jean-Pierre Melville, 79 rue Nationale",
+        "url": "https://www.paris.fr/evenements/vernissage-d-exposition-la-ville-restitution-de-residence-artistique-128530",
+        "id": "128530-0",
+        "category": "Expo",
+        "proofs": [
+          {
+            "label": "Date et heures locales",
+            "value": "2027-01-23 · 17:00 – 18:00",
+            "status": "Verified",
+            "source": "https://www.paris.fr/evenements/vernissage-d-exposition-la-ville-restitution-de-residence-artistique-128530",
+            "checked_at": "2026-12-26T20:37:03+00:00",
+            "raw": "Le samedi 23 janvier 2027 de 17h00 à 18h00",
+            "detail": ""
+          },
+          {
+            "label": "Lieu",
+            "value": "Médiathèque Jean-Pierre Melville, 79 rue Nationale",
+            "status": "Verified",
+            "source": "https://www.paris.fr/evenements/vernissage-d-exposition-la-ville-restitution-de-residence-artistique-128530",
+            "checked_at": "2026-12-26T20:37:03+00:00",
+            "raw": "Médiathèque Jean-Pierre Melville, 79 rue Nationale",
+            "detail": ""
+          },
+          {
+            "label": "Tarif",
+            "value": "Gratuit",
+            "status": "Verified",
+            "source": "https://www.paris.fr/evenements/vernissage-d-exposition-la-ville-restitution-de-residence-artistique-128530",
+            "checked_at": "2026-12-26T20:37:03+00:00",
+            "raw": "gratuit",
+            "detail": ""
+          },
+          {
+            "label": "Accès",
+            "value": "sans réservation",
+            "status": "Verified",
+            "source": "https://www.paris.fr/evenements/vernissage-d-exposition-la-ville-restitution-de-residence-artistique-128530",
+            "checked_at": "2026-12-26T20:37:03+00:00",
+            "raw": "non",
+            "detail": ""
+          },
+          {
+            "label": "Public",
+            "value": "adulte",
+            "status": "Verified",
+            "source": "https://www.paris.fr/evenements/vernissage-d-exposition-la-ville-restitution-de-residence-artistique-128530",
+            "checked_at": "2026-12-26T20:37:03+00:00",
+            "raw": "Tout public.",
+            "detail": ""
+          },
+          {
+            "label": "Décalage UTC de la source",
+            "value": "Europe/Paris · +0100",
+            "status": "Contradicted",
+            "source": "https://www.paris.fr/evenements/vernissage-d-exposition-la-ville-restitution-de-residence-artistique-128530",
+            "checked_at": "2026-12-26T20:37:03+00:00",
+            "raw": "2027-01-23T17:00:00+02:00 / 2027-01-23T18:00:00+02:00",
+            "detail": "Le libellé local de la séance établit les heures. Le décalage brut n’a pas été appliqué."
+          },
+          {
+            "label": "Places disponibles",
+            "value": "Information indisponible",
+            "status": "Unknown",
+            "source": "https://www.paris.fr/evenements/vernissage-d-exposition-la-ville-restitution-de-residence-artistique-128530",
+            "checked_at": "2026-12-26T20:37:03+00:00",
+            "raw": "",
+            "detail": ""
+          }
+        ],
+        "a": "",
+        "b": "",
+        "margin_min": 0,
+        "seconds_engine": 0.0,
+        "distance_m": 0.0
+      },
+      {
+        "type": "trajet",
+        "start": "2027-01-23T18:00:00+01:00",
+        "end": "2027-01-23T19:13:00+01:00",
+        "cents": 0,
+        "title": "",
+        "description": "",
+        "location": "",
+        "url": "",
+        "id": "",
+        "category": "",
+        "proofs": [],
+        "a": "128530-0",
+        "b": "Châtelet",
+        "margin_min": 5,
+        "seconds_engine": 4056.0,
+        "distance_m": 4065.3
+      }
+    ],
+    "total_cents": 0,
+    "calendar_url": "/api/missions/8e6d78ae89d040e0aabd21b6d25ecf77/calendar",
+    "counts": {
+      "séances": 19,
+      "admissibles": 2,
+      "aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain": 3,
+      "gratuité non établie, réservation ou accès incertain": 5,
+      "aucune heure locale explicite et applicable, réservation ou accès incertain": 1,
+      "aucune heure locale explicite et applicable": 6,
+      "ordre des heures invalide": 2
+    }
+  }
+}

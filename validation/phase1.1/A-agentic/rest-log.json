@@ -1,0 +1,82 @@
+[
+  {
+    "utc": "2026-12-27T08:07:08+00:00",
+    "endpoint": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  },
+  {
+    "utc": "2026-12-27T08:07:08+00:00",
+    "endpoint": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records",
+    "http": 200,
+    "cached": false,
+    "code": "ok",
+    "ms": 254
+  },
+  {
+    "utc": "2026-12-27T08:07:08+00:00",
+    "endpoint": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  },
+  {
+    "utc": "2026-12-27T08:07:08+00:00",
+    "endpoint": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records",
+    "http": 200,
+    "cached": false,
+    "code": "ok",
+    "ms": 611
+  },
+  {
+    "utc": "2026-12-27T08:07:09+00:00",
+    "endpoint": "https://data.geopf.fr/geocodage/search",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  },
+  {
+    "utc": "2026-12-27T08:07:09+00:00",
+    "endpoint": "https://data.geopf.fr/navigation/itineraire",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  },
+  {
+    "utc": "2026-12-27T08:07:09+00:00",
+    "endpoint": "https://data.geopf.fr/navigation/itineraire",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  },
+  {
+    "utc": "2026-12-27T08:07:09+00:00",
+    "endpoint": "https://data.geopf.fr/navigation/itineraire",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  },
+  {
+    "utc": "2026-12-27T08:07:09+00:00",
+    "endpoint": "https://data.geopf.fr/navigation/itineraire",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  },
+  {
+    "utc": "2026-12-27T08:07:09+00:00",
+    "endpoint": "https://data.geopf.fr/navigation/itineraire",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  }
+]

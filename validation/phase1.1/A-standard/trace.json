@@ -1,0 +1,561 @@
+{
+  "id": "d80cbb3edf1246b78d5f8ba75a1faec4",
+  "mode": "standard",
+  "origin": "live",
+  "status": "success",
+  "message": "Programme vérifié sur les séances publiées.",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "recorded_at": "",
+  "time_ms": 554,
+  "tool_calls": 10,
+  "cache_hits": 10,
+  "usage": {
+    "calls": 1,
+    "tokens_in": 204,
+    "tokens_out": 64,
+    "cost_usd": 3.96e-05,
+    "tavily_credits": 0,
+    "tavily_reserved": 0
+  },
+  "recorded_usage": null,
+  "activated": false,
+  "recovered": true,
+  "trigger": "Thème ou nombre de séances manquant",
+  "intent": {
+    "day": "2027-02-06",
+    "timezone": "Europe/Paris",
+    "start": "09:00:00",
+    "end": "22:00:00",
+    "return_before": false,
+    "origin": "Châtelet",
+    "destination": "Châtelet",
+    "goals": [
+      "culture",
+      "culture"
+    ],
+    "max_eur": 0,
+    "modes": [
+      "marche"
+    ],
+    "min_minutes": null,
+    "preferences": []
+  },
+  "steps": [
+    {
+      "label": "Compréhension de la demande",
+      "kind": "model",
+      "tool": "intent",
+      "status": "ok",
+      "ms": 537,
+      "summary": "Interprétation structurée reçue de Nebius.",
+      "params": {
+        "date_de_référence": "2026-12-27",
+        "fuseau": "Europe/Paris"
+      },
+      "arguments_valid": true,
+      "source": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Contrôle des contraintes",
+      "kind": "validation",
+      "tool": "check_intent",
+      "status": "ok",
+      "ms": 0,
+      "summary": "2 activité(s), 2027-02-06 de 09:00 à 22:00. Marche, gratuité et retour à Châtelet.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Pydantic",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Recherche dans Paris Data",
+      "kind": "tool",
+      "tool": "search_events",
+      "status": "ok",
+      "ms": 2,
+      "summary": "100 fiches consultées, 12 séances correspondant aux thèmes.",
+      "params": {
+        "jour": "2027-02-06",
+        "page": 1,
+        "taille": 100
+      },
+      "arguments_valid": true,
+      "source": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Vérification des séances",
+      "kind": "validation",
+      "tool": "verify_event",
+      "status": "warning",
+      "ms": 1,
+      "summary": "1 admissibles sur 12. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Paris Data · Europe/Paris",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Repli déterministe",
+      "kind": "decision",
+      "tool": "fixed_transition",
+      "status": "ok",
+      "ms": 0,
+      "summary": "Lire une autre page du catalogue municipal",
+      "params": {
+        "itération": 1,
+        "cible": "2"
+      },
+      "arguments_valid": true,
+      "source": "Règles CityFlow",
+      "alternatives": [
+        "Lire une autre page du catalogue municipal · 2"
+      ],
+      "action": "next_page",
+      "reason": "Le catalogue contient d’autres résultats."
+    },
+    {
+      "label": "Recherche dans Paris Data",
+      "kind": "tool",
+      "tool": "search_events",
+      "status": "ok",
+      "ms": 2,
+      "summary": "100 fiches consultées, 23 séances correspondant aux thèmes.",
+      "params": {
+        "jour": "2027-02-06",
+        "page": 2,
+        "taille": 100
+      },
+      "arguments_valid": true,
+      "source": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Vérification des séances",
+      "kind": "validation",
+      "tool": "verify_event",
+      "status": "ok",
+      "ms": 2,
+      "summary": "3 admissibles sur 35. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Paris Data · Europe/Paris",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Localisation de Châtelet",
+      "kind": "tool",
+      "tool": "geocode_location",
+      "status": "ok",
+      "ms": 0,
+      "summary": "Point de départ et de retour localisé par IGN.",
+      "params": {
+        "lieu": "Place du Châtelet 75001 Paris"
+      },
+      "arguments_valid": true,
+      "source": "https://data.geopf.fr/geocodage/search",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Itinéraire piéton",
+      "kind": "tool",
+      "tool": "calculate_route",
+      "status": "ok",
+      "ms": 0,
+      "summary": "3618 m · 3629 s avant arrondi et marge.",
+      "params": {
+        "départ": "Châtelet",
+        "arrivée": "127011-0",
+        "profil": "pedestrian",
+        "marge_min": 5
+      },
+      "arguments_valid": true,
+      "source": "https://data.geopf.fr/navigation/itineraire",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Itinéraire piéton",
+      "kind": "tool",
+      "tool": "calculate_route",
+      "status": "ok",
+      "ms": 0,
+      "summary": "5160 m · 5167 s avant arrondi et marge.",
+      "params": {
+        "départ": "127011-0",
+        "arrivée": "89835-0",
+        "profil": "pedestrian",
+        "marge_min": 5
+      },
+      "arguments_valid": true,
+      "source": "https://data.geopf.fr/navigation/itineraire",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Itinéraire piéton",
+      "kind": "tool",
+      "tool": "calculate_route",
+      "status": "ok",
+      "ms": 0,
+      "summary": "2418 m · 2434 s avant arrondi et marge.",
+      "params": {
+        "départ": "89835-0",
+        "arrivée": "Châtelet",
+        "profil": "pedestrian",
+        "marge_min": 5
+      },
+      "arguments_valid": true,
+      "source": "https://data.geopf.fr/navigation/itineraire",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Itinéraire piéton",
+      "kind": "tool",
+      "tool": "calculate_route",
+      "status": "ok",
+      "ms": 0,
+      "summary": "5068 m · 5060 s avant arrondi et marge.",
+      "params": {
+        "départ": "127011-0",
+        "arrivée": "126632-0",
+        "profil": "pedestrian",
+        "marge_min": 5
+      },
+      "arguments_valid": true,
+      "source": "https://data.geopf.fr/navigation/itineraire",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Itinéraire piéton",
+      "kind": "tool",
+      "tool": "calculate_route",
+      "status": "ok",
+      "ms": 0,
+      "summary": "2000 m · 2001 s avant arrondi et marge.",
+      "params": {
+        "départ": "126632-0",
+        "arrivée": "Châtelet",
+        "profil": "pedestrian",
+        "marge_min": 5
+      },
+      "arguments_valid": true,
+      "source": "https://data.geopf.fr/navigation/itineraire",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Construction du parcours",
+      "kind": "tool",
+      "tool": "solve_schedule",
+      "status": "ok",
+      "ms": 0,
+      "summary": "2 combinaison(s) réalisable(s). Sélection selon les préférences et la marche.",
+      "params": {
+        "séances": 3,
+        "trajets": 5
+      },
+      "arguments_valid": true,
+      "source": "Solveur Python",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Contrôle indépendant",
+      "kind": "validation",
+      "tool": "validate_plan",
+      "status": "ok",
+      "ms": 0,
+      "summary": "Aucun chevauchement. Budget nul, durée, marges et échéance de retour respectés.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "CityFlow",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Génération du calendrier",
+      "kind": "tool",
+      "tool": "export_calendar",
+      "status": "ok",
+      "ms": 3,
+      "summary": "5 entrées relues, heures locales et identifiants vérifiés.",
+      "params": {
+        "fuseau": "Europe/Paris"
+      },
+      "arguments_valid": true,
+      "source": "icalendar",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    }
+  ],
+  "findings": [
+    {
+      "title": "Créez et enregistrez votre musique en studio",
+      "reason": "ordre des heures invalide, gratuité non établie, réservation ou accès incertain",
+      "url": "https://www.paris.fr/evenements/creez-et-enregistrez-votre-musique-en-studio-85783",
+      "status": "Contradicted"
+    }
+  ],
+  "segments": [
+    {
+      "type": "trajet",
+      "start": "2027-02-06T09:00:00+01:00",
+      "end": "2027-02-06T10:06:00+01:00",
+      "cents": 0,
+      "title": "",
+      "description": "",
+      "location": "",
+      "url": "",
+      "id": "",
+      "category": "",
+      "proofs": [],
+      "a": "Châtelet",
+      "b": "127011-0",
+      "margin_min": 5,
+      "seconds_engine": 3629.1,
+      "distance_m": 3618.5
+    },
+    {
+      "type": "activité",
+      "start": "2027-02-06T10:30:00+01:00",
+      "end": "2027-02-06T12:00:00+01:00",
+      "cents": 0,
+      "title": "Plume à la page, spécial \"Prix des lecteurs et lectrices\"",
+      "description": "Atelier · Littérature · Public jeunes et adultes. A partir de 15 ans. Entrée gratuite, sans réservation obligatoire.",
+      "location": "Bibliothèque Saint-Eloi, 23 rue du Colonel Rozanoff",
+      "url": "https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecteurs-et-lectrices-127011",
+      "id": "127011-0",
+      "category": "Atelier",
+      "proofs": [
+        {
+          "label": "Date et heures locales",
+          "value": "2027-02-06 · 10:30 – 12:00",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecteurs-et-lectrices-127011",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "Le samedi 06 février 2027 de 10h30 à 12h00",
+          "detail": ""
+        },
+        {
+          "label": "Lieu",
+          "value": "Bibliothèque Saint-Eloi, 23 rue du Colonel Rozanoff",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecteurs-et-lectrices-127011",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "Bibliothèque Saint-Eloi, 23 rue du Colonel Rozanoff",
+          "detail": ""
+        },
+        {
+          "label": "Tarif",
+          "value": "Gratuit",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecteurs-et-lectrices-127011",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "gratuit",
+          "detail": ""
+        },
+        {
+          "label": "Accès",
+          "value": "sans réservation",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecteurs-et-lectrices-127011",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "non",
+          "detail": ""
+        },
+        {
+          "label": "Public",
+          "value": "adulte",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecteurs-et-lectrices-127011",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "Public jeunes et adultes. A partir de 15 ans.",
+          "detail": ""
+        },
+        {
+          "label": "Décalage UTC de la source",
+          "value": "Europe/Paris · +0100",
+          "status": "Contradicted",
+          "source": "https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecteurs-et-lectrices-127011",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "2027-02-06T10:30:00+02:00 / 2027-02-06T12:00:00+02:00",
+          "detail": "Le libellé local de la séance établit les heures. Le décalage brut n’a pas été appliqué."
+        },
+        {
+          "label": "Places disponibles",
+          "value": "Information indisponible",
+          "status": "Unknown",
+          "source": "https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecteurs-et-lectrices-127011",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "",
+          "detail": ""
+        }
+      ],
+      "a": "",
+      "b": "",
+      "margin_min": 0,
+      "seconds_engine": 0.0,
+      "distance_m": 0.0
+    },
+    {
+      "type": "trajet",
+      "start": "2027-02-06T12:00:00+01:00",
+      "end": "2027-02-06T13:30:00+01:00",
+      "cents": 0,
+      "title": "",
+      "description": "",
+      "location": "",
+      "url": "",
+      "id": "",
+      "category": "",
+      "proofs": [],
+      "a": "127011-0",
+      "b": "126632-0",
+      "margin_min": 5,
+      "seconds_engine": 5060.2,
+      "distance_m": 5068.1
+    },
+    {
+      "type": "activité",
+      "start": "2027-02-06T16:00:00+01:00",
+      "end": "2027-02-06T17:30:00+01:00",
+      "cents": 0,
+      "title": "Une journée à Versailles",
+      "description": "Concert · Tout public. Entrée gratuite, sans réservation obligatoire.",
+      "location": "Mairie du 9e arrondissement, 6 rue Drouot",
+      "url": "https://www.paris.fr/evenements/une-journee-a-versailles-126632",
+      "id": "126632-0",
+      "category": "Concert",
+      "proofs": [
+        {
+          "label": "Date et heures locales",
+          "value": "2027-02-06 · 16:00 – 17:30",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/une-journee-a-versailles-126632",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "Le samedi 06 février 2027 de 16h00 à 17h30",
+          "detail": ""
+        },
+        {
+          "label": "Lieu",
+          "value": "Mairie du 9e arrondissement, 6 rue Drouot",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/une-journee-a-versailles-126632",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "Mairie du 9e arrondissement, 6 rue Drouot",
+          "detail": ""
+        },
+        {
+          "label": "Tarif",
+          "value": "Gratuit",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/une-journee-a-versailles-126632",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "gratuit",
+          "detail": ""
+        },
+        {
+          "label": "Accès",
+          "value": "sans réservation",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/une-journee-a-versailles-126632",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "non",
+          "detail": ""
+        },
+        {
+          "label": "Public",
+          "value": "adulte",
+          "status": "Verified",
+          "source": "https://www.paris.fr/evenements/une-journee-a-versailles-126632",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "Tout public.",
+          "detail": ""
+        },
+        {
+          "label": "Décalage UTC de la source",
+          "value": "Europe/Paris · +0100",
+          "status": "Contradicted",
+          "source": "https://www.paris.fr/evenements/une-journee-a-versailles-126632",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "2027-02-06T16:00:00+02:00 / 2027-02-06T17:30:00+02:00",
+          "detail": "Le libellé local de la séance établit les heures. Le décalage brut n’a pas été appliqué."
+        },
+        {
+          "label": "Places disponibles",
+          "value": "Information indisponible",
+          "status": "Unknown",
+          "source": "https://www.paris.fr/evenements/une-journee-a-versailles-126632",
+          "checked_at": "2026-12-27T08:07:10+00:00",
+          "raw": "",
+          "detail": ""
+        }
+      ],
+      "a": "",
+      "b": "",
+      "margin_min": 0,
+      "seconds_engine": 0.0,
+      "distance_m": 0.0
+    },
+    {
+      "type": "trajet",
+      "start": "2027-02-06T17:30:00+01:00",
+      "end": "2027-02-06T18:09:00+01:00",
+      "cents": 0,
+      "title": "",
+      "description": "",
+      "location": "",
+      "url": "",
+      "id": "",
+      "category": "",
+      "proofs": [],
+      "a": "126632-0",
+      "b": "Châtelet",
+      "margin_min": 5,
+      "seconds_engine": 2001.4,
+      "distance_m": 2000.5
+    }
+  ],
+  "total_cents": 0,
+  "calendar_url": "/api/missions/d80cbb3edf1246b78d5f8ba75a1faec4/calendar",
+  "counts": {
+    "séances": 35,
+    "admissibles": 3,
+    "gratuité non établie, réservation ou accès incertain": 13,
+    "ordre des heures invalide, gratuité non établie, réservation ou accès incertain": 1,
+    "aucune heure locale explicite et applicable, gratuité non établie": 1,
+    "aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain": 8,
+    "réservation ou accès incertain": 2,
+    "public adulte non établi": 3,
+    "public adulte non établi, réservation ou accès incertain": 1,
+    "public adulte non établi, gratuité non établie, réservation ou accès incertain": 1,
+    "aucune heure locale explicite et applicable, public adulte non établi, gratuité non établie, réservation ou accès incertain": 1,
+    "aucune heure locale explicite et applicable, réservation ou accès incertain": 1
+  }
+}

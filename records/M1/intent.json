@@ -1,0 +1,17 @@
+[
+  {
+    "hash": "593b83278f7815e7e445fc4f8e7067763412f839046549ca39423796e6c8a290",
+    "response": {
+      "content": "{\n  \"day\": \"2027-02-06\",\n  \"timezone\": \"Europe\\/Paris\",\n  \"start\": \"09:00\",\n  \"end\": \"22:00\",\n  \"origin\": \"Châtelet\",\n  \"destination\": \"Châtelet\",\n  \"goals\": [\n    \"culture\",\n    \"culture\"\n  ],\n  \"max_eur\": 0,\n  \"modes\": [\n    \"marche\"\n  ],\n  \"min_minutes\": 30,\n  \"preferences\": []\n}"
+    },
+    "usage": {
+      "calls": 1,
+      "tokens_in": 344,
+      "tokens_out": 120,
+      "tavily_credits": 0,
+      "cost_usd": 7.04e-05
+    },
+    "reserved": 5152,
+    "ms": 875
+  }
+]

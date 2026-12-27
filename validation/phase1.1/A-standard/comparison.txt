@@ -1,0 +1,63 @@
+Comparer les modes
+
+Une même demande, deux stratégies de recherche.
+
+Exécution en direct
+
+Le samedi 6 février 2027, propose-moi deux activités culturelles gratuites à Paris. Départ de Châtelet à 9 h et retour à Châtelet au plus tard à 22 h. Je marche uniquement.
+
+Standard
+Terminée
+
+Programme vérifié sur les séances publiées.
+
+Plume à la page, spécial "Prix des lecteurs et lectrices"
+Une journée à Versailles
+Contraintes respectées
+Oui
+Durée
+554 ms
+Appels LLM / outils
+1 / 10
+Tokens entrée / sortie
+204 / 64
+Coût Nebius estimé
+0,0000396 $
+Crédits Tavily
+0
+Activation de l’agent
+Non
+Difficulté
+Thème ou nombre de séances manquant
+Récupération
+Réussie
+Agentique
+Terminée
+
+Programme vérifié sur les séances publiées.
+
+Plume à la page, spécial "Prix des lecteurs et lectrices"
+Une journée à Versailles
+Contraintes respectées
+Oui
+Durée
+1,41 s
+Appels LLM / outils
+1 / 10
+Tokens entrée / sortie
+204 / 64
+Coût Nebius estimé
+0,0000396 $
+Crédits Tavily
+0
+Activation de l’agent
+Non
+Difficulté
+Thème ou nombre de séances manquant
+Récupération
+Réussie
+
+Un deuxième lancement consomme des crédits. Le cache partagé peut réduire la latence du second passage.
+
+Paris · Europe/Paris
+Données issues de Que Faire à Paris ? — Ville de Paris (ODbL) · IGN · BD TOPO® · BAN via IGN · Licences

@@ -1,0 +1,2234 @@
+{
+  "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-": {
+    "utc": "2026-12-27T08:06:42+00:00",
+    "http": 200,
+    "data": {
+      "modified": "2026-12-27T05:15:10+00:00",
+      "license": "Open Database License (ODbL)",
+      "publisher": "Direction de la Communication - Ville de Paris"
+    }
+  },
+  "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records?select=id%2Curl%2Ctitle%2Caddress_name%2Caddress_street%2Caddress_zipcode%2Clat_lon%2Cqfap_tags%2Coccurrences%2Cdate_description%2Cupdated_at%2Cprice_type%2Caccess_type%2Caudience%2Cprice_detail&where=occurrences+like+%27%2A2027-01-24%2A%27+and+startswith%28address_zipcode%2C%2775%27%29&limit=100&offset=0&order_by=id": {
+    "utc": "2026-12-27T08:06:42+00:00",
+    "http": 200,
+    "data": {
+      "results": [
+        {
+          "id": "11132",
+          "url": "https://www.paris.fr/evenements/cafe-litteraire-11132",
+          "title": "Café littéraire à la Médiathèque de La Canopée",
+          "address_name": "Médiathèque de la Canopée",
+          "address_street": "10 passage de la Canopée",
+          "address_zipcode": "75001",
+          "lat_lon": {
+            "lon": 2.346853,
+            "lat": 48.862399
+          },
+          "qfap_tags": "Littérature;Loisirs",
+          "updated_at": "2026-11-26T13:43:49+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public jeunes et adultes. A partir de 14 ans.",
+          "restriction": false,
+          "schedule_text": "Le samedi 12 juin 2027<br />de 11h00 à 13h00<br />Le samedi 24 avril 2027<br />de 11h00 à 13h00<br />Le samedi 16 janvier 2027<br />de 11h00 à 13h00<br />Le samedi 13 février 2027<br />de 11h00 à 13h00<br />Le samedi 13 mars 2027<br />de 11h00 à 13h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "13588",
+          "url": "https://www.paris.fr/evenements/mercredi-jeux-video-13588",
+          "title": "Mercredi Jeux Vidéo",
+          "address_name": "Médiathèque de la Canopée",
+          "address_street": "10 passage de la Canopée",
+          "address_zipcode": "75001",
+          "lat_lon": {
+            "lon": 2.346853,
+            "lat": 48.862399
+          },
+          "qfap_tags": "Atelier;Enfants;Loisirs",
+          "updated_at": "2026-11-25T11:52:19+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public enfants et jeunes. A partir de 7 ans.",
+          "restriction": false,
+          "schedule_text": "Le mercredi 24 février 2027<br />de 16h00 à 17h30<br />Le mercredi 10 mars 2027<br />de 16h00 à 17h30<br />Le mercredi 24 mars 2027<br />de 16h00 à 17h30<br />Le mercredi 21 avril 2027<br />de 16h00 à 17h30<br />Le mercredi 12 mai 2027<br />de 16h00 à 17h30<br />Le mercredi 26 mai 2027<br />de 16h00 à 17h30<br />Le mercredi 09 juin 2027<br />de 16h00 à 17h30<br />Le mercredi 23 juin 2027<br />de 16h00 à 17h30<br />Le mercredi 13 janvier 2027<br />de 16h00 à 17h30<br />Le mercredi 27 janvier 2027<br />de 16h00 à 17h30<br />",
+          "sessions": []
+        },
+        {
+          "id": "22177",
+          "url": "https://www.paris.fr/evenements/l-inde-a-paris-visite-contee-dans-les-temples-hindous-22177",
+          "title": "L’Inde à Paris : visite contée dans les temples hindous",
+          "address_name": null,
+          "address_street": null,
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.36442990096349,
+            "lat": 48.8891195515231
+          },
+          "qfap_tags": "Balade urbaine;Loisirs",
+          "updated_at": "2026-11-13T12:05:26+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes. A partir de 8 ans.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 14h00 à 17h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T14:00:00+02:00",
+              "raw_end": "2027-01-24T17:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "23327",
+          "url": "https://www.paris.fr/evenements/les-4-saisons-de-vivaldi-ave-maria-et-celebres-concertos-23327",
+          "title": "Les 4 saisons de Vivaldi, Ave Maria et célèbres concertos",
+          "address_name": "Église de La Madeleine",
+          "address_street": "place de la Madeleine",
+          "address_zipcode": "75008",
+          "lat_lon": {
+            "lon": 2.324544,
+            "lat": 48.869452
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-11-24T14:07:50+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public adultes.",
+          "restriction": true,
+          "schedule_text": "Le vendredi 27 août 2027<br />de 20h00 à 21h15<br />Le vendredi 23 juillet 2027<br />de 20h00 à 21h15<br />Le samedi 26 juin 2027<br />de 20h00 à 21h15<br />Le vendredi 11 juin 2027<br />de 20h00 à 21h15<br />Le mardi 25 mai 2027<br />de 20h00 à 21h15<br />Le jeudi 11 mars 2027<br />de 20h00 à 21h15<br />Le vendredi 22 janvier 2027<br />de 20h00 à 21h15<br />Le mardi 02 février 2027<br />de 20h00 à 21h15<br />Le mardi 13 avril 2027<br />de 20h00 à 21h15<br />Le samedi 24 avril 2027<br />de 20h00 à 21h15<br />",
+          "sessions": []
+        },
+        {
+          "id": "38986",
+          "url": "https://www.paris.fr/evenements/atelier-d-ecriture-papillon-38986",
+          "title": "Atelier d'écriture Papillon",
+          "address_name": "L'Atelier sous les Toits",
+          "address_street": "84, rue de Charenton",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.37546698300889,
+            "lat": 48.848590007447
+          },
+          "qfap_tags": "Atelier;Littérature",
+          "updated_at": "2026-07-20T12:10:46+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public adultes. A partir de 18 ans.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 28 février 2027<br />de 15h00 à 18h00<br />Le dimanche 24 janvier 2027<br />de 15h00 à 18h00<br />Le dimanche 23 mai 2027<br />de 15h00 à 18h00<br />Le dimanche 21 mars 2027<br />de 15h00 à 18h00<br />Le dimanche 25 avril 2027<br />de 15h00 à 18h00<br />Le dimanche 20 juin 2027<br />de 15h00 à 18h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T15:00:00+02:00",
+              "raw_end": "2027-01-24T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "41901",
+          "url": "https://www.paris.fr/evenements/copie-de-les-4-saisons-de-vivaldi-ave-maria-et-celebres-adagios-41901",
+          "title": "Les 4 Saisons de Vivaldi, Ave Maria et Célèbres Adagios",
+          "address_name": "Eglise de la Madeleine",
+          "address_street": "Place de la Madeleine",
+          "address_zipcode": "75008",
+          "lat_lon": {
+            "lon": 2.3236819,
+            "lat": 48.8701055
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-11-24T14:00:26+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Le vendredi 20 août 2027<br />de 20h00 à 21h15<br />Le vendredi 06 août 2027<br />de 20h00 à 21h15<br />Le vendredi 16 juillet 2027<br />de 20h45 à 21h15<br />Le jeudi 24 juin 2027<br />de 20h00 à 21h15<br />Le dimanche 06 juin 2027<br />de 20h00 à 21h15<br />Le mardi 18 mai 2027<br />de 20h00 à 21h15<br />Le vendredi 29 janvier 2027<br />de 20h00 à 21h15<br />Le samedi 06 février 2027<br />de 20h00 à 21h15<br />Le vendredi 12 février 2027<br />de 20h00 à 21h15<br />Le lundi 12 avril 2027<br />de  à <br />Le mardi 20 avril 2027<br />de 20h00 à 21h15<br />Le mardi 06 avril 2027<br />de 20h00 à 21h15<br />Le vendredi 05 mars 2027<br />de 20h00 à 21h15<br />",
+          "sessions": []
+        },
+        {
+          "id": "53241",
+          "url": "https://www.paris.fr/evenements/l-atelier-du-mercredi-a-la-maniere-de-53241",
+          "title": "L'atelier du mercredi | À la manière de…",
+          "address_name": "Bibliothèque L'Heure joyeuse",
+          "address_street": "6-12 rue des Prêtres Saint-Séverin",
+          "address_zipcode": "75005",
+          "lat_lon": {
+            "lon": 2.34494,
+            "lat": 48.851833
+          },
+          "qfap_tags": "Atelier;Enfants;Loisirs",
+          "updated_at": "2026-12-19T10:35:58+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Public enfants. A partir de 7 ans.",
+          "restriction": false,
+          "schedule_text": "Le mercredi 24 février 2027<br />de 14h00 à 15h30<br />Le mardi 26 janvier 2027<br />de 14h00 à 15h30<br />Le mercredi 21 avril 2027<br />de 14h00 à 15h30<br />",
+          "sessions": []
+        },
+        {
+          "id": "74766",
+          "url": "https://www.paris.fr/evenements/les-heures-du-conte-74766",
+          "title": "Lectures à Baldwin",
+          "address_name": "Médiathèque James Baldwin",
+          "address_street": "10 Bis rue Henri Ribière",
+          "address_zipcode": "75019",
+          "lat_lon": {
+            "lon": 2.395622,
+            "lat": 48.876568
+          },
+          "qfap_tags": "Enfants",
+          "updated_at": "2026-12-26T16:37:11+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Le samedi 15 mai 2027<br />de 10h00 à 11h00<br />Le samedi 24 avril 2027<br />de 16h00 à 16h30<br />Le samedi 03 avril 2027<br />de 10h30 à 11h30<br />Le samedi 20 février 2027<br />de 10h30 à 11h30<br />Le samedi 09 janvier 2027<br />de 10h30 à 11h30<br />Le samedi 24 avril 2027<br />de 10h30 à 11h30<br />Le samedi 06 mars 2027<br />de 10h30 à 11h30<br />Le samedi 09 janvier 2027<br />de 16h00 à 16h30<br />Le samedi 06 février 2027<br />de 16h00 à 16h30<br />Le samedi 20 février 2027<br />de 16h00 à 16h30<br />Le samedi 06 mars 2027<br />de 16h00 à 16h30<br />Le samedi 03 avril 2027<br />de 16h00 à 16h30<br />",
+          "sessions": []
+        },
+        {
+          "id": "85783",
+          "url": "https://www.paris.fr/evenements/creez-et-enregistrez-votre-musique-en-studio-85783",
+          "title": "Créez et enregistrez votre musique en studio",
+          "address_name": "DMT LAB Studio",
+          "address_street": "13, rue Santeuil",
+          "address_zipcode": "75005",
+          "lat_lon": {
+            "lon": 2.35418097225678,
+            "lat": 48.8401410071366
+          },
+          "qfap_tags": "Atelier;Enfants;Loisirs",
+          "updated_at": "2026-06-25T09:53:12+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes. A partir de 10 ans.",
+          "restriction": false,
+          "schedule_text": "Du mercredi 01 janvier 2025 au vendredi 31 décembre 2027 : <br />lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche<br /> de 12h00 à 12h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T12:00:00+02:00",
+              "raw_end": "2027-01-24T12:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "91544",
+          "url": "https://www.paris.fr/evenements/cafe-signes-jeux-seniors-et-pour-tous-tes-91544",
+          "title": "Café Signes & Jeux en LSF - Seniors et pour tous.tes",
+          "address_name": "Maison des Réfugiés",
+          "address_street": "10bis Rue Henri Ribière",
+          "address_zipcode": "75019",
+          "lat_lon": {
+            "lon": 2.39562202356552,
+            "lat": 48.8765680039658
+          },
+          "qfap_tags": "Atelier;Loisirs;Solidarité",
+          "updated_at": "2026-12-17T16:49:28+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public adultes.",
+          "restriction": false,
+          "schedule_text": "Le jeudi 24 juin 2027<br />de 14h00 à 17h00<br />Le jeudi 20 mai 2027<br />de 14h00 à 17h00<br />Le jeudi 15 avril 2027<br />de 14h00 à 17h00<br />Le jeudi 18 mars 2027<br />de 14h00 à 17h00<br />Le jeudi 18 février 2027<br />de 14h00 à 17h00<br />Le jeudi 21 janvier 2027<br />de 14h00 à 17h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "92345",
+          "url": "https://www.paris.fr/evenements/auditions-25-26-92345",
+          "title": "Auditions 26-27",
+          "address_name": "Conservatoire à rayonnement régional de Paris - Ida Rubinstein",
+          "address_street": "14, rue de Madrid",
+          "address_zipcode": "75008",
+          "lat_lon": {
+            "lon": 2.32069904092731,
+            "lat": 48.8785160001733
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-12-18T14:56:02+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public jeunes et adultes.",
+          "restriction": false,
+          "schedule_text": "Le mardi 26 janvier 2027<br />de 18h30 à 20h00<br />Le jeudi 25 février 2027<br />de 18h30 à 20h00<br />Le mardi 16 mars 2027<br />de 18h30 à 20h00<br />Le vendredi 19 mars 2027<br />de 18h30 à 20h00<br />Le lundi 24 mai 2027<br />de 18h30 à 20h00<br />Le lundi 08 mars 2027<br />de 17h30 à 19h00<br />Le samedi 09 janvier 2027<br />de 15h00 à 18h00<br />Le jeudi 21 janvier 2027<br />de 19h00 à 22h00<br />Le jeudi 04 février 2027<br />de 19h00 à 22h00<br />Le jeudi 28 janvier 2027<br />de 18h00 à 21h00<br />Le mardi 02 février 2027<br />de 18h00 à 21h00<br />Le lundi 01 février 2027<br />de 18h45 à 19h30<br />Le jeudi 04 mars 2027<br />de 10h00 à 18h00<br />Le mardi 23 février 2027<br />de 18h00 à 20h00<br />Le mercredi 24 février 2027<br />de 18h30 à 20h00<br />Le mardi 09 mars 2027<br />de 18h00 à 20h00<br />Le mercredi 10 mars 2027<br />de 18h30 à 20h00<br />Le lundi 22 mars 2027<br />de 18h00 à 20h00<br />Le mercredi 16 juin 2027<br />de 18h30 à 20h00<br />Le jeudi 17 juin 2027<br />de 17h00 à 19h00<br />Le mercredi 03 février 2027<br />de 18h00 à 20h30<br />Le vendredi 05 février 2027<br />de 18h30 à 20h30<br />Le jeudi 22 avril 2027<br />de 19h00 à 20h30<br />Le mercredi 20 janvier 2027<br />de 13h30 à 14h30<br />Le samedi 30 janvier 2027<br />de 14h30 à 16h00<br />Le jeudi 14 janvier 2027<br />de 20h30 à 21h30<br />Le mardi 23 mars 2027<br />de 18h30 à 20h30<br />Le mardi 26 janvier 2027<br />de 18h00 à 21h00<br />Le mardi 02 février 2027<br />de 19h00 à 22h00<br />Le vendredi 22 janvier 2027<br />de 18h00 à 21h00<br />Le jeudi 13 mai 2027<br />de 18h30 à 19h30<br />Le lundi 25 janvier 2027<br />de 17h45 à 21h45<br />Le jeudi 25 mars 2027<br />de 18h30 à 20h30<br />Le lundi 21 juin 2027<br />de 17h45 à 20h45<br />Le mardi 05 janvier 2027<br />de 18h30 à 20h30<br />Le vendredi 02 avril 2027<br />de 18h30 à 20h30<br />Le lundi 01 mars 2027<br />de 18h30 à 20h30<br />Le jeudi 28 janvier 2027<br />de 19h00 à 21h00<br />Le vendredi 11 juin 2027<br />de 18h30 à 20h30<br />Le jeudi 07 janvier 2027<br />de 18h30 à 20h30<br />Le vendredi 26 mars 2027<br />de 18h30 à 20h30<br />Le vendredi 29 janvier 2027<br />de 18h30 à 20h30<br />Le mardi 19 janvier 2027<br />de 20h00 à 22h00<br />Le mercredi 03 février 2027<br />de 18h30 à 20h30<br />Le jeudi 04 février 2027<br />de 18h00 à 21h00<br />Le lundi 15 mars 2027<br />de 17h30 à 21h30<br />Le mercredi 24 mars 2027<br />de 18h00 à 20h30<br />Le samedi 27 mars 2027<br />de 15h00 à 17h00<br />Le mercredi 31 mars 2027<br />de 18h30 à 20h30<br />Le lundi 03 mai 2027<br />de 17h30 à 20h30<br />Le samedi 22 mai 2027<br />de 15h00 à 18h00<br />Le jeudi 03 juin 2027<br />de 19h00 à 21h00<br />Le vendredi 04 juin 2027<br />de 18h30 à 20h30<br />Le mercredi 09 juin 2027<br />de 18h30 à 20h30<br />Le jeudi 10 juin 2027<br />de 18h30 à 22h00<br />Le jeudi 21 janvier 2027<br />de 18h30 à 21h30<br />Le lundi 14 juin 2027<br />de 17h30 à 22h00<br />Le vendredi 18 juin 2027<br />de 18h30 à 20h30<br />Le samedi 19 juin 2027<br />de 15h00 à 18h00<br />Le samedi 16 janvier 2027<br />de 16h00 à 18h00<br />Le vendredi 22 janvier 2027<br />de 18h00 à 21h00<br />Le samedi 06 mars 2027<br />de 16h00 à 18h00<br />Le samedi 27 mars 2027<br />de 16h00 à 18h00<br />Le jeudi 01 avril 2027<br />de 18h00 à 22h00<br />Le vendredi 21 mai 2027<br />de 18h00 à 22h00<br />Le samedi 05 juin 2027<br />de 16h00 à 18h00<br />Le vendredi 11 juin 2027<br />de 18h00 à 21h00<br />Le mercredi 03 février 2027<br />de 18h30 à 20h30<br />Le samedi 27 février 2027<br />de 15h00 à 17h00<br />Le mardi 19 janvier 2027<br />de 19h30 à 21h30<br />",
+          "sessions": []
+        },
+        {
+          "id": "92346",
+          "url": "https://www.paris.fr/evenements/master-classes-ateliers-rencontres-restitutions-et-conferences-92346",
+          "title": "Master classes, ateliers, rencontres, restitutions et conférences",
+          "address_name": "Conservatoire à rayonnement régional de Paris - Ida Rubinstein",
+          "address_street": "14, rue de Madrid",
+          "address_zipcode": "75008",
+          "lat_lon": {
+            "lon": 2.32069904092731,
+            "lat": 48.8785160001733
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-12-16T17:53:50+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public jeunes et adultes.",
+          "restriction": false,
+          "schedule_text": "Le jeudi 14 janvier 2027<br />de 18h30 à 20h00<br />Le mercredi 13 janvier 2027<br />de 19h00 à 20h30<br />Le vendredi 12 mars 2027<br />de 14h00 à 17h00<br />Le samedi 23 janvier 2027<br />de 10h00 à 17h00<br />Le jeudi 21 janvier 2027<br />de 14h00 à 17h00<br />Le vendredi 05 mars 2027<br />de 10h00 à 17h00<br />Le samedi 06 mars 2027<br />de 10h00 à 17h00<br />Le mercredi 24 mars 2027<br />de 18h00 à 19h30<br />Le jeudi 11 mars 2027<br />de 19h00 à 20h00<br />Le jeudi 04 février 2027<br />de 14h00 à 17h00<br />Le mercredi 03 février 2027<br />de 14h00 à 17h00<br />Le jeudi 25 mars 2027<br />de 10h00 à 17h00<br />Le vendredi 30 avril 2027<br />de 17h30 à 19h30<br />Le vendredi 21 mai 2027<br />de 14h00 à 17h00<br />Le vendredi 28 mai 2027<br />de 10h00 à 17h00<br />Le vendredi 02 avril 2027<br />de 10h00 à 17h00<br />Le jeudi 01 avril 2027<br />de 19h00 à 20h00<br />Le vendredi 19 mars 2027<br />de 10h00 à 19h00<br />Le jeudi 18 mars 2027<br />de 10h00 à 17h00<br />Le vendredi 12 mars 2027<br />de 14h00 à 17h00<br />Le dimanche 07 mars 2027<br />de 10h00 à 18h00<br />Le samedi 06 mars 2027<br />de 10h00 à 12h00<br />Le jeudi 04 mars 2027<br />de 10h00 à 17h00<br />Le jeudi 25 février 2027<br />de 14h00 à 17h00<br />Le vendredi 05 février 2027<br />de 10h00 à 17h00<br />Le mercredi 27 janvier 2027<br />de 10h00 à 17h00<br />Le vendredi 22 janvier 2027<br />de 14h00 à 17h00<br />Le samedi 16 janvier 2027<br />de 10h00 à 12h00<br />Le vendredi 15 janvier 2027<br />de 10h00 à 17h00<br />Le vendredi 05 février 2027<br />de 10h00 à 17h00<br />Le jeudi 04 février 2027<br />de 10h00 à 17h00<br />Le vendredi 22 janvier 2027<br />de 10h00 à 13h00<br />Le jeudi 21 janvier 2027<br />de 10h00 à 13h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "108249",
+          "url": "https://www.paris.fr/evenements/spectacle-je-ne-veux-pas-la-faire-vian-prevert-perec-108249",
+          "title": "Spectacle - Je ne veux pas la faire - Vian, Prévert, Perec",
+          "address_name": "Comédie des 3 Bornes",
+          "address_street": "32 rue des Trois Bornes",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.37547201215079,
+            "lat": 48.8675139978842
+          },
+          "qfap_tags": "Théâtre",
+          "updated_at": "2026-09-21T14:09:21+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public jeunes et adultes.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 15h00 à 16h00<br />Le dimanche 17 janvier 2027<br />de 15h00 à 16h00<br />Le dimanche 10 janvier 2027<br />de 15h00 à 16h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T15:00:00+02:00",
+              "raw_end": "2027-01-24T16:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "108911",
+          "url": "https://www.paris.fr/evenements/eros-hypnos-otwarta-brama-108911",
+          "title": "Eros-Hypnos, otwarta brama",
+          "address_name": "Théâtre Elizabeth Czerczuk",
+          "address_street": "20, rue Marsoulan",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.40337603837409,
+            "lat": 48.8465930190154
+          },
+          "qfap_tags": "Art contemporain;Danse;Théâtre",
+          "updated_at": "2026-12-22T15:47:54+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public jeunes et adultes. A partir de 14 ans.",
+          "restriction": true,
+          "schedule_text": "Le jeudi 24 juin 2027<br />de 20h00 à 22h00<br />Le samedi 05 juin 2027<br />de 20h00 à 22h00<br />Le jeudi 08 avril 2027<br />de 20h00 à 22h00<br />Le samedi 06 mars 2027<br />de 20h00 à 22h00<br />Le jeudi 28 janvier 2027<br />de 20h00 à 22h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "110938",
+          "url": "https://www.paris.fr/evenements/distribution-etudiante-110938",
+          "title": "Distributions étudiantes",
+          "address_name": "La Gaîté Lyrique",
+          "address_street": "3 bis Rue Papin",
+          "address_zipcode": "75003",
+          "lat_lon": {
+            "lon": 2.35376780000001,
+            "lat": 48.8667047
+          },
+          "qfap_tags": "Solidarité",
+          "updated_at": "2026-12-23T11:35:02+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes.",
+          "restriction": false,
+          "schedule_text": "Le mercredi 23 juin 2027<br />de 16h00 à 18h30<br />Le mercredi 19 mai 2027<br />de 16h00 à 18h30<br />Le mercredi 21 avril 2027<br />de 16h00 à 18h30<br />Le mercredi 20 janvier 2027<br />de 16h00 à 18h30<br />Le mercredi 17 février 2027<br />de 16h00 à 18h30<br />Le mercredi 24 mars 2027<br />de 16h00 à 18h30<br />",
+          "sessions": []
+        },
+        {
+          "id": "111025",
+          "url": "https://www.paris.fr/evenements/art3f-paris-111025",
+          "title": "art3f Paris",
+          "address_name": "Porte de Versailles",
+          "address_street": "1, place de la Porte de Versailles",
+          "address_zipcode": "75015",
+          "lat_lon": {
+            "lon": 2.28870799871567,
+            "lat": 48.8320329826474
+          },
+          "qfap_tags": "Art contemporain;Peinture;Salon",
+          "updated_at": "2026-05-04T18:05:11+00:00",
+          "price_type": "payant",
+          "access_type": "non",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Du vendredi 22 janvier 2027 au dimanche 24 janvier 2027 : <br />dimanche<br /> de 10h00 à 19h00<br />samedi<br /> de 10h00 à 19h00<br />vendredi<br /> de 13h00 à 21h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T10:00:00+02:00",
+              "raw_end": "2027-01-24T19:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "111845",
+          "url": "https://www.paris.fr/evenements/hippoh-dance-bar-111845",
+          "title": "Scène ouverte dansée : HippoH Dance Bar",
+          "address_name": "La Gaîté Lyrique",
+          "address_street": "3 bis Rue Papin",
+          "address_zipcode": "75003",
+          "lat_lon": {
+            "lon": 2.35376780000001,
+            "lat": 48.8667047
+          },
+          "qfap_tags": "Danse",
+          "updated_at": "2026-12-23T11:33:12+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Le mercredi 23 juin 2027<br />de 19h00 à 21h00<br />Le mercredi 19 mai 2027<br />de 19h00 à 21h00<br />Le jeudi 22 avril 2027<br />de 19h00 à 21h00<br />Le mercredi 24 mars 2027<br />de 19h00 à 21h00<br />Le mercredi 17 février 2027<br />de 19h00 à 21h00<br />Le mercredi 20 janvier 2027<br />de 19h00 à 21h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "112474",
+          "url": "https://www.paris.fr/evenements/thrice-de-damien-jalet-112474",
+          "title": "« Thrice » de Damien Jalet",
+          "address_name": "Chaillot - Théâtre national de la Danse",
+          "address_street": "1, place du Trocadéro et du 11 novembre",
+          "address_zipcode": "75016",
+          "lat_lon": {
+            "lon": 2.28834196100399,
+            "lat": 48.8629049988756
+          },
+          "qfap_tags": "Danse;Spectacle musical",
+          "updated_at": "2026-05-29T12:34:39+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Du vendredi 22 janvier 2027 au vendredi 29 janvier 2027 : <br />dimanche<br /> de 15h00 à 16h00<br />samedi<br /> de 17h00 à 18h00<br />mardi, mercredi, jeudi, vendredi<br /> de 19h30 à 20h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T15:00:00+02:00",
+              "raw_end": "2027-01-24T16:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "113764",
+          "url": "https://www.paris.fr/evenements/des-livres-et-des-biberons-113764",
+          "title": "Des livres et des biberons",
+          "address_name": "Médiathèque Violette Leduc",
+          "address_street": "18 rue Faidherbe",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.38396,
+            "lat": 48.851596
+          },
+          "qfap_tags": "Enfants",
+          "updated_at": "2026-11-18T13:17:39+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public tout-petits. Jusqu'à 3 ans.",
+          "restriction": false,
+          "schedule_text": "Le mercredi 21 avril 2027<br />de 10h00 à 11h00<br />Le mercredi 24 mars 2027<br />de 10h00 à 11h00<br />Le mercredi 10 mars 2027<br />de 10h00 à 11h00<br />Le mercredi 24 février 2027<br />de 10h00 à 11h00<br />Le mercredi 27 janvier 2027<br />de 10h00 à 11h00<br />Le mercredi 13 janvier 2027<br />de 10h00 à 11h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "115148",
+          "url": "https://www.paris.fr/evenements/ateliers-en-duo-parent-enfant-danse-yoga-3-6-ans-ou-6-10-ans-115148",
+          "title": "Ateliers DANSE-YOGA PARENT-ENFANT 3-5 ans",
+          "address_name": "Studio DTM",
+          "address_street": "6 rue de la Folie-Méricourt, 75011 Paris",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.37471797614111,
+            "lat": 48.86153598263
+          },
+          "qfap_tags": "Atelier;Enfants;Loisirs",
+          "updated_at": "2026-12-14T08:32:11+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public enfants. A partir de 3 ans. Jusqu'à 6 ans.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 10h00 à 11h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T10:00:00+02:00",
+              "raw_end": "2027-01-24T11:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "115152",
+          "url": "https://www.paris.fr/evenements/nocturne-parade-une-traversee-merveilleuse-a-travers-l-obscurite-au-theatre-silvia-monfort-115152",
+          "title": "Nocturne (Parade), une traversée merveilleuse à travers l’obscurité au Théâtre Silvia Monfort",
+          "address_name": "Théâtre Silvia Monfort",
+          "address_street": "106 RUE BRANCION",
+          "address_zipcode": "75015",
+          "lat_lon": {
+            "lon": 2.301819,
+            "lat": 48.830303
+          },
+          "qfap_tags": "Cirque",
+          "updated_at": "2026-07-10T15:08:09+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public enfants, jeunes et adultes. A partir de 8 ans.",
+          "restriction": true,
+          "schedule_text": "Du jeudi 21 janvier 2027 au dimanche 24 janvier 2027 : <br />samedi, dimanche<br /> de 15h00 à 16h05<br />jeudi, vendredi, samedi<br /> de 19h30 à 20h35<br />jeudi, vendredi<br /> de 14h30 à 15h35<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T15:00:00+02:00",
+              "raw_end": "2027-01-24T16:05:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "115192",
+          "url": "https://www.paris.fr/evenements/ateliers-cirque-aerien-adultes-115192",
+          "title": "Ateliers cirque aérien adultes",
+          "address_name": "RueWATT",
+          "address_street": "18, rue WATT",
+          "address_zipcode": "75013",
+          "lat_lon": {
+            "lon": 2.38098001218447,
+            "lat": 48.827530014714
+          },
+          "qfap_tags": "Atelier;Cirque;Sport",
+          "updated_at": "2026-07-01T16:34:24+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes. A partir de 16 ans.",
+          "restriction": true,
+          "schedule_text": "Le samedi 03 juillet 2027<br />de 15h00 à 17h00<br />Le samedi 19 juin 2027<br />de 15h00 à 17h00<br />Le samedi 22 mai 2027<br />de 15h00 à 17h00<br />Le samedi 24 avril 2027<br />de 15h00 à 17h00<br />Le samedi 20 mars 2027<br />de 15h00 à 17h00<br />Le samedi 27 février 2027<br />de 15h00 à 17h00<br />Le samedi 23 janvier 2027<br />de 15h00 à 17h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "115877",
+          "url": "https://www.paris.fr/evenements/gouter-musical-baroque-par-l-ensemble-le-damier-115877",
+          "title": "Goûter musical Baroque par l'ensemble Le Damier",
+          "address_name": "Le Pavillon de la Sirène",
+          "address_street": "20, rue Dareau",
+          "address_zipcode": "75014",
+          "lat_lon": {
+            "lon": 2.33751900602948,
+            "lat": 48.831313982993
+          },
+          "qfap_tags": "Spectacle musical",
+          "updated_at": "2026-08-17T15:48:25+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public tout-petits, enfants et adultes.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 16h00 à 16h40<br />Le dimanche 24 janvier 2027<br />de 11h00 à 11h40<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T11:00:00+02:00",
+              "raw_end": "2027-01-24T11:40:00+02:00"
+            },
+            {
+              "raw_start": "2027-01-24T16:00:00+02:00",
+              "raw_end": "2027-01-24T16:40:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "115889",
+          "url": "https://www.paris.fr/evenements/ateliers-de-decouverte-instrumentale-pour-enfants-115889",
+          "title": "Ateliers de découverte instrumentale pour enfants",
+          "address_name": "Le Pavillon de la Sirène",
+          "address_street": "20 rue Dareau",
+          "address_zipcode": "75014",
+          "lat_lon": {
+            "lon": 2.351828,
+            "lat": 48.856578
+          },
+          "qfap_tags": "Atelier",
+          "updated_at": "2026-07-07T15:39:57+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public enfants et jeunes.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 21 mars 2027<br />de 16h00 à 17h15<br />Le dimanche 28 février 2027<br />de 16h00 à 17h15<br />Le dimanche 31 janvier 2027<br />de 16h00 à 17h15<br />Le dimanche 24 janvier 2027<br />de 16h00 à 17h15<br />Le dimanche 10 janvier 2027<br />de 16h00 à 17h15<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:00:00+02:00",
+              "raw_end": "2027-01-24T17:15:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "116531",
+          "url": "https://www.paris.fr/evenements/christine-zayed-et-moslem-rahal-116531",
+          "title": "Christine Zayed et Moslem Rahal : concert",
+          "address_name": "Théâtre de la Ville - Abbesses",
+          "address_street": "31 rue des Abbesses",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.337389,
+            "lat": 48.884824
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-12-03T11:44:05+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 15h00 à 16h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T15:00:00+02:00",
+              "raw_end": "2027-01-24T16:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "116964",
+          "url": "https://www.paris.fr/evenements/zadkine-et-la-mythologie-116964",
+          "title": "Zadkine et les héros de la mythologie - visite dessinée",
+          "address_name": "Musée Zadkine",
+          "address_street": "100 bis, rue d'Assas",
+          "address_zipcode": "75006",
+          "lat_lon": {
+            "lon": 2.33398,
+            "lat": 48.843099
+          },
+          "qfap_tags": "Atelier;Enfants;Expo",
+          "updated_at": "2026-12-15T10:33:56+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public enfants, jeunes et adultes. A partir de 6 ans.",
+          "restriction": true,
+          "schedule_text": "Le mercredi 13 janvier 2027<br />de 10h30 à 12h00<br />Le mercredi 17 février 2027<br />de 14h30 à 16h00<br />Le jeudi 18 février 2027<br />de 10h30 à 12h00<br />Le mercredi 24 février 2027<br />de 14h30 à 16h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "117029",
+          "url": "https://www.paris.fr/evenements/visites-conferences-pour-les-collections-permanentes-117029",
+          "title": "Visites-conférences pour les collections permanentes",
+          "address_name": "Musée Bourdelle",
+          "address_street": "18, rue Antoine Bourdelle",
+          "address_zipcode": "75015",
+          "lat_lon": {
+            "lon": 2.318588,
+            "lat": 48.842975
+          },
+          "qfap_tags": "Art contemporain;Conférence;Expo",
+          "updated_at": "2026-12-22T15:35:28+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes.",
+          "restriction": true,
+          "schedule_text": "Le samedi 26 juin 2027<br />de 14h00 à 15h30<br />Le dimanche 16 mai 2027<br />de 16h00 à 17h30<br />Le mardi 23 mars 2027<br />de 16h00 à 17h30<br />Le mardi 09 mars 2027<br />de 16h00 à 17h30<br />Le dimanche 21 février 2027<br />de 11h00 à 12h30<br />Le mardi 09 février 2027<br />de 16h00 à 17h30<br />Le samedi 06 février 2027<br />de 11h00 à 12h30<br />Le mardi 02 février 2027<br />de 16h00 à 17h30<br />Le mardi 26 janvier 2027<br />de 16h00 à 17h30<br />Le dimanche 24 janvier 2027<br />de 16h00 à 17h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:00:00+02:00",
+              "raw_end": "2027-01-24T17:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "117516",
+          "url": "https://www.paris.fr/evenements/cycle-de-5-stages-de-systema-117516",
+          "title": "Cycle de 5 stages de Systema 2026-2027",
+          "address_name": "Gymnase de la Cour des Lions",
+          "address_street": "9 rue Alfonse Baudin",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.37042,
+            "lat": 48.860545
+          },
+          "qfap_tags": "Sport",
+          "updated_at": "2026-08-11T10:16:52+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes.",
+          "restriction": true,
+          "schedule_text": "Du samedi 17 avril 2027 au dimanche 18 avril 2027 : <br />samedi<br /> de 15h00 à 19h00<br />dimanche<br /> de 10h00 à 18h00<br />Du samedi 06 mars 2027 au dimanche 07 mars 2027 : <br />samedi<br /> de 15h00 à 19h00<br />dimanche<br /> de 10h00 à 18h00<br />Du samedi 23 janvier 2027 au dimanche 24 janvier 2027 : <br />samedi<br /> de 15h00 à 19h00<br />dimanche<br /> de 10h00 à 18h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T10:00:00+02:00",
+              "raw_end": "2027-01-24T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "117989",
+          "url": "https://www.paris.fr/evenements/billie-holiday-legende-noire-117989",
+          "title": "Billie Holiday. Légende noire",
+          "address_name": "Philharmonie de Paris",
+          "address_street": "221 Av. Jean Jaurès",
+          "address_zipcode": "75019",
+          "lat_lon": {
+            "lon": 2.39355686595773,
+            "lat": 48.8891921088251
+          },
+          "qfap_tags": "Expo",
+          "updated_at": "2026-12-17T16:51:02+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Du vendredi 22 janvier 2027 au dimanche 11 juillet 2027 : <br />samedi, dimanche<br /> de 10h00 à 18h00<br />mardi, mercredi, jeudi, vendredi<br /> de 12h00 à 18h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T10:00:00+02:00",
+              "raw_end": "2027-01-24T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "118014",
+          "url": "https://www.paris.fr/evenements/carte-blanche-a-claire-tabouret-118014",
+          "title": "Carte blanche à Claire Tabouret",
+          "address_name": "Musée Cognacq-Jay",
+          "address_street": "8 rue Elzévir",
+          "address_zipcode": "75003",
+          "lat_lon": {
+            "lon": 2.361468,
+            "lat": 48.858202
+          },
+          "qfap_tags": "Expo",
+          "updated_at": "2026-08-26T10:50:05+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Du mercredi 15 septembre 2027 au dimanche 12 mars 2028 : <br />mardi, mercredi, jeudi, vendredi, samedi, dimanche<br /> de 10h00 à 18h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "123301",
+          "url": "https://www.paris.fr/evenements/danse-et-lsf-atelier-choresigne-pour-enfants-sourds-123301",
+          "title": "Danse et LSF : atelier chorésigne pour enfants sourds",
+          "address_name": "Atelier de Paris / CDCN",
+          "address_street": "2 route du Champ de Manoeuvre",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.45503496492981,
+            "lat": 48.835920006426
+          },
+          "qfap_tags": "Atelier;Danse;Handicap",
+          "updated_at": "2026-10-06T16:47:45+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public enfants et jeunes. A partir de 7 ans. Jusqu'à 12 ans.",
+          "restriction": false,
+          "schedule_text": "Le samedi 24 avril 2027<br />de 10h30 à 12h00<br />Le samedi 20 mars 2027<br />de 10h30 à 12h00<br />Le samedi 06 février 2027<br />de 10h30 à 12h00<br />Le samedi 16 janvier 2027<br />de 10h30 à 12h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "123700",
+          "url": "https://www.paris.fr/evenements/le-cercle-des-jeunes-lecteurs-et-lectrices-de-la-bibliotheque-parmentier-123700",
+          "title": "Le cercle des jeunes lecteurs et lectrices",
+          "address_name": "Bibliothèque Toni Morrison",
+          "address_street": "20 bis avenue Parmentier",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.379035,
+            "lat": 48.860096
+          },
+          "qfap_tags": "Enfants;Littérature",
+          "updated_at": "2026-11-24T17:40:21+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes. A partir de 9 ans.",
+          "restriction": true,
+          "schedule_text": "Le samedi 27 février 2027<br />de 14h00 à 15h30<br />Le samedi 09 janvier 2027<br />de 14h00 à 15h30<br />Le samedi 24 avril 2027<br />de 14h00 à 15h30<br />",
+          "sessions": []
+        },
+        {
+          "id": "123872",
+          "url": "https://www.paris.fr/evenements/creations-engagees-123872",
+          "title": "Créations engagées",
+          "address_name": "MPAA/La Canopée - Maison des Pratiques Artistiques Amateurs",
+          "address_street": "10 passage de La Canopée",
+          "address_zipcode": "75001",
+          "lat_lon": {
+            "lon": 2.346735,
+            "lat": 48.862017
+          },
+          "qfap_tags": "Atelier;Théâtre",
+          "updated_at": "2026-09-15T16:49:00+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes.",
+          "restriction": true,
+          "schedule_text": "Du vendredi 08 janvier 2027 au dimanche 25 juin 2028 : <br />vendredi<br /> de 19h00 à 22h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "124883",
+          "url": "https://www.paris.fr/evenements/bienvenue-a-la-cite-des-bebes-124883",
+          "title": "Bienvenue à la Cité des bébés",
+          "address_name": "Cité des sciences et de l'Industrie",
+          "address_street": "30 Avenue Corentin Cariou",
+          "address_zipcode": "75019",
+          "lat_lon": {
+            "lon": 2.387654,
+            "lat": 48.89568
+          },
+          "qfap_tags": "Enfants",
+          "updated_at": "2026-09-25T11:57:21+00:00",
+          "price_type": "gratuit sous condition",
+          "access_type": "conseillée",
+          "audience": "Public tout-petits.",
+          "restriction": false,
+          "schedule_text": "Du lundi 08 décembre 2025 au lundi 31 décembre 2035 : <br />mardi, mercredi, jeudi, vendredi, samedi, dimanche<br /> de 14h30 à 17h30<br />mardi, mercredi, jeudi, vendredi, samedi, dimanche<br /> de 09h30 à 12h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T09:30:00+02:00",
+              "raw_end": "2027-01-24T12:00:00+02:00"
+            },
+            {
+              "raw_start": "2027-01-24T14:30:00+02:00",
+              "raw_end": "2027-01-24T17:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "125483",
+          "url": "https://www.paris.fr/evenements/lajamdudimanche-la-jam-du-dimanche-d-isaias-alves-125483",
+          "title": "#LaJamDuDimanche LA JAM DU DIMANCHE D’ISAIAS ALVES",
+          "address_name": "Le Baiser Salé",
+          "address_street": "58 Rue des Lombards",
+          "address_zipcode": "75001",
+          "lat_lon": {
+            "lon": 2.3478728,
+            "lat": 48.8598354
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-10-06T10:53:32+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public adultes.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 20h30 à 01h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T20:30:00+02:00",
+              "raw_end": "2027-01-24T01:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "125591",
+          "url": "https://www.paris.fr/evenements/cafe-litteraire-club-des-couronnes-125591",
+          "title": "Café littéraire - \"Club des Couronnes\"",
+          "address_name": "Bibliothèque Naguib Mahfouz",
+          "address_street": "66 rue des Couronnes",
+          "address_zipcode": "75020",
+          "lat_lon": {
+            "lon": 2.385165,
+            "lat": 48.870142
+          },
+          "qfap_tags": "Littérature",
+          "updated_at": "2026-11-18T14:22:31+00:00",
+          "price_type": "gratuit",
+          "access_type": "conseillée",
+          "audience": "Public adultes.",
+          "restriction": false,
+          "schedule_text": "Le samedi 12 juin 2027<br />de 15h30 à 17h00<br />Le samedi 22 mai 2027<br />de 15h30 à 17h00<br />Le samedi 24 avril 2027<br />de 15h30 à 17h00<br />Le samedi 13 mars 2027<br />de 15h30 à 17h00<br />Le samedi 06 février 2027<br />de 15h30 à 17h00<br />Le samedi 16 janvier 2027<br />de 15h30 à 17h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "125707",
+          "url": "https://www.paris.fr/evenements/jazzette-a-la-trockette-2-2-125707",
+          "title": "JAZZETTE à La Trockette 2.",
+          "address_name": "La Trockette",
+          "address_street": "125 Rue du Chemin Vert",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.38374997972684,
+            "lat": 48.8620450156099
+          },
+          "qfap_tags": "Concert;Conférence",
+          "updated_at": "2026-12-14T10:58:33+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public jeunes et adultes.",
+          "restriction": false,
+          "schedule_text": "Le mercredi 20 janvier 2027<br />de 19h30 à 22h00<br />Le mercredi 24 février 2027<br />de 19h30 à 22h00<br />Le mercredi 17 mars 2027<br />de 19h30 à 22h00<br />Le mercredi 21 avril 2027<br />de 19h30 à 22h00<br />Le mercredi 19 mai 2027<br />de 19h30 à 22h00<br />Le mercredi 16 juin 2027<br />de 19h30 à 22h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "125966",
+          "url": "https://www.paris.fr/evenements/la-lecture-c-est-bon-pour-les-bebes-atelier-enfants-parents-mensuel-gratuit-125966",
+          "title": "La lecture, c'est bon pour les bébés ! - Atelier enfants-parents mensuel gratuit",
+          "address_name": "Le Petit Ney",
+          "address_street": "10 avenue de la Porte de Montmartre",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.33691500608666,
+            "lat": 48.8986899838311
+          },
+          "qfap_tags": "Atelier;Enfants;Littérature",
+          "updated_at": "2026-10-14T12:13:30+00:00",
+          "price_type": "gratuit sous condition",
+          "access_type": "conseillée",
+          "audience": "Public tout-petits et adultes.",
+          "restriction": true,
+          "schedule_text": "Le samedi 19 juin 2027<br />de 16h00 à 17h00<br />Le samedi 29 mai 2027<br />de 16h00 à 17h00<br />Le samedi 24 avril 2027<br />de 16h00 à 17h00<br />Le samedi 20 mars 2027<br />de 16h00 à 17h00<br />Le samedi 27 février 2027<br />de 16h00 à 17h00<br />Le samedi 23 janvier 2027<br />de 16h00 à 17h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "126012",
+          "url": "https://www.paris.fr/evenements/et-voila-concerts-gratuits-a-l-accord-parfait-126012",
+          "title": "Et voilà ! Concerts gratuits à l'Accord Parfait",
+          "address_name": "Studio l'Accord Parfait",
+          "address_street": "47 rue Ramey",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.34591297914548,
+            "lat": 48.8897389913396
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-10-14T10:57:51+00:00",
+          "price_type": "gratuit",
+          "access_type": "conseillée",
+          "audience": "Public jeunes et adultes.",
+          "restriction": false,
+          "schedule_text": "Le lundi 24 mai 2027<br />de 20h30 à 21h30<br />Le lundi 26 avril 2027<br />de 20h30 à 21h30<br />Le lundi 08 mars 2027<br />de 20h30 à 21h30<br />Le lundi 25 janvier 2027<br />de 20h30 à 21h30<br />",
+          "sessions": []
+        },
+        {
+          "id": "126833",
+          "url": "https://www.paris.fr/evenements/dansez-ateliers-avec-nuria-rovira-salat-126833",
+          "title": "DANSEZ ! — Ateliers avec Núria Rovira Salat",
+          "address_name": "Le 360 Paris Music Factory",
+          "address_street": "32, rue Myrha",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.35371200477411,
+            "lat": 48.8871900126744
+          },
+          "qfap_tags": "Atelier;Danse",
+          "updated_at": "2026-10-30T10:42:27+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 14 février 2027<br />de 10h00 à 14h00<br />Le dimanche 24 janvier 2027<br />de 10h00 à 14h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T10:00:00+02:00",
+              "raw_end": "2027-01-24T14:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "126896",
+          "url": "https://www.paris.fr/evenements/lieux-dits-ateliers-de-creation-de-la-plasticienne-claire-glorieux-126896",
+          "title": "Lieux-dits : Ateliers créatifs de Claire Glorieux",
+          "address_name": "Bibliothèque François Villon",
+          "address_street": "81, boulevard de la Villette",
+          "address_zipcode": "75010",
+          "lat_lon": {
+            "lon": 2.370797,
+            "lat": 48.877205
+          },
+          "qfap_tags": "Atelier;Loisirs;Solidarité",
+          "updated_at": "2026-12-04T15:24:39+00:00",
+          "price_type": "gratuit",
+          "access_type": "conseillée",
+          "audience": "Public jeunes. A partir de 7 ans.",
+          "restriction": false,
+          "schedule_text": "Le samedi 24 avril 2027<br />de 15h00 à 18h00<br />Le samedi 12 juin 2027<br />de 16h00 à 18h00<br />Le samedi 24 avril 2027<br />de 10h00 à 13h00<br />Le samedi 20 mars 2027<br />de 11h00 à 13h00<br />Le samedi 06 mars 2027<br />de 10h00 à 13h00<br />Le samedi 27 février 2027<br />de 11h00 à 13h00<br />Le samedi 30 janvier 2027<br />de 11h00 à 13h00<br />Le samedi 23 janvier 2027<br />de 10h00 à 12h00<br />Le samedi 16 janvier 2027<br />de 15h00 à 18h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "126898",
+          "url": "https://www.paris.fr/evenements/tr-ng-minh-quy-the-see-of-sadness-126898",
+          "title": "Trương Minh Quý | The See of Sadness",
+          "address_name": "Galerie Bao",
+          "address_street": "49 avenue Parmentier",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.37596897519006,
+            "lat": 48.8630819827612
+          },
+          "qfap_tags": "Art contemporain;Expo",
+          "updated_at": "2026-11-02T10:23:50+00:00",
+          "price_type": "gratuit",
+          "access_type": "conseillée",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Du vendredi 08 janvier 2027 au samedi 27 février 2027 : <br />mercredi, jeudi, vendredi, samedi<br /> de 11h00 à 19h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "127153",
+          "url": "https://www.paris.fr/evenements/stage-adultes-de-gym-feldenkrais-127153",
+          "title": "Stage adultes de gym Feldenkrais",
+          "address_name": "Centre Paris Anim' Jean-Michel Martial",
+          "address_street": "9, rue Tchaïkovski",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.364585,
+            "lat": 48.894165
+          },
+          "qfap_tags": "Atelier;Santé;Sport",
+          "updated_at": "2026-11-06T17:15:13+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes. A partir de 16 ans.",
+          "restriction": true,
+          "schedule_text": "Le samedi 19 juin 2027<br />de 17h00 à 19h00<br />Le samedi 29 mai 2027<br />de 17h00 à 19h00<br />Le samedi 24 avril 2027<br />de 17h00 à 19h00<br />Le samedi 13 mars 2027<br />de 17h00 à 19h00<br />Le samedi 27 février 2027<br />de 17h00 à 19h00<br />Le samedi 23 janvier 2027<br />de 17h00 à 19h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "127229",
+          "url": "https://www.paris.fr/evenements/le-proces-de-jeanne-bloch-127229",
+          "title": "Le Procès de Jeanne Bloch",
+          "address_name": "Théâtre de la Tempête",
+          "address_street": "Cartoucherie, Route du Champ de Manœuvre",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.44900703430176,
+            "lat": 48.8365318973787
+          },
+          "qfap_tags": "Théâtre",
+          "updated_at": "2026-11-12T12:58:55+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public jeunes et adultes. A partir de 15 ans.",
+          "restriction": true,
+          "schedule_text": "Du mercredi 13 janvier 2027 au dimanche 07 février 2027 : <br />dimanche<br /> de 16h00 à 19h00<br />mardi, mercredi, jeudi, vendredi, samedi<br /> de 20h00 à 23h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:00:00+02:00",
+              "raw_end": "2027-01-24T19:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "127238",
+          "url": "https://www.paris.fr/evenements/lucky-flash-127238",
+          "title": "Lucky Flash",
+          "address_name": "Théâtre de la Tempête",
+          "address_street": "Cartoucherie, Route du Champ de Manœuvre",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.44900703430176,
+            "lat": 48.8362211762149
+          },
+          "qfap_tags": "Théâtre",
+          "updated_at": "2026-11-12T14:03:52+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public jeunes et adultes. A partir de 14 ans.",
+          "restriction": true,
+          "schedule_text": "Du jeudi 14 janvier 2027 au dimanche 07 février 2027 : <br />mardi, mercredi, jeudi, vendredi, samedi<br /> de 20h30 à 22h00<br />dimanche<br /> de 16h30 à 18h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:30:00+02:00",
+              "raw_end": "2027-01-24T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "127309",
+          "url": "https://www.paris.fr/evenements/le-monde-de-viktor-rolf-30-ans-de-haute-couture-127309",
+          "title": "Le monde de Viktor&Rolf. 30 ans de haute couture",
+          "address_name": "Musée des Arts décoratifs",
+          "address_street": "107, rue de Rivoli",
+          "address_zipcode": "75001",
+          "lat_lon": {
+            "lon": 2.33331598450118,
+            "lat": 48.8632139977362
+          },
+          "qfap_tags": "Expo",
+          "updated_at": "2026-11-09T16:10:49+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Du jeudi 28 janvier 2027 au dimanche 04 juillet 2027 : <br />samedi<br /> de 11h00 à 19h00<br />mardi, mercredi, jeudi, vendredi, dimanche<br /> de 11h00 à 18h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "127314",
+          "url": "https://www.paris.fr/evenements/william-klein-revoir-new-york-127314",
+          "title": "William Klein. Revoir New York",
+          "address_name": "Jeu de Paume",
+          "address_street": "1, place de la Concorde",
+          "address_zipcode": "75001",
+          "lat_lon": {
+            "lon": 2.3232000331968,
+            "lat": 48.8659869827637
+          },
+          "qfap_tags": "Expo;Photo",
+          "updated_at": "2026-11-09T16:31:24+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Du mardi 26 janvier 2027 au dimanche 30 mai 2027 : <br />mardi<br /> de 11h00 à 21h00<br />mercredi, jeudi, vendredi, samedi, dimanche<br /> de 11h00 à 19h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "127316",
+          "url": "https://www.paris.fr/evenements/jonathas-de-andrade-gueule-de-bois-tropicale-et-autres-histoires-127316",
+          "title": "Jonathas de Andrade. Gueule de bois tropicale et autres histoires",
+          "address_name": "Jeu de Paume",
+          "address_street": "1, place de la Concorde",
+          "address_zipcode": "75001",
+          "lat_lon": {
+            "lon": 2.3232000331968,
+            "lat": 48.8659869827637
+          },
+          "qfap_tags": "Expo;Photo",
+          "updated_at": "2026-11-09T16:36:37+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Du mardi 26 janvier 2027 au dimanche 30 mai 2027 : <br />mardi<br /> de 11h00 à 21h00<br />mercredi, jeudi, vendredi, samedi, dimanche<br /> de 11h00 à 19h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "127327",
+          "url": "https://www.paris.fr/evenements/les-illegaux-une-odyssee-cinematographique-127327",
+          "title": "« Les Illégaux » : une odyssée cinématographique",
+          "address_name": "Musée d'Art et d'Histoire du Judaïsme",
+          "address_street": "71 Rue du Temple",
+          "address_zipcode": "75004",
+          "lat_lon": {
+            "lon": 2.3556112,
+            "lat": 48.8610102
+          },
+          "qfap_tags": "Ecrans;Expo",
+          "updated_at": "2026-11-09T18:03:27+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Du jeudi 28 janvier 2027 au vendredi 31 décembre 2027 : <br />samedi, dimanche<br /> de 10h00 à 19h00<br />mercredi<br /> de 11h00 à 21h00<br />mardi, jeudi, vendredi<br /> de 11h00 à 18h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "127375",
+          "url": "https://www.paris.fr/evenements/dina-vierny-l-art-et-la-liberte-127375",
+          "title": "Dina Vierny. L'art et la liberté",
+          "address_name": "Musée Maillol",
+          "address_street": "59-61, rue de Grenelle",
+          "address_zipcode": "75007",
+          "lat_lon": {
+            "lon": 2.32492402304194,
+            "lat": 48.8547950046392
+          },
+          "qfap_tags": "Expo;Peinture",
+          "updated_at": "2026-11-10T12:23:10+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Du mercredi 13 janvier 2027 au dimanche 02 mai 2027 : <br />lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche<br /> de 10h30 à 18h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T10:30:00+02:00",
+              "raw_end": "2027-01-24T18:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "127536",
+          "url": "https://www.paris.fr/evenements/la-fee-des-chaussettes-spectacle-enfant-a-la-folie-theatre-127536",
+          "title": "«La Fée des chaussettes» - spectacle enfant À La Folie Théâtre",
+          "address_name": "A LA FOLIE THEATRE",
+          "address_street": "A La Folie Théâtre - 6 rue de la Folie Méricourt",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.3747604,
+            "lat": 48.8615564
+          },
+          "qfap_tags": "Enfants;Humour;Théâtre",
+          "updated_at": "2026-11-18T10:01:44+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public enfants. A partir de 2 ans. Jusqu'à 8 ans.",
+          "restriction": true,
+          "schedule_text": "Du lundi 22 février 2027 au mercredi 10 mars 2027 : <br />mercredi, samedi, dimanche<br /> de 16h00 à 16h45<br />Du lundi 08 février 2027 au dimanche 21 février 2027 : <br />samedi, dimanche<br /> de 16h00 à 16h45<br />lundi, mardi, mercredi, jeudi, vendredi<br /> de 10h30 à 11h15<br />Du mercredi 06 janvier 2027 au dimanche 07 février 2027 : <br />mercredi, samedi, dimanche<br /> de 16h00 à 16h45<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:00:00+02:00",
+              "raw_end": "2027-01-24T16:45:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "127540",
+          "url": "https://www.paris.fr/evenements/le-petit-prince-spectacle-enfant-a-la-folie-theatre-127540",
+          "title": "Le Petit Prince - spectacle enfant À La Folie Théâtre",
+          "address_name": "A LA FOLIE THEATRE",
+          "address_street": "A La Folie Théâtre - 6 rue de la Folie Méricourt",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.3747604,
+            "lat": 48.8615564
+          },
+          "qfap_tags": "Enfants;Littérature;Théâtre",
+          "updated_at": "2026-11-13T16:10:39+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public enfants et jeunes. A partir de 5 ans. Jusqu'à 12 ans.",
+          "restriction": true,
+          "schedule_text": "Du lundi 22 février 2027 au mercredi 10 mars 2027 : <br />mercredi, samedi, dimanche<br /> de 14h30 à 15h20<br />Du lundi 08 février 2027 au dimanche 21 février 2027 : <br />lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche<br /> de 14h30 à 15h20<br />Du mercredi 06 janvier 2027 au dimanche 07 février 2027 : <br />mercredi, samedi, dimanche<br /> de 14h30 à 15h20<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T14:30:00+02:00",
+              "raw_end": "2027-01-24T15:20:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "127618",
+          "url": "https://www.paris.fr/evenements/10-k-montmartre-ag2r-la-mondiale-127618",
+          "title": "10 K Montmartre AG2R LA MONDIALE",
+          "address_name": "Mairie du 18e arrondissement",
+          "address_street": "1 place Jules Joffrin",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.344687,
+            "lat": 48.892304
+          },
+          "qfap_tags": "Sport",
+          "updated_at": "2026-11-16T14:48:28+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de  à <br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T00:00:00+02:00",
+              "raw_end": "2027-01-24T23:59:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "127953",
+          "url": "https://www.paris.fr/evenements/visite-guidee-de-l-eglise-st-jean-bosco-127953",
+          "title": "Visite guidée de l'Eglise Saint-Jean Bosco",
+          "address_name": "Eglise St Jean Bosco",
+          "address_street": "79 rue Alexandre Dumas",
+          "address_zipcode": "75020",
+          "lat_lon": {
+            "lon": 2.39818202443337,
+            "lat": 48.8550130179408
+          },
+          "qfap_tags": "Balade urbaine;Conférence",
+          "updated_at": "2026-12-15T10:36:12+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public enfants, jeunes et adultes.",
+          "restriction": false,
+          "schedule_text": "Le samedi 03 juillet 2027<br />de 16h00 à 17h00<br />Le samedi 29 mai 2027<br />de 16h00 à 17h00<br />Le samedi 24 avril 2027<br />de 16h00 à 17h00<br />Le samedi 27 mars 2027<br />de 16h00 à 17h00<br />Le samedi 20 février 2027<br />de 16h00 à 17h00<br />Le samedi 16 janvier 2027<br />de 16h00 à 17h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "128015",
+          "url": "https://www.paris.fr/evenements/dossiers-d-enfance-128015",
+          "title": "Dossiers d'enfance",
+          "address_name": "MPAA/Broussais - Maison des Pratiques Artistiques Amateurs",
+          "address_street": "100 rue Didot",
+          "address_zipcode": "75014",
+          "lat_lon": {
+            "lon": 2.315748,
+            "lat": 48.827999
+          },
+          "qfap_tags": "Théâtre",
+          "updated_at": "2026-12-15T10:39:19+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public jeunes et adultes. A partir de 11 ans.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 19h30 à 19h45<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T19:30:00+02:00",
+              "raw_end": "2027-01-24T19:45:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128061",
+          "url": "https://www.paris.fr/evenements/estelle-perrault-michael-valeanu-cool-jazz-for-quiet-drea-128061",
+          "title": "Estelle Perrault & Michael Valeanu, Cool jazz for quiet drea",
+          "address_name": "38Riv Jazz Club",
+          "address_street": "38, rue de Rivoli",
+          "address_zipcode": "75004",
+          "lat_lon": {
+            "lon": 2.3564829781449,
+            "lat": 48.856427003097
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-11-24T11:32:18+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 21h30 à 22h30<br />Le dimanche 24 janvier 2027<br />de 19h30 à 20h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T19:30:00+02:00",
+              "raw_end": "2027-01-24T20:30:00+02:00"
+            },
+            {
+              "raw_start": "2027-01-24T21:30:00+02:00",
+              "raw_end": "2027-01-24T22:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128152",
+          "url": "https://www.paris.fr/evenements/sunday-tribute-lana-del-rey-128152",
+          "title": "Sunday Tribute - Lana Del Rey",
+          "address_name": "SUPERSONIC",
+          "address_street": "9 Rue Biscornet",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.36970702296574,
+            "lat": 48.8502469839762
+          },
+          "qfap_tags": "Concert;Festival",
+          "updated_at": "2026-11-24T17:43:16+00:00",
+          "price_type": "gratuit",
+          "access_type": null,
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 19h00 à 23h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T19:00:00+02:00",
+              "raw_end": "2027-01-24T23:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128220",
+          "url": "https://www.paris.fr/evenements/a-vos-cafes-theatre-la-fleche-128220",
+          "title": "«À vos cafés» - Théâtre La Flèche",
+          "address_name": "théâtre La Flèche",
+          "address_street": "77 rue de charonne",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.38149600214393,
+            "lat": 48.8538849814115
+          },
+          "qfap_tags": "Théâtre",
+          "updated_at": "2026-11-26T11:41:19+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public jeunes et adultes.",
+          "restriction": true,
+          "schedule_text": "Du mercredi 06 janvier 2027 au mercredi 10 mars 2027 : <br />mercredi<br /> de 19h00 à 20h10<br />",
+          "sessions": []
+        },
+        {
+          "id": "128280",
+          "url": "https://www.paris.fr/evenements/contes-en-diapositives-128280",
+          "title": "Contes en diapositives",
+          "address_name": "Bibliothèque L'Heure joyeuse",
+          "address_street": "6-12 rue des Prêtres Saint-Séverin",
+          "address_zipcode": "75005",
+          "lat_lon": {
+            "lon": 2.34494,
+            "lat": 48.851833
+          },
+          "qfap_tags": "Ecrans;Enfants",
+          "updated_at": "2026-12-19T10:39:27+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Public enfants. A partir de 3 ans.",
+          "restriction": false,
+          "schedule_text": "Le mercredi 26 mai 2027<br />de 14h30 à 15h30<br />Le mercredi 24 mars 2027<br />de 14h30 à 15h30<br />Le mercredi 06 janvier 2027<br />de 14h30 à 15h30<br />",
+          "sessions": []
+        },
+        {
+          "id": "128549",
+          "url": "https://www.paris.fr/evenements/histoires-vraies-des-habitants-du-18e-une-residence-de-francois-beaune-128549",
+          "title": "Histoires vraies des habitants du 18e : une résidence de François Beaune",
+          "address_name": "Bibliothèque Robert Sabatier",
+          "address_street": "29 rue Hermel",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.344436,
+            "lat": 48.891536
+          },
+          "qfap_tags": "Littérature",
+          "updated_at": "2026-12-02T18:45:31+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public jeunes et adultes.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 15h00 à 18h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T15:00:00+02:00",
+              "raw_end": "2027-01-24T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128617",
+          "url": "https://www.paris.fr/evenements/ateliers-en-duo-parent-enfant-danse-yoga-6-10-ans-128617",
+          "title": "Ateliers DANSE-YOGA en duo PARENT-ENFANT 6-10 ans",
+          "address_name": "Studio DTM",
+          "address_street": "6 rue de la Folie-Méricourt, 75011 Paris",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.37471797614111,
+            "lat": 48.86153598263
+          },
+          "qfap_tags": "Atelier;Enfants;Loisirs",
+          "updated_at": "2026-12-14T08:31:41+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public enfants. A partir de 6 ans. Jusqu'à 10 ans.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 11h00 à 12h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T11:00:00+02:00",
+              "raw_end": "2027-01-24T12:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128713",
+          "url": "https://www.paris.fr/evenements/volley-feminin-2-matchs-de-prestige-des-mariannes-a-coubertin-128713",
+          "title": "Volley féminin : 2 matchs de prestige des Mariannes à Coubertin",
+          "address_name": "Stade Pierre de Coubertin",
+          "address_street": "82 avenue Georges Lafont",
+          "address_zipcode": "75016",
+          "lat_lon": {
+            "lon": 2.255607,
+            "lat": 48.835525
+          },
+          "qfap_tags": "Loisirs;Sport",
+          "updated_at": "2026-12-11T17:08:50+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Le mardi 26 janvier 2027<br />de 20h00 à 23h00<br />Le dimanche 24 janvier 2027<br />de 17h00 à 20h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T17:00:00+02:00",
+              "raw_end": "2027-01-24T20:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128746",
+          "url": "https://www.paris.fr/evenements/johanna-calle-photo-graphias-2007-2027-128746",
+          "title": "Johanna Calle. Photo Graphias, 2007-2027",
+          "address_name": "Le BAL",
+          "address_street": "6, impasse de la Défense",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.32721898813136,
+            "lat": 48.8853040006409
+          },
+          "qfap_tags": "Expo;Photo",
+          "updated_at": "2026-12-03T13:00:09+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Du vendredi 15 janvier 2027 au dimanche 23 mai 2027 : <br />mercredi<br /> de 12h00 à 20h00<br />jeudi, vendredi, samedi, dimanche<br /> de 12h00 à 19h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T12:00:00+02:00",
+              "raw_end": "2027-01-24T19:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128750",
+          "url": "https://www.paris.fr/evenements/urbex-graffiti-immersion-en-raffinerie-128750",
+          "title": "Urbex & Graffiti : Immersion en raffinerie",
+          "address_name": "FLUCTUART, Centre d’art urbain",
+          "address_street": "2 port du Gros Caillou",
+          "address_zipcode": "75007",
+          "lat_lon": {
+            "lon": 2.30992997172751,
+            "lat": 48.8630329905371
+          },
+          "qfap_tags": "Expo;Street-art",
+          "updated_at": "2026-12-03T13:09:35+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Du jeudi 14 janvier 2027 au dimanche 18 avril 2027 : <br />jeudi, vendredi, samedi<br /> de 12h00 à 02h00<br />mercredi, dimanche<br /> de 12h00 à 00h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T12:00:00+02:00",
+              "raw_end": "2027-01-24T00:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128819",
+          "url": "https://www.paris.fr/evenements/une-heure-entiere-dans-les-histoires-128819",
+          "title": "Une heure entière dans les histoires",
+          "address_name": "Médiathèque Marguerite Duras",
+          "address_street": "115, rue de Bagnolet",
+          "address_zipcode": "75020",
+          "lat_lon": {
+            "lon": 2.403227,
+            "lat": 48.859839
+          },
+          "qfap_tags": "Enfants;Littérature",
+          "updated_at": "2026-12-05T14:12:58+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public enfants, jeunes et adultes. A partir de 4 ans.",
+          "restriction": false,
+          "schedule_text": "Du mercredi 13 janvier 2027 au mercredi 24 mars 2027 : <br />mercredi<br /> de 15h00 à 16h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "128852",
+          "url": "https://www.paris.fr/evenements/photo-graphismes-exposition-du-club-les-marechaux-128852",
+          "title": "Photo-graphismes : exposition du Club Les Maréchaux",
+          "address_name": "Bibliothèque Louise Walser-Gaillard",
+          "address_street": "26, rue Chaptal",
+          "address_zipcode": "75009",
+          "lat_lon": {
+            "lon": 2.332299,
+            "lat": 48.881097
+          },
+          "qfap_tags": "Expo;Photo",
+          "updated_at": "2026-12-04T16:33:34+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Du mardi 12 janvier 2027 au samedi 27 février 2027 : <br />mardi, mercredi, jeudi, vendredi, samedi<br /> de 13h00 à 18h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "128865",
+          "url": "https://www.paris.fr/evenements/soiree-jeu-de-role-128865",
+          "title": "Soirée Jeu de rôle",
+          "address_name": "Médiathèque Françoise Sagan",
+          "address_street": "8 rue Léon Schwartzenberg",
+          "address_zipcode": "75010",
+          "lat_lon": {
+            "lon": 2.353896,
+            "lat": 48.875597
+          },
+          "qfap_tags": "Histoire;Loisirs",
+          "updated_at": "2026-12-05T10:17:37+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public adultes.",
+          "restriction": true,
+          "schedule_text": "Le samedi 22 mai 2027<br />de 18h00 à 22h00<br />Le samedi 24 avril 2027<br />de 18h00 à 22h00<br />Le samedi 20 mars 2027<br />de 18h00 à 22h00<br />Le samedi 20 février 2027<br />de 18h00 à 22h00<br />Le samedi 16 janvier 2027<br />de 18h00 à 22h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "128866",
+          "url": "https://www.paris.fr/evenements/le-samedi-des-enfants-128866",
+          "title": "Le samedi des enfants",
+          "address_name": "Médiathèque Françoise Sagan",
+          "address_street": "8 rue Léon Schwartzenberg",
+          "address_zipcode": "75010",
+          "lat_lon": {
+            "lon": 2.353896,
+            "lat": 48.875597
+          },
+          "qfap_tags": "Enfants;Littérature;Loisirs",
+          "updated_at": "2026-12-26T10:44:13+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public tout-petits et enfants.",
+          "restriction": false,
+          "schedule_text": "Le samedi 30 janvier 2027<br />de 10h30 à 11h15<br />Le samedi 27 février 2027<br />de 10h30 à 11h15<br />Le samedi 20 mars 2027<br />de 10h30 à 11h15<br />Le samedi 24 avril 2027<br />de 10h30 à 11h15<br />Le samedi 29 mai 2027<br />de 10h30 à 11h15<br />",
+          "sessions": []
+        },
+        {
+          "id": "128874",
+          "url": "https://www.paris.fr/evenements/l-heure-du-conte-pour-les-0-3-ans-128874",
+          "title": "L'heure du conte pour les 0-3 ans",
+          "address_name": "Bibliothèque Louise Walser-Gaillard",
+          "address_street": "26, rue Chaptal",
+          "address_zipcode": "75009",
+          "lat_lon": {
+            "lon": 2.332299,
+            "lat": 48.881097
+          },
+          "qfap_tags": "Enfants",
+          "updated_at": "2026-12-10T15:33:09+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public tout-petits. A partir de -1 ans. Jusqu'à 3 ans.",
+          "restriction": false,
+          "schedule_text": "Le samedi 27 février 2027<br />de 10h15 à 10h45<br />Le mercredi 24 février 2027<br />de 10h15 à 10h45<br />Le mercredi 03 février 2027<br />de 10h15 à 10h45<br />Le samedi 30 janvier 2027<br />de 10h15 à 10h45<br />Le mercredi 27 janvier 2027<br />de 10h15 à 10h45<br />Le samedi 23 janvier 2027<br />de 10h15 à 10h45<br />Le mercredi 20 janvier 2027<br />de 10h15 à 10h45<br />Le samedi 16 janvier 2027<br />de 10h15 à 10h45<br />Le mercredi 13 janvier 2027<br />de 10h15 à 10h45<br />Le samedi 09 janvier 2027<br />de 10h15 à 10h45<br />Le mercredi 06 janvier 2027<br />de 10h15 à 10h45<br />",
+          "sessions": []
+        },
+        {
+          "id": "128884",
+          "url": "https://www.paris.fr/evenements/stage-karate-shorinji-ryu-et-kobudo-d-okinawa-128884",
+          "title": "stage karaté shorinji ryu et kobudo d'Okinawa",
+          "address_name": "gymnase des Lilas",
+          "address_street": "5 rue des Lilas",
+          "address_zipcode": "75019",
+          "lat_lon": {
+            "lon": 2.39542102552738,
+            "lat": 48.8779070129981
+          },
+          "qfap_tags": "Sport",
+          "updated_at": "2026-12-07T11:26:33+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public adultes.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 14h00 à 18h00<br />Le dimanche 24 janvier 2027<br />de 08h00 à 12h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T08:00:00+02:00",
+              "raw_end": "2027-01-24T12:00:00+02:00"
+            },
+            {
+              "raw_start": "2027-01-24T14:00:00+02:00",
+              "raw_end": "2027-01-24T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128889",
+          "url": "https://www.paris.fr/evenements/la-celebre-brasserie-le-select-a-montparnasse-invite-l-artiste-yumiko-seki-en-janvier-te-yumiko-seki-128889",
+          "title": "La célèbre brasserie «Le Select» à Montparnasse invite l'artiste Yumiko Seki en janvier.",
+          "address_name": "LE SELECT",
+          "address_street": "99 bd du Montparnasse",
+          "address_zipcode": "75006",
+          "lat_lon": {
+            "lon": 2.32836697359028,
+            "lat": 48.8426140038495
+          },
+          "qfap_tags": "Expo;Gourmand;Peinture",
+          "updated_at": "2026-12-15T11:25:57+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Du mardi 05 janvier 2027 au lundi 25 janvier 2027 : <br />vendredi, samedi<br /> de 07h00 à 03h00<br />lundi, mardi, mercredi, jeudi, dimanche<br /> de 07h00 à 02h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T07:00:00+02:00",
+              "raw_end": "2027-01-24T02:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "128907",
+          "url": "https://www.paris.fr/evenements/ateliers-yoga-en-famille-parent-enfant-3-6-ans-128907",
+          "title": "Ateliers YOGA en famille PARENT-ENFANT 3-6 ans",
+          "address_name": "L'Atelier 77",
+          "address_street": "77 rue de Charonne, 75011",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.38149600214393,
+            "lat": 48.8538849814115
+          },
+          "qfap_tags": "Atelier;Enfants;Loisirs",
+          "updated_at": "2026-12-14T19:46:21+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public tout-petits et enfants. A partir de 3 ans. Jusqu'à 6 ans.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 11h00 à 12h00<br />Le dimanche 24 janvier 2027<br />de 10h00 à 11h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T10:00:00+02:00",
+              "raw_end": "2027-01-24T11:00:00+02:00"
+            },
+            {
+              "raw_start": "2027-01-24T11:00:00+02:00",
+              "raw_end": "2027-01-24T12:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129025",
+          "url": "https://www.paris.fr/evenements/nous-voulions-vivre-mais-pas-a-n-importe-quel-prix-de-henri-krasucki-129025",
+          "title": "Nous voulions vivre mais pas à n’importe quel prix de Henri Krasucki",
+          "address_name": "Mémorial de la Shoah",
+          "address_street": "17 rue Geoffroy l'Asnier",
+          "address_zipcode": "75004",
+          "lat_lon": {
+            "lon": 2.35631399897687,
+            "lat": 48.8548509957524
+          },
+          "qfap_tags": "Histoire;Littérature",
+          "updated_at": "2026-12-14T10:31:13+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 14h00 à 17h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T14:00:00+02:00",
+              "raw_end": "2027-01-24T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129052",
+          "url": "https://www.paris.fr/evenements/projection-rencontre-joseph-kessel-la-mallette-de-l-ogre-de-patrick-de-saint-exupery-129052",
+          "title": "(PROJECTION - RENCONTRE) Joseph Kessel, la mallette de l’ogre de Patrick de Saint-Exupéry",
+          "address_name": "Mémorial de la Shoah",
+          "address_street": "17 rue Geoffroy l'Asnier",
+          "address_zipcode": "75004",
+          "lat_lon": {
+            "lon": 2.35631399897687,
+            "lat": 48.8548509957524
+          },
+          "qfap_tags": "Conférence;Histoire",
+          "updated_at": "2026-12-15T15:36:14+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 16h30 à 19h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:30:00+02:00",
+              "raw_end": "2027-01-24T19:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129131",
+          "url": "https://www.paris.fr/evenements/tete-de-vache-drame-satyrique-bovinise-au-theatre-douze-129131",
+          "title": "Tête de vache - Drame satyrique bovinisé - au Théâtre Douze !",
+          "address_name": "Théâtre Douze",
+          "address_street": "6 avenue Maurice Ravel",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.351828,
+            "lat": 48.856578
+          },
+          "qfap_tags": "Histoire;Humour;Théâtre",
+          "updated_at": "2026-12-08T16:35:26+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public jeunes et adultes. A partir de 12 ans.",
+          "restriction": true,
+          "schedule_text": "Du vendredi 22 janvier 2027 au dimanche 31 janvier 2027 : <br />dimanche<br /> de 15h30 à 16h30<br />vendredi, samedi<br /> de 20h30 à 21h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T15:30:00+02:00",
+              "raw_end": "2027-01-24T16:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129242",
+          "url": "https://www.paris.fr/evenements/visite-thematique-les-justes-parmi-les-nations-129242",
+          "title": "Visite thématique - Les Justes parmi les nations",
+          "address_name": "Mémorial de la Shoah",
+          "address_street": "17 rue Geoffroy l'Asnier",
+          "address_zipcode": "75004",
+          "lat_lon": {
+            "lon": 2.35631399897687,
+            "lat": 48.8548509957524
+          },
+          "qfap_tags": "Histoire",
+          "updated_at": "2026-12-15T15:12:57+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Public adultes.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 11h00 à 13h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T11:00:00+02:00",
+              "raw_end": "2027-01-24T13:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129247",
+          "url": "https://www.paris.fr/evenements/les-proprietes-de-l-eau-dans-la-nature-129247",
+          "title": "Les propriétés de l’eau dans la nature",
+          "address_name": "Maison Paris Nature",
+          "address_street": "Pavillons 1 et 2 du Parc Floral de Paris, route de la Pyramide",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.443769,
+            "lat": 48.834921
+          },
+          "qfap_tags": "Atelier;Nature",
+          "updated_at": "2026-12-17T11:21:25+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Public enfants, jeunes et adultes. A partir de 8 ans.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 14h00 à 15h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T14:00:00+02:00",
+              "raw_end": "2027-01-24T15:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129256",
+          "url": "https://www.paris.fr/evenements/copie-de-heures-du-conte-maternelle-et-elementaire-janvier-mars-129256",
+          "title": "Heures du conte maternelle et élémentaire (janvier-mars)",
+          "address_name": "Bibliothèque Georges Brassens",
+          "address_street": "38 rue Gassendi",
+          "address_zipcode": "75014",
+          "lat_lon": {
+            "lon": 2.325856,
+            "lat": 48.833767
+          },
+          "qfap_tags": "Enfants",
+          "updated_at": "2026-12-10T10:57:39+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Public enfants. A partir de 4 ans.",
+          "restriction": true,
+          "schedule_text": "Le mercredi 24 mars 2027<br />de 15h00 à 16h00<br />Le mercredi 24 février 2027<br />de 15h00 à 16h00<br />Le mercredi 20 janvier 2027<br />de 15h00 à 16h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "129276",
+          "url": "https://www.paris.fr/evenements/soigneur-d-un-jour-a-la-ferme-pedagogique-rene-binet-18e-129276",
+          "title": "Soigneur d'un jour à la ferme pédagogique René Binet (18e)",
+          "address_name": "Jardin René Binet",
+          "address_street": "54, rue René-Binet",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.338062,
+            "lat": 48.899404
+          },
+          "qfap_tags": "Atelier;Enfants",
+          "updated_at": "2026-12-15T15:57:51+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Public enfants, jeunes et adultes. A partir de 3 ans.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 10h30 à 11h30<br />Le dimanche 10 janvier 2027<br />de 10h30 à 11h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T10:30:00+02:00",
+              "raw_end": "2027-01-24T11:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129294",
+          "url": "https://www.paris.fr/evenements/capra-une-chevre-jeanne-candel-la-vie-breve-129294",
+          "title": "«Capra (une chèvre)», Jeanne Candel - la vie brève",
+          "address_name": "Théâtre de l'Aquarium",
+          "address_street": "2 route du Champ de Manœuvre",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.44803095358979,
+            "lat": 48.8352368314452
+          },
+          "qfap_tags": "Festival;Spectacle musical;Théâtre",
+          "updated_at": "2026-12-11T15:54:03+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public jeunes et adultes.",
+          "restriction": true,
+          "schedule_text": "Le mercredi 03 février 2027<br />de 20h00 à 22h00<br />Le mercredi 27 janvier 2027<br />de 15h00 à 17h00<br />Du jeudi 21 janvier 2027 au dimanche 07 février 2027 : <br />mercredi<br /> de 15h00 à 17h00<br />dimanche<br /> de 16h00 à 18h00<br />samedi<br /> de 18h00 à 20h00<br />vendredi<br /> de 20h30 à 22h30<br />mercredi, jeudi<br /> de 20h00 à 22h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:00:00+02:00",
+              "raw_end": "2027-01-24T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129296",
+          "url": "https://www.paris.fr/evenements/marius-bojan-francois-lenne-esteban-felix-django-afternoo-129296",
+          "title": "Marius Bojan, François Lenne, Esteban Félix, Django Afternoon",
+          "address_name": "38Riv Jazz Club",
+          "address_street": "38, rue de Rivoli",
+          "address_zipcode": "75004",
+          "lat_lon": {
+            "lon": 2.3564829781449,
+            "lat": 48.856427003097
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-12-10T12:26:27+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 17h00 à 18h00<br />Le dimanche 24 janvier 2027<br />de 15h00 à 16h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T15:00:00+02:00",
+              "raw_end": "2027-01-24T16:00:00+02:00"
+            },
+            {
+              "raw_start": "2027-01-24T17:00:00+02:00",
+              "raw_end": "2027-01-24T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129316",
+          "url": "https://www.paris.fr/evenements/lectures-l-enfance-du-monde-contes-d-origine-129316",
+          "title": "Lectures | L’enfance du monde : contes d’origine",
+          "address_name": "Entrée de la Bpi • Bibliothèque publique d'information",
+          "address_street": "40 avenue des Terroirs de France",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.351828,
+            "lat": 48.856578
+          },
+          "qfap_tags": "Littérature",
+          "updated_at": "2026-12-10T14:15:36+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 16h00 à 17h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:00:00+02:00",
+              "raw_end": "2027-01-24T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129329",
+          "url": "https://www.paris.fr/evenements/coco-mocote-lecture-dessinee-129329",
+          "title": "Coco Mocote | Lecture dessinée",
+          "address_name": "Théâtre Traversière",
+          "address_street": "15 bis rue Traversière",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.37111903837467,
+            "lat": 48.8461370015732
+          },
+          "qfap_tags": "Enfants;Littérature",
+          "updated_at": "2026-12-10T17:04:50+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public enfants, jeunes et adultes. A partir de 5 ans.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 11h00 à 11h40<br />Le samedi 23 janvier 2027<br />de 15h00 à 15h40<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T11:00:00+02:00",
+              "raw_end": "2027-01-24T11:40:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129339",
+          "url": "https://www.paris.fr/evenements/patrik-cottet-moine-presente-the-best-une-show-comique-irresistible-a-l-apollo-theatre-129339",
+          "title": "Patrik Cottet-Moine présente «The Best», une show comique irrésistible à l'Apollo Théâtre",
+          "address_name": "l'Apollo Théâtre",
+          "address_street": "18 rue du Faubourg du Temple",
+          "address_zipcode": "75011",
+          "lat_lon": {
+            "lon": 2.36610003857226,
+            "lat": 48.8683150144612
+          },
+          "qfap_tags": "Humour;Théâtre",
+          "updated_at": "2026-12-10T16:45:34+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Du mercredi 13 janvier 2027 au mercredi 31 mars 2027 : <br />mercredi<br /> de 19h00 à 20h15<br />",
+          "sessions": []
+        },
+        {
+          "id": "129387",
+          "url": "https://www.paris.fr/evenements/seminaire-de-philosophie-129387",
+          "title": "Séminaire de philosophie",
+          "address_name": "Mairie du 18e arrondissement",
+          "address_street": "1 place Jules Joffrin",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.344687,
+            "lat": 48.892304
+          },
+          "qfap_tags": "Conférence",
+          "updated_at": "2026-12-14T11:25:20+00:00",
+          "price_type": "gratuit",
+          "access_type": "conseillée",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Du jeudi 21 janvier 2027 au jeudi 24 juin 2027 : <br />jeudi<br /> de 18h00 à 20h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "129430",
+          "url": "https://www.paris.fr/evenements/fabriquez-des-abris-pour-les-auxiliaires-du-jardin-129430",
+          "title": "Fabriquez des abris pour les auxiliaires du jardin",
+          "address_name": "Maison du jardinage et du compostage",
+          "address_street": "41, rue Paul-Belmondo - Parc de Bercy",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.383506,
+            "lat": 48.835808
+          },
+          "qfap_tags": "Atelier;Balade urbaine;Nature",
+          "updated_at": "2026-12-22T15:03:38+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Public enfants, jeunes et adultes.",
+          "restriction": true,
+          "schedule_text": "Du mardi 05 janvier 2027 au dimanche 31 janvier 2027 : <br />mardi, mercredi, jeudi, vendredi, samedi, dimanche<br /> de 13h30 à 16h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T13:30:00+02:00",
+              "raw_end": "2027-01-24T16:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129513",
+          "url": "https://www.paris.fr/evenements/elles-vecurent-heureuses-une-exposition-gratuite-sur-les-contes-de-fees-a-decouvrir-en-janvier-129513",
+          "title": "Elles vécurent heureuses : une exposition gratuite sur les contes de fées à découvrir en janvier",
+          "address_name": "Centre Paris Anim' Jacques Bravo",
+          "address_street": "14-18 rue de la Tour des Dames",
+          "address_zipcode": "75009",
+          "lat_lon": {
+            "lon": 2.332604,
+            "lat": 48.877827
+          },
+          "qfap_tags": "Art contemporain;Expo;Peinture",
+          "updated_at": "2026-12-15T14:24:21+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Du jeudi 07 janvier 2027 au dimanche 31 janvier 2027 : <br />dimanche<br /> de 09h00 à 18h00<br />Du jeudi 07 janvier 2027 au dimanche 31 janvier 2027 : <br />lundi, mardi, mercredi, jeudi, vendredi, samedi<br /> de 08h30 à 22h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T09:00:00+02:00",
+              "raw_end": "2027-01-24T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129706",
+          "url": "https://www.paris.fr/evenements/la-jeune-fille-l-oiseau-et-prevert-129706",
+          "title": "La jeune fille, l'oiseau et Prévert",
+          "address_name": "Les Trois Baudets",
+          "address_street": "64 Boulevard de Clichy",
+          "address_zipcode": "75018",
+          "lat_lon": {
+            "lon": 2.33446309999999,
+            "lat": 48.8834498
+          },
+          "qfap_tags": "Concert;Enfants;Spectacle musical",
+          "updated_at": "2026-12-16T11:27:02+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Public enfants. A partir de 5 ans.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de  à <br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T00:00:00+02:00",
+              "raw_end": "2027-01-24T23:59:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129785",
+          "url": "https://www.paris.fr/evenements/exposition-reparer-re-parer-rhabillees-pour-l-hiver-de-l-epat-au-centre-paris-anim-maurice-ravel-129785",
+          "title": "Exposition « Réparer, re-parer… rhabillées pour l'hiver » de l'EPAT au Centre Paris Anim' Maurice Ravel",
+          "address_name": "Centre Paris Anim' Maurice Ravel",
+          "address_street": "6 avenue Maurice Ravel",
+          "address_zipcode": "75012",
+          "lat_lon": {
+            "lon": 2.411535,
+            "lat": 48.84156
+          },
+          "qfap_tags": "Art contemporain;Atelier;Expo",
+          "updated_at": "2026-12-16T18:04:22+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Du mercredi 06 janvier 2027 au vendredi 29 janvier 2027 : <br />lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche<br /> de 09h00 à 21h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T09:00:00+02:00",
+              "raw_end": "2027-01-24T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "129793",
+          "url": "https://www.paris.fr/evenements/choeur-otrente-concerts-songs-of-farewell-129793",
+          "title": "Chœur OTrente : Concerts Songs of Farewell",
+          "address_name": "Église Saint-Séverin",
+          "address_street": "1 rue des prêtres Saint-Séverin",
+          "address_zipcode": "75005",
+          "lat_lon": {
+            "lon": 2.345353,
+            "lat": 48.852161
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-12-17T10:04:23+00:00",
+          "price_type": "payant",
+          "access_type": "conseillée",
+          "audience": "Tout public.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 16h00 à 17h00<br />Le mercredi 20 janvier 2027<br />de 20h45 à 22h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:00:00+02:00",
+              "raw_end": "2027-01-24T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "130042",
+          "url": "https://www.paris.fr/evenements/golsa-130042",
+          "title": "Golsa",
+          "address_name": "La Gare",
+          "address_street": "1 Avenue Corentin Cariou",
+          "address_zipcode": "75019",
+          "lat_lon": {
+            "lon": 2.38214160000007,
+            "lat": 48.8949443
+          },
+          "qfap_tags": "Concert;Festival",
+          "updated_at": "2026-12-21T11:57:50+00:00",
+          "price_type": "gratuit",
+          "access_type": null,
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 21h00 à 00h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T21:00:00+02:00",
+              "raw_end": "2027-01-24T00:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "130070",
+          "url": "https://www.paris.fr/evenements/behzad-all-night-long-130070",
+          "title": "Behzad all night long",
+          "address_name": "Le Gore",
+          "address_street": "1 Avenue Corentin Cariou",
+          "address_zipcode": "75019",
+          "lat_lon": {
+            "lon": 2.3821696,
+            "lat": 48.8949754
+          },
+          "qfap_tags": "Nuit",
+          "updated_at": "2026-12-21T12:20:08+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 23h59 à 06h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T23:59:00+02:00",
+              "raw_end": "2027-01-24T06:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "130142",
+          "url": "https://www.paris.fr/evenements/les-seniors-connectes-de-janvier-a-mars-130142",
+          "title": "Les Seniors connectés de janvier à mars",
+          "address_name": "Médiathèque Marguerite Yourcenar",
+          "address_street": "41, rue d'Alleray",
+          "address_zipcode": "75015",
+          "lat_lon": {
+            "lon": 2.303481,
+            "lat": 48.836807
+          },
+          "qfap_tags": "Atelier;Innovation",
+          "updated_at": "2026-12-23T11:32:41+00:00",
+          "price_type": "gratuit",
+          "access_type": "obligatoire",
+          "audience": "Public adultes. A partir de 60 ans.",
+          "restriction": true,
+          "schedule_text": "Du mercredi 13 janvier 2027 au mercredi 31 mars 2027 : <br />mercredi<br /> de 10h00 à 12h00<br />",
+          "sessions": []
+        },
+        {
+          "id": "130150",
+          "url": "https://www.paris.fr/evenements/visites-musicales-dans-les-collections-permanentes-130150",
+          "title": "Visites musicales dans les collections permanentes",
+          "address_name": "Musée Bourdelle",
+          "address_street": "18, rue Antoine Bourdelle",
+          "address_zipcode": "75015",
+          "lat_lon": {
+            "lon": 2.318588,
+            "lat": 48.842975
+          },
+          "qfap_tags": "Art contemporain;Conférence;Spectacle musical",
+          "updated_at": "2026-12-22T16:22:45+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public jeunes et adultes. A partir de 15 ans.",
+          "restriction": true,
+          "schedule_text": "Le dimanche 13 juin 2027<br />de 14h00 à 15h30<br />Le dimanche 16 mai 2027<br />de 14h00 à 15h30<br />Le mercredi 07 avril 2027<br />de 16h00 à 17h30<br />Le mardi 30 mars 2027<br />de 16h00 à 17h30<br />Le samedi 06 mars 2027<br />de 14h00 à 15h30<br />Le mercredi 17 février 2027<br />de 16h00 à 17h30<br />Le mercredi 10 février 2027<br />de 16h00 à 17h30<br />Le samedi 06 février 2027<br />de 14h00 à 15h30<br />Le dimanche 24 janvier 2027<br />de 14h00 à 15h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T14:00:00+02:00",
+              "raw_end": "2027-01-24T15:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "130224",
+          "url": "https://www.paris.fr/evenements/les-activites-du-paysan-urbain-paris-le-programme-de-janvier-2027-130224",
+          "title": "Les activités du Paysan Urbain Paris : le Programme de janvier 2027",
+          "address_name": "Le paysan urbain",
+          "address_street": "14, rue Stendhal",
+          "address_zipcode": "75020",
+          "lat_lon": {
+            "lon": 2.40238102264814,
+            "lat": 48.8624620152928
+          },
+          "qfap_tags": "Atelier;Enfants;Nature",
+          "updated_at": "2026-12-23T16:43:57+00:00",
+          "price_type": "payant",
+          "access_type": "obligatoire",
+          "audience": "Public enfants, jeunes et adultes. A partir de 8 ans.",
+          "restriction": true,
+          "schedule_text": "Du samedi 02 janvier 2027 au samedi 30 janvier 2027 : <br />dimanche<br /> de 13h30 à 16h30<br />samedi<br /> de 10h30 à 17h00<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T13:30:00+02:00",
+              "raw_end": "2027-01-24T16:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "id": "130267",
+          "url": "https://www.paris.fr/evenements/marina-grozdanovic-piano-130267",
+          "title": "Marina Grozdanovic, piano - Sounds of France",
+          "address_name": "Église Saint-Merry",
+          "address_street": "78 rue Saint-Martin",
+          "address_zipcode": "75004",
+          "lat_lon": {
+            "lon": 2.35051397343656,
+            "lat": 48.8592879981079
+          },
+          "qfap_tags": "Concert",
+          "updated_at": "2026-12-25T22:56:25+00:00",
+          "price_type": "gratuit",
+          "access_type": "non",
+          "audience": "Tout public.",
+          "restriction": false,
+          "schedule_text": "Le dimanche 24 janvier 2027<br />de 16h00 à 17h30<br />",
+          "sessions": [
+            {
+              "raw_start": "2027-01-24T16:00:00+02:00",
+              "raw_end": "2027-01-24T17:30:00+02:00"
+            }
+          ]
+        }
+      ],
+      "total_count": 96
+    }
+  }
+}

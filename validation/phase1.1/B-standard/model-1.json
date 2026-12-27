@@ -1,0 +1,13 @@
+{
+  "response": {
+    "content": "{\n  \"day\": \"2027-01-24\",\n  \"start\": \"13:00\",\n  \"end\": \"18:00\",\n  \"goals\": [\n    \"exposition\",\n    \"culture\"\n  ],\n  \"issue\": \"supported\"\n}"
+  },
+  "usage": {
+    "calls": 1,
+    "tokens_in": 206,
+    "tokens_out": 68,
+    "cost_usd": 4.1e-05,
+    "tavily_credits": 0,
+    "tavily_reserved": 0
+  }
+}

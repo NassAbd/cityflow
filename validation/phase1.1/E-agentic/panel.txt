@@ -1,0 +1,176 @@
+Observabilité
+
+Agentique · En direct · Mission 1475dbc949744789a7468b0cb293d65e
+
+Suspendue
+
+Durée
+
+5,45 s
+
+Appels LLM
+
+3
+
+Appels outils
+
+4
+
+Tokens entrée / sortie
+
+1442 / 116
+
+Nebius estimé
+
+0,000179 $
+
+Tavily déclaré / réservé
+
+1 / 2
+Chronologie
+Outils
+Preuves
+01
+Compréhension de la demande
+
+Interprétation structurée reçue de Nebius.
+
+633 ms
+02
+Contrôle des contraintes
+
+2 activité(s), 2027-01-09 de 08:00 à 23:00. Marche, gratuité et retour à Châtelet.
+
+0 ms
+03
+Recherche dans Paris Data
+
+100 fiches consultées, 22 séances correspondant aux thèmes.
+
+2 ms
+04
+Vérification des séances
+
+2 admissibles sur 22. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.
+
+2 ms
+05
+Repli déterministe
+
+Lire une autre page du catalogue municipal
+
+0 ms
+06
+Recherche dans Paris Data
+
+31 fiches consultées, 13 séances correspondant aux thèmes.
+
+1 ms
+07
+Vérification des séances
+
+3 admissibles sur 35. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.
+
+2 ms
+08
+Décision de l’agent
+
+Rechercher la fiche municipale d’une activité déjà au catalogue
+
+269 ms
+select_tool
+Décision · Réussi
+Source
+Qwen/Qwen3-30B-A3B-Instruct-2507
+Itération
+2
+Cible
+exposition
+Arguments
+Conformes
+Action retenue
+search_official
+Motif
+Plusieurs fiches incomplètes à départager pour ce thème.
+Choix autorisés
+Vérifier la fiche officielle de la séance ciblée · 129513
+Vérifier la fiche officielle de la séance ciblée · 129785
+Vérifier la fiche officielle de la séance ciblée · 130013
+Vérifier la fiche officielle de la séance ciblée · 130093
+Rechercher la fiche municipale d’une activité déjà au catalogue · exposition
+Arrêter si aucune piste utile ne subsiste · end
+09
+Recherche ciblée
+
+0 correspondance(s) dans le catalogue. Aucun horaire validé par un lien seul.
+
+1,35 s
+10
+Décision de l’agent
+
+Vérifier la fiche officielle de la séance ciblée
+
+306 ms
+11
+Lecture de la fiche officielle
+
+0 séance(s) désormais vérifiée(s) après lecture de la page officielle.
+
+2,89 s
+12
+Vérification des séances
+
+3 admissibles sur 35. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.
+
+2 ms
+13
+Décision de l’agent
+
+Plafond de générations atteint pour cet essai.
+
+0 ms
+Contexte
+Modèle
+
+Qwen/Qwen3-30B-A3B-Instruct-2507
+
+Boucle agentique
+
+Activée
+
+Difficulté rencontrée
+
+Thème ou nombre de séances manquant
+
+Résultat
+
+Plafond de générations atteint pour cet essai.
+
+4 réponse(s) REST en cache.
+
+Choix d’outil enregistré
+Filtrage
+séances
+35
+admissibles
+3
+gratuité non établie, réservation ou accès incertain
+16
+ordre des heures invalide, gratuité non établie, réservation ou accès incertain
+2
+réservation ou accès incertain
+4
+aucune heure locale explicite et applicable
+5
+aucune heure locale explicite et applicable, réservation ou accès incertain
+1
+ordre des heures invalide
+1
+aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain
+1
+gratuité non établie
+1
+ordre des heures invalide, réservation ou accès incertain
+1
+Paris · Europe/Paris
+Données issues de Que Faire à Paris ? — Ville de Paris (ODbL) · IGN · BD TOPO® · BAN via IGN · Licences

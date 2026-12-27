@@ -1,0 +1,347 @@
+{
+  "id": "1475dbc949744789a7468b0cb293d65e",
+  "mode": "agentic",
+  "origin": "live",
+  "status": "blocked",
+  "message": "Plafond de générations atteint pour cet essai.",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "recorded_at": "",
+  "time_ms": 5454,
+  "tool_calls": 4,
+  "cache_hits": 4,
+  "usage": {
+    "calls": 3,
+    "tokens_in": 1442,
+    "tokens_out": 116,
+    "cost_usd": 0.000179,
+    "tavily_credits": 1,
+    "tavily_reserved": 2
+  },
+  "recorded_usage": null,
+  "activated": true,
+  "recovered": false,
+  "trigger": "Thème ou nombre de séances manquant",
+  "intent": {
+    "day": "2027-01-09",
+    "timezone": "Europe/Paris",
+    "start": "08:00:00",
+    "end": "23:00:00",
+    "return_before": false,
+    "origin": "Châtelet",
+    "destination": "Châtelet",
+    "goals": [
+      "exposition",
+      "concert"
+    ],
+    "max_eur": 0,
+    "modes": [
+      "marche"
+    ],
+    "min_minutes": null,
+    "preferences": []
+  },
+  "steps": [
+    {
+      "label": "Compréhension de la demande",
+      "kind": "model",
+      "tool": "intent",
+      "status": "ok",
+      "ms": 633,
+      "summary": "Interprétation structurée reçue de Nebius.",
+      "params": {
+        "date_de_référence": "2026-12-27",
+        "fuseau": "Europe/Paris"
+      },
+      "arguments_valid": true,
+      "source": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Contrôle des contraintes",
+      "kind": "validation",
+      "tool": "check_intent",
+      "status": "ok",
+      "ms": 0,
+      "summary": "2 activité(s), 2027-01-09 de 08:00 à 23:00. Marche, gratuité et retour à Châtelet.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Pydantic",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Recherche dans Paris Data",
+      "kind": "tool",
+      "tool": "search_events",
+      "status": "ok",
+      "ms": 2,
+      "summary": "100 fiches consultées, 22 séances correspondant aux thèmes.",
+      "params": {
+        "jour": "2027-01-09",
+        "page": 1,
+        "taille": 100
+      },
+      "arguments_valid": true,
+      "source": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Vérification des séances",
+      "kind": "validation",
+      "tool": "verify_event",
+      "status": "warning",
+      "ms": 2,
+      "summary": "2 admissibles sur 22. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Paris Data · Europe/Paris",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Repli déterministe",
+      "kind": "decision",
+      "tool": "fixed_transition",
+      "status": "ok",
+      "ms": 0,
+      "summary": "Lire une autre page du catalogue municipal",
+      "params": {
+        "itération": 1,
+        "cible": "2"
+      },
+      "arguments_valid": true,
+      "source": "Règles CityFlow",
+      "alternatives": [
+        "Lire une autre page du catalogue municipal · 2"
+      ],
+      "action": "next_page",
+      "reason": "Le catalogue contient d’autres résultats."
+    },
+    {
+      "label": "Recherche dans Paris Data",
+      "kind": "tool",
+      "tool": "search_events",
+      "status": "ok",
+      "ms": 1,
+      "summary": "31 fiches consultées, 13 séances correspondant aux thèmes.",
+      "params": {
+        "jour": "2027-01-09",
+        "page": 2,
+        "taille": 100
+      },
+      "arguments_valid": true,
+      "source": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Vérification des séances",
+      "kind": "validation",
+      "tool": "verify_event",
+      "status": "warning",
+      "ms": 2,
+      "summary": "3 admissibles sur 35. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Paris Data · Europe/Paris",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Décision de l’agent",
+      "kind": "decision",
+      "tool": "select_tool",
+      "status": "ok",
+      "ms": 269,
+      "summary": "Rechercher la fiche municipale d’une activité déjà au catalogue",
+      "params": {
+        "itération": 2,
+        "cible": "exposition"
+      },
+      "arguments_valid": true,
+      "source": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "alternatives": [
+        "Vérifier la fiche officielle de la séance ciblée · 129513",
+        "Vérifier la fiche officielle de la séance ciblée · 129785",
+        "Vérifier la fiche officielle de la séance ciblée · 130013",
+        "Vérifier la fiche officielle de la séance ciblée · 130093",
+        "Rechercher la fiche municipale d’une activité déjà au catalogue · exposition",
+        "Arrêter si aucune piste utile ne subsiste · end"
+      ],
+      "action": "search_official",
+      "reason": "Plusieurs fiches incomplètes à départager pour ce thème."
+    },
+    {
+      "label": "Recherche ciblée",
+      "kind": "tool",
+      "tool": "search_official",
+      "status": "ok",
+      "ms": 1346,
+      "summary": "0 correspondance(s) dans le catalogue. Aucun horaire validé par un lien seul.",
+      "params": {
+        "requête": "exposition Paris 2027-01-09 gratuit horaires sortie culturelle",
+        "domaine": "paris.fr"
+      },
+      "arguments_valid": true,
+      "source": "https://api.tavily.com/search",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Décision de l’agent",
+      "kind": "decision",
+      "tool": "select_tool",
+      "status": "ok",
+      "ms": 306,
+      "summary": "Vérifier la fiche officielle de la séance ciblée",
+      "params": {
+        "itération": 3,
+        "cible": "129513"
+      },
+      "arguments_valid": true,
+      "source": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "alternatives": [
+        "Vérifier la fiche officielle de la séance ciblée · 129513",
+        "Vérifier la fiche officielle de la séance ciblée · 129785",
+        "Vérifier la fiche officielle de la séance ciblée · 130013",
+        "Vérifier la fiche officielle de la séance ciblée · 130093",
+        "Arrêter si aucune piste utile ne subsiste · end"
+      ],
+      "action": "extract_official",
+      "reason": "exposition · horaire à vérifier"
+    },
+    {
+      "label": "Lecture de la fiche officielle",
+      "kind": "tool",
+      "tool": "extract_official",
+      "status": "warning",
+      "ms": 2888,
+      "summary": "0 séance(s) désormais vérifiée(s) après lecture de la page officielle.",
+      "params": {
+        "identifiant": "129513",
+        "profondeur": "basic"
+      },
+      "arguments_valid": true,
+      "source": "https://www.paris.fr/evenements/elles-vecurent-heureuses-une-exposition-gratuite-sur-les-contes-de-fees-a-decouvrir-en-janvier-129513",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Vérification des séances",
+      "kind": "validation",
+      "tool": "verify_event",
+      "status": "warning",
+      "ms": 2,
+      "summary": "3 admissibles sur 35. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Paris Data · Europe/Paris",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Décision de l’agent",
+      "kind": "decision",
+      "tool": "select_tool",
+      "status": "error",
+      "ms": 0,
+      "summary": "Plafond de générations atteint pour cet essai.",
+      "params": {
+        "itération": 4
+      },
+      "arguments_valid": true,
+      "source": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "alternatives": [
+        "Vérifier la fiche officielle de la séance ciblée · 129785",
+        "Vérifier la fiche officielle de la séance ciblée · 130013",
+        "Vérifier la fiche officielle de la séance ciblée · 130093",
+        "Arrêter si aucune piste utile ne subsiste · end"
+      ],
+      "action": "",
+      "reason": ""
+    }
+  ],
+  "findings": [
+    {
+      "title": "Zoot « late » sessions - Heritage jazz, late show et jam session au 38Riv Jazz Club",
+      "reason": "ordre des heures invalide, gratuité non établie, réservation ou accès incertain",
+      "url": "https://www.paris.fr/evenements/zoot-late-sessions-heritage-jazz-late-show-et-jam-session-au-38riv-jazz-club-90316",
+      "status": "Contradicted"
+    },
+    {
+      "title": "Cric, Crac, Croc … Corentin ! Une exposition hommage à Philippe Corentin",
+      "reason": "aucune heure locale explicite et applicable",
+      "url": "https://www.paris.fr/evenements/cric-crac-croc-corentin-une-exposition-hommage-a-philippe-corentin-123388",
+      "status": "Unknown"
+    },
+    {
+      "title": "La célèbre brasserie «Le Select» à Montparnasse invite l'artiste Yumiko Seki en janvier.",
+      "reason": "ordre des heures invalide",
+      "url": "https://www.paris.fr/evenements/la-celebre-brasserie-le-select-a-montparnasse-invite-l-artiste-yumiko-seki-en-janvier-te-yumiko-seki-128889",
+      "status": "Contradicted"
+    },
+    {
+      "title": "Jam Session Groove & Jazz / par le collectif La Gélule",
+      "reason": "ordre des heures invalide, gratuité non établie, réservation ou accès incertain",
+      "url": "https://www.paris.fr/evenements/jam-session-groove-jazz-par-le-collectif-la-gelule-129018",
+      "status": "Contradicted"
+    },
+    {
+      "title": "Elles vécurent heureuses : une exposition gratuite sur les contes de fées à découvrir en janvier",
+      "reason": "aucune heure locale explicite et applicable",
+      "url": "https://www.paris.fr/evenements/elles-vecurent-heureuses-une-exposition-gratuite-sur-les-contes-de-fees-a-decouvrir-en-janvier-129513",
+      "status": "Unknown"
+    },
+    {
+      "title": "Exposition « Réparer, re-parer… rhabillées pour l'hiver » de l'EPAT au Centre Paris Anim' Maurice Ravel",
+      "reason": "aucune heure locale explicite et applicable",
+      "url": "https://www.paris.fr/evenements/exposition-reparer-re-parer-rhabillees-pour-l-hiver-de-l-epat-au-centre-paris-anim-maurice-ravel-129785",
+      "status": "Unknown"
+    },
+    {
+      "title": "Galerie du Haut Pavé : exposition d'Azul Andrea",
+      "reason": "aucune heure locale explicite et applicable",
+      "url": "https://www.paris.fr/evenements/galerie-du-haut-pave-exposition-d-azul-andrea-130013",
+      "status": "Unknown"
+    },
+    {
+      "title": "Adrian Edeline",
+      "reason": "ordre des heures invalide, réservation ou accès incertain",
+      "url": "https://www.paris.fr/evenements/adrian-edeline-130039",
+      "status": "Contradicted"
+    },
+    {
+      "title": "En roue libre | Alexia Ghinwa Bezain",
+      "reason": "aucune heure locale explicite et applicable",
+      "url": "https://www.paris.fr/evenements/en-roue-libre-alexia-ghinwa-bezain-130093",
+      "status": "Unknown"
+    }
+  ],
+  "segments": [],
+  "total_cents": null,
+  "calendar_url": null,
+  "counts": {
+    "séances": 35,
+    "admissibles": 3,
+    "gratuité non établie, réservation ou accès incertain": 16,
+    "ordre des heures invalide, gratuité non établie, réservation ou accès incertain": 2,
+    "réservation ou accès incertain": 4,
+    "aucune heure locale explicite et applicable": 5,
+    "aucune heure locale explicite et applicable, réservation ou accès incertain": 1,
+    "ordre des heures invalide": 1,
+    "aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain": 1,
+    "gratuité non établie": 1,
+    "ordre des heures invalide, réservation ou accès incertain": 1
+  }
+}

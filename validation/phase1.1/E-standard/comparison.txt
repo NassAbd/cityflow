@@ -1,0 +1,59 @@
+Comparer les modes
+
+Une même demande, deux stratégies de recherche.
+
+Exécution en direct
+
+Le 9 janvier 2027, je veux une exposition puis un concert gratuits à Paris. Je pars de Châtelet à 8 h et je rentre à Châtelet au plus tard à 23 h, uniquement à pied.
+
+Standard
+Suspendue
+
+Plafond Tavily atteint.
+
+Contraintes respectées
+Aucun plan validé
+Durée
+4,38 s
+Appels LLM / outils
+1 / 5
+Tokens entrée / sortie
+203 / 65
+Coût Nebius estimé
+0,0000398 $
+Crédits Tavily
+1
+Activation de l’agent
+Non
+Difficulté
+Thème ou nombre de séances manquant
+Récupération
+Sans résultat
+Agentique
+Suspendue
+
+Plafond de générations atteint pour cet essai.
+
+Contraintes respectées
+Aucun plan validé
+Durée
+5,45 s
+Appels LLM / outils
+3 / 4
+Tokens entrée / sortie
+1442 / 116
+Coût Nebius estimé
+0,000179 $
+Crédits Tavily
+1
+Activation de l’agent
+Oui
+Difficulté
+Thème ou nombre de séances manquant
+Récupération
+Sans résultat
+
+Un deuxième lancement consomme des crédits. Le cache partagé peut réduire la latence du second passage.
+
+Paris · Europe/Paris
+Données issues de Que Faire à Paris ? — Ville de Paris (ODbL) · IGN · BD TOPO® · BAN via IGN · Licences

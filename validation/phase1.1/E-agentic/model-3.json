@@ -1,0 +1,22 @@
+{
+  "response": {
+    "tool_calls": [
+      {
+        "id": "chatcmpl-tool-aaa4e530e49958f2",
+        "function": {
+          "arguments": "{\"target\": \"129513\"}",
+          "name": "extract_official"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "usage": {
+    "calls": 3,
+    "tokens_in": 1442,
+    "tokens_out": 116,
+    "cost_usd": 0.000179,
+    "tavily_credits": 1,
+    "tavily_reserved": 1
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "routes": [
+    {
+      "a": "Châtelet",
+      "b": "127011-0",
+      "route": {
+        "distanceUnit": "meter",
+        "timeUnit": "second",
+        "profile": "pedestrian",
+        "distance": 3618.5,
+        "duration": 3629.1,
+        "resourceVersion": "2026-12-25"
+      },
+      "identical": true
+    },
+    {
+      "a": "127011-0",
+      "b": "126632-0",
+      "route": {
+        "distanceUnit": "meter",
+        "timeUnit": "second",
+        "profile": "pedestrian",
+        "distance": 5068.1,
+        "duration": 5060.2,
+        "resourceVersion": "2026-12-26"
+      },
+      "identical": true
+    },
+    {
+      "a": "126632-0",
+      "b": "Châtelet",
+      "route": {
+        "distanceUnit": "meter",
+        "timeUnit": "second",
+        "profile": "pedestrian",
+        "distance": 2000.5,
+        "duration": 2001.4,
+        "resourceVersion": "2026-12-26"
+      },
+      "identical": true
+    }
+  ],
+  "journal": [
+    {
+      "utc": "2026-12-27T08:09:03+00:00",
+      "endpoint": "https://data.geopf.fr/geocodage/search",
+      "http": 200,
+      "cached": false,
+      "code": "ok",
+      "ms": 94
+    },
+    {
+      "utc": "2026-12-27T08:09:03+00:00",
+      "endpoint": "https://data.geopf.fr/navigation/itineraire",
+      "http": 200,
+      "cached": false,
+      "code": "ok",
+      "ms": 273
+    },
+    {
+      "utc": "2026-12-27T08:09:04+00:00",
+      "endpoint": "https://data.geopf.fr/navigation/itineraire",
+      "http": 200,
+      "cached": false,
+      "code": "ok",
+      "ms": 260
+    },
+    {
+      "utc": "2026-12-27T08:09:04+00:00",
+      "endpoint": "https://data.geopf.fr/navigation/itineraire",
+      "http": 200,
+      "cached": false,
+      "code": "ok",
+      "ms": 256
+    }
+  ]
+}

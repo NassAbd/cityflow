@@ -1,0 +1,235 @@
+{
+  "id": "ab42f4e6e7294f01a491d4404bf398b3",
+  "mode": "agentic",
+  "origin": "live",
+  "status": "incomplete",
+  "message": "Pas assez de séances admissibles pour exposition dans les résultats consultés. Motifs principaux — aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain (6) · gratuité non établie, réservation ou accès incertain (5) · ordre des heures invalide, gratuité non établie, réservation ou accès incertain (2).",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "recorded_at": "",
+  "time_ms": 1550,
+  "tool_calls": 3,
+  "cache_hits": 3,
+  "usage": {
+    "calls": 1,
+    "tokens_in": 207,
+    "tokens_out": 68,
+    "cost_usd": 4.11e-05,
+    "tavily_credits": 0,
+    "tavily_reserved": 0
+  },
+  "recorded_usage": null,
+  "activated": false,
+  "recovered": false,
+  "trigger": "Thème ou nombre de séances manquant",
+  "intent": {
+    "day": "2027-01-30",
+    "timezone": "Europe/Paris",
+    "start": "10:00:00",
+    "end": "23:00:00",
+    "return_before": false,
+    "origin": "Châtelet",
+    "destination": "Châtelet",
+    "goals": [
+      "exposition",
+      "concert"
+    ],
+    "max_eur": 0,
+    "modes": [
+      "marche"
+    ],
+    "min_minutes": null,
+    "preferences": []
+  },
+  "steps": [
+    {
+      "label": "Compréhension de la demande",
+      "kind": "model",
+      "tool": "intent",
+      "status": "ok",
+      "ms": 459,
+      "summary": "Interprétation structurée reçue de Nebius.",
+      "params": {
+        "date_de_référence": "2026-12-27",
+        "fuseau": "Europe/Paris"
+      },
+      "arguments_valid": true,
+      "source": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Contrôle des contraintes",
+      "kind": "validation",
+      "tool": "check_intent",
+      "status": "ok",
+      "ms": 0,
+      "summary": "2 activité(s), 2027-01-30 de 10:00 à 23:00. Marche, gratuité et retour à Châtelet.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Pydantic",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Recherche dans Paris Data",
+      "kind": "tool",
+      "tool": "search_events",
+      "status": "ok",
+      "ms": 220,
+      "summary": "100 fiches consultées, 4 séances correspondant aux thèmes.",
+      "params": {
+        "jour": "2027-01-30",
+        "page": 1,
+        "taille": 100
+      },
+      "arguments_valid": true,
+      "source": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Vérification des séances",
+      "kind": "validation",
+      "tool": "verify_event",
+      "status": "warning",
+      "ms": 1,
+      "summary": "1 admissibles sur 4. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Paris Data · Europe/Paris",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Repli déterministe",
+      "kind": "decision",
+      "tool": "fixed_transition",
+      "status": "ok",
+      "ms": 0,
+      "summary": "Lire une autre page du catalogue municipal",
+      "params": {
+        "itération": 1,
+        "cible": "2"
+      },
+      "arguments_valid": true,
+      "source": "Règles CityFlow",
+      "alternatives": [
+        "Lire une autre page du catalogue municipal · 2"
+      ],
+      "action": "next_page",
+      "reason": "Le catalogue contient d’autres résultats."
+    },
+    {
+      "label": "Recherche dans Paris Data",
+      "kind": "tool",
+      "tool": "search_events",
+      "status": "ok",
+      "ms": 399,
+      "summary": "100 fiches consultées, 11 séances correspondant aux thèmes.",
+      "params": {
+        "jour": "2027-01-30",
+        "page": 2,
+        "taille": 100
+      },
+      "arguments_valid": true,
+      "source": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Vérification des séances",
+      "kind": "validation",
+      "tool": "verify_event",
+      "status": "warning",
+      "ms": 1,
+      "summary": "2 admissibles sur 15. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Paris Data · Europe/Paris",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Repli déterministe",
+      "kind": "decision",
+      "tool": "fixed_transition",
+      "status": "ok",
+      "ms": 0,
+      "summary": "Lire une autre page du catalogue municipal",
+      "params": {
+        "itération": 2,
+        "cible": "3"
+      },
+      "arguments_valid": true,
+      "source": "Règles CityFlow",
+      "alternatives": [
+        "Lire une autre page du catalogue municipal · 3"
+      ],
+      "action": "next_page",
+      "reason": "Le catalogue contient d’autres résultats."
+    },
+    {
+      "label": "Recherche dans Paris Data",
+      "kind": "tool",
+      "tool": "search_events",
+      "status": "ok",
+      "ms": 468,
+      "summary": "100 fiches consultées, 1 séances correspondant aux thèmes.",
+      "params": {
+        "jour": "2027-01-30",
+        "page": 3,
+        "taille": 100
+      },
+      "arguments_valid": true,
+      "source": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    },
+    {
+      "label": "Vérification des séances",
+      "kind": "validation",
+      "tool": "verify_event",
+      "status": "warning",
+      "ms": 1,
+      "summary": "2 admissibles sur 16. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "params": {},
+      "arguments_valid": true,
+      "source": "Paris Data · Europe/Paris",
+      "alternatives": [],
+      "action": "",
+      "reason": ""
+    }
+  ],
+  "findings": [
+    {
+      "title": "Zoot « late » sessions - Heritage jazz, late show et jam session au 38Riv Jazz Club",
+      "reason": "ordre des heures invalide, gratuité non établie, réservation ou accès incertain",
+      "url": "https://www.paris.fr/evenements/zoot-late-sessions-heritage-jazz-late-show-et-jam-session-au-38riv-jazz-club-90316",
+      "status": "Contradicted"
+    },
+    {
+      "title": "Beaubourg mon amour, la nuit",
+      "reason": "ordre des heures invalide, gratuité non établie, réservation ou accès incertain",
+      "url": "https://www.paris.fr/evenements/beaubourg-mon-amour-la-nuit-127077",
+      "status": "Contradicted"
+    }
+  ],
+  "segments": [],
+  "total_cents": null,
+  "calendar_url": null,
+  "counts": {
+    "séances": 16,
+    "admissibles": 2,
+    "ordre des heures invalide, gratuité non établie, réservation ou accès incertain": 2,
+    "gratuité non établie, réservation ou accès incertain": 5,
+    "aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain": 6,
+    "aucune heure locale explicite et applicable, réservation ou accès incertain": 1
+  }
+}

@@ -1,0 +1,9 @@
+case,mode,status,raw_fields_exact,intent_exact,activated,fallback,decisions,recovered,new_web_sessions,tools,errors,ms,ics,reserved_tokens,reserved_usd,calls,tokens_in,tokens_out,cost_usd,tavily_credits,tavily_reserved
+A,agentic,success,True,True,False,True,0,True,0,10,0,1408,True,3972,0.0004572,1,204,64,3.96e-05,0,0
+A,standard,success,True,True,False,True,0,True,0,10,0,554,True,3972,0.0004572,1,204,64,3.96e-05,0,0
+B,agentic,incomplete,False,True,False,True,0,False,0,1,0,1068,False,3966,0.0004566,1,206,68,4.1e-05,0,0
+B,standard,incomplete,False,True,False,True,0,False,0,1,0,445,False,3966,0.0004566,1,206,68,4.1e-05,0,0
+C,agentic,incomplete,True,True,False,True,0,False,0,3,0,1550,False,3969,0.0004569,1,207,68,4.11e-05,0,0
+C,standard,incomplete,True,True,False,True,0,False,0,3,0,476,False,3969,0.0004569,1,207,68,4.11e-05,0,0
+E,agentic,blocked,True,True,True,True,2,False,0,4,1,5454,False,12435,0.0013515,3,1442,116,0.000179,1,2
+E,standard,blocked,True,True,False,True,0,False,0,5,1,4376,False,3963,0.0004563,1,203,65,3.98e-05,1,2

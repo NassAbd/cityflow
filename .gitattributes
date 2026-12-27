@@ -1,0 +1,2 @@
+# Preserve exact CRLF and folded lines in the captured RFC 5545 attachments.
+*.ics binary

@@ -1,0 +1,23 @@
+{
+  "id": "917956c2a7de435abb9fc65b7d529f26",
+  "utc": "2026-12-27T08:06:41.644594+00:00",
+  "balances": {
+    "usd": [
+      1007894,
+      1500000
+    ],
+    "calls": [
+      235,
+      245
+    ],
+    "tokens": [
+      932390,
+      1400000
+    ],
+    "credits": [
+      20,
+      30
+    ]
+  },
+  "prompt": "Dimanche 24 janvier 2027, je veux visiter une exposition gratuite à Paris entre 13 h et 18 h. Je pars de Châtelet à pied et je dois y revenir avant 18 h, sans réservation."
+}

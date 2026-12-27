@@ -1,0 +1,59 @@
+Comparer les modes
+
+Une même demande, deux stratégies de recherche.
+
+Exécution en direct
+
+Samedi 30 janvier 2027, je voudrais une exposition puis un concert gratuits à Paris. Je pars de Châtelet à 10 h, à pied, et je dois revenir à Châtelet au plus tard à 23 h.
+
+Standard
+Incomplète
+
+Pas assez de séances admissibles pour exposition dans les résultats consultés. Motifs principaux — aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain (6) · gratuité non établie, réservation ou accès incertain (5) · ordre des heures invalide, gratuité non établie, réservation ou accès incertain (2).
+
+Contraintes respectées
+Aucun plan validé
+Durée
+476 ms
+Appels LLM / outils
+1 / 3
+Tokens entrée / sortie
+207 / 68
+Coût Nebius estimé
+0,0000411 $
+Crédits Tavily
+0
+Activation de l’agent
+Non
+Difficulté
+Thème ou nombre de séances manquant
+Récupération
+Sans résultat
+Agentique
+Incomplète
+
+Pas assez de séances admissibles pour exposition dans les résultats consultés. Motifs principaux — aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain (6) · gratuité non établie, réservation ou accès incertain (5) · ordre des heures invalide, gratuité non établie, réservation ou accès incertain (2).
+
+Contraintes respectées
+Aucun plan validé
+Durée
+1,55 s
+Appels LLM / outils
+1 / 3
+Tokens entrée / sortie
+207 / 68
+Coût Nebius estimé
+0,0000411 $
+Crédits Tavily
+0
+Activation de l’agent
+Non
+Difficulté
+Thème ou nombre de séances manquant
+Récupération
+Sans résultat
+
+Un deuxième lancement consomme des crédits. Le cache partagé peut réduire la latence du second passage.
+
+Paris · Europe/Paris
+Données issues de Que Faire à Paris ? — Ville de Paris (ODbL) · IGN · BD TOPO® · BAN via IGN · Licences

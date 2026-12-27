@@ -1,0 +1,175 @@
+Observabilité
+
+Agentique · En direct · Mission 1dc1a80ac0114f50899789219fa26390
+
+Terminée
+
+Durée
+
+1,41 s
+
+Appels LLM
+
+1
+
+Appels outils
+
+10
+
+Tokens entrée / sortie
+
+204 / 64
+
+Nebius estimé
+
+0,0000396 $
+
+Tavily déclaré / réservé
+
+0 / 0
+Chronologie
+Outils
+Preuves
+01
+Compréhension de la demande
+
+Interprétation structurée reçue de Nebius.
+
+530 ms
+02
+Contrôle des contraintes
+
+2 activité(s), 2027-02-06 de 09:00 à 22:00. Marche, gratuité et retour à Châtelet.
+
+0 ms
+03
+Recherche dans Paris Data
+
+100 fiches consultées, 12 séances correspondant aux thèmes.
+
+255 ms
+04
+Vérification des séances
+
+1 admissibles sur 12. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.
+
+0 ms
+05
+Repli déterministe
+
+Lire une autre page du catalogue municipal
+
+0 ms
+06
+Recherche dans Paris Data
+
+100 fiches consultées, 23 séances correspondant aux thèmes.
+
+612 ms
+07
+Vérification des séances
+
+3 admissibles sur 35. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.
+
+2 ms
+08
+Localisation de Châtelet
+
+Point de départ et de retour localisé par IGN.
+
+1 ms
+09
+Itinéraire piéton
+
+3618 m · 3629 s avant arrondi et marge.
+
+0 ms
+10
+Itinéraire piéton
+
+5160 m · 5167 s avant arrondi et marge.
+
+0 ms
+11
+Itinéraire piéton
+
+2418 m · 2434 s avant arrondi et marge.
+
+0 ms
+12
+Itinéraire piéton
+
+5068 m · 5060 s avant arrondi et marge.
+
+0 ms
+13
+Itinéraire piéton
+
+2000 m · 2001 s avant arrondi et marge.
+
+0 ms
+14
+Construction du parcours
+
+2 combinaison(s) réalisable(s). Sélection selon les préférences et la marche.
+
+0 ms
+15
+Contrôle indépendant
+
+Aucun chevauchement. Budget nul, durée, marges et échéance de retour respectés.
+
+0 ms
+16
+Génération du calendrier
+
+5 entrées relues, heures locales et identifiants vérifiés.
+
+3 ms
+Contexte
+Modèle
+
+Qwen/Qwen3-30B-A3B-Instruct-2507
+
+Boucle agentique
+
+Non activée
+
+Difficulté rencontrée
+
+Thème ou nombre de séances manquant
+
+Résultat
+
+Programme vérifié sur les séances publiées.
+
+8 réponse(s) REST en cache.
+
+Choix d’outil enregistré
+Filtrage
+séances
+35
+admissibles
+3
+gratuité non établie, réservation ou accès incertain
+13
+ordre des heures invalide, gratuité non établie, réservation ou accès incertain
+1
+aucune heure locale explicite et applicable, gratuité non établie
+1
+aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain
+8
+réservation ou accès incertain
+2
+public adulte non établi
+3
+public adulte non établi, réservation ou accès incertain
+1
+public adulte non établi, gratuité non établie, réservation ou accès incertain
+1
+aucune heure locale explicite et applicable, public adulte non établi, gratuité non établie, réservation ou accès incertain
+1
+aucune heure locale explicite et applicable, réservation ou accès incertain
+1
+Paris · Europe/Paris
+Données issues de Que Faire à Paris ? — Ville de Paris (ODbL) · IGN · BD TOPO® · BAN via IGN · Licences

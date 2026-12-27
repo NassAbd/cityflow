@@ -1,0 +1,17 @@
+[
+  {
+    "hash": "2cf99a6e74ab837a4a7cec06818aa320b4f42ac977e4965ecc5f350fee517b8e",
+    "response": {
+      "content": "{\n  \"day\": \"2027-01-28\",\n  \"timezone\": \"Europe\\/Paris\",\n  \"start\": \"17:00\",\n  \"end\": \"23:30\",\n  \"origin\": \"Châtelet\",\n  \"destination\": \"Châtelet\",\n  \"goals\": [\n    \"concert\"\n  ],\n  \"max_eur\": 30,\n  \"modes\": [\n    \"marche\"\n  ],\n  \"min_minutes\": null,\n  \"preferences\": []\n}"
+    },
+    "usage": {
+      "calls": 1,
+      "tokens_in": 346,
+      "tokens_out": 115,
+      "tavily_credits": 0,
+      "cost_usd": 6.91e-05
+    },
+    "reserved": 5138,
+    "ms": 838
+  }
+]

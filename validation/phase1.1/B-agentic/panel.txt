@@ -1,0 +1,91 @@
+Observabilité
+
+Agentique · En direct · Mission 917956c2a7de435abb9fc65b7d529f26
+
+Incomplète
+
+Durée
+
+1,07 s
+
+Appels LLM
+
+1
+
+Appels outils
+
+1
+
+Tokens entrée / sortie
+
+206 / 68
+
+Nebius estimé
+
+0,000041 $
+
+Tavily déclaré / réservé
+
+0 / 0
+Chronologie
+Outils
+Preuves
+01
+Compréhension de la demande
+
+Interprétation structurée reçue de Nebius.
+
+573 ms
+02
+Contrôle des contraintes
+
+1 activité(s), 2027-01-24 de 13:00 à 18:00. Marche, gratuité et retour à Châtelet. Les champs en désaccord avec la demande ont été rectifiés.
+
+0 ms
+03
+Recherche dans Paris Data
+
+96 fiches consultées, 8 séances correspondant aux thèmes.
+
+493 ms
+04
+Vérification des séances
+
+0 admissibles sur 8. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.
+
+0 ms
+Contexte
+Modèle
+
+Qwen/Qwen3-30B-A3B-Instruct-2507
+
+Boucle agentique
+
+Non activée
+
+Difficulté rencontrée
+
+Thème ou nombre de séances manquant
+
+Résultat
+
+Pas assez de séances admissibles pour exposition dans les résultats consultés. Motifs principaux — aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain (3) · ordre des heures invalide (2) · aucune heure locale explicite et applicable (2).
+
+0 réponse(s) REST en cache.
+
+Choix d’outil enregistré
+Filtrage
+séances
+8
+admissibles
+0
+gratuité non établie, réservation ou accès incertain
+1
+aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain
+3
+ordre des heures invalide
+2
+aucune heure locale explicite et applicable
+2
+Paris · Europe/Paris
+Données issues de Que Faire à Paris ? — Ville de Paris (ODbL) · IGN · BD TOPO® · BAN via IGN · Licences

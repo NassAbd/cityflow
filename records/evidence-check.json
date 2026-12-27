@@ -1,0 +1,170 @@
+{
+  "utc": "2026-12-26T20:40:02+00:00",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "status": "completed",
+  "stage": "finished",
+  "source_id": "8e6d78ae89d040e0aabd21b6d25ecf77",
+  "day": "2027-01-23",
+  "before": {
+    "128581-0": {
+      "status": "Unknown",
+      "missing": [
+        "local_time"
+      ],
+      "fields": {
+        "local_time": "Unknown",
+        "raw_offset": "Contradicted",
+        "access": "Verified",
+        "price_cents": "Verified"
+      }
+    },
+    "128852-0": {
+      "status": "Unknown",
+      "missing": [
+        "local_time"
+      ],
+      "fields": {
+        "local_time": "Unknown",
+        "raw_offset": "Contradicted",
+        "access": "Verified",
+        "price_cents": "Verified"
+      }
+    },
+    "130013-0": {
+      "status": "Unknown",
+      "missing": [
+        "local_time"
+      ],
+      "fields": {
+        "local_time": "Unknown",
+        "raw_offset": "Contradicted",
+        "access": "Verified",
+        "price_cents": "Verified"
+      }
+    },
+    "130093-0": {
+      "status": "Unknown",
+      "missing": [
+        "local_time"
+      ],
+      "fields": {
+        "local_time": "Unknown",
+        "raw_offset": "Contradicted",
+        "access": "Verified",
+        "price_cents": "Verified"
+      }
+    }
+  },
+  "alternatives": [
+    {
+      "name": "extract_official",
+      "target": "128581"
+    },
+    {
+      "name": "extract_official",
+      "target": "128852"
+    },
+    {
+      "name": "extract_official",
+      "target": "130013"
+    },
+    {
+      "name": "extract_official",
+      "target": "130093"
+    },
+    {
+      "name": "search_official",
+      "target": "exposition"
+    }
+  ],
+  "selector_ms": 406,
+  "action": {
+    "name": "search_official",
+    "target": "exposition"
+  },
+  "after": {
+    "128581-0": {
+      "status": "Unknown",
+      "missing": [
+        "local_time"
+      ],
+      "fields": {
+        "local_time": "Unknown",
+        "raw_offset": "Contradicted",
+        "access": "Verified",
+        "price_cents": "Verified"
+      }
+    },
+    "128852-0": {
+      "status": "Unknown",
+      "missing": [
+        "local_time"
+      ],
+      "fields": {
+        "local_time": "Unknown",
+        "raw_offset": "Contradicted",
+        "access": "Verified",
+        "price_cents": "Verified"
+      }
+    },
+    "130013-0": {
+      "status": "Unknown",
+      "missing": [
+        "local_time"
+      ],
+      "fields": {
+        "local_time": "Unknown",
+        "raw_offset": "Contradicted",
+        "access": "Verified",
+        "price_cents": "Verified"
+      }
+    },
+    "130093-0": {
+      "status": "Unknown",
+      "missing": [
+        "local_time"
+      ],
+      "fields": {
+        "local_time": "Unknown",
+        "raw_offset": "Contradicted",
+        "access": "Verified",
+        "price_cents": "Verified"
+      }
+    }
+  },
+  "matching_ids": [],
+  "newly_verified": 0,
+  "usage": {
+    "calls": 1,
+    "tokens_in": 549,
+    "tokens_out": 22,
+    "cost_usd": 6.15e-05,
+    "tavily_credits": 1,
+    "tavily_reserved": 1
+  },
+  "public_calls": 0,
+  "cache_hits": 4,
+  "total_ms": 1768,
+  "steps": [
+    {
+      "tool": "search_events",
+      "status": "ok",
+      "ms": 1
+    },
+    {
+      "tool": "search_events",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "tool": "verify_event",
+      "status": "warning",
+      "ms": 0
+    },
+    {
+      "tool": "search_official",
+      "status": "ok",
+      "ms": 799
+    }
+  ]
+}

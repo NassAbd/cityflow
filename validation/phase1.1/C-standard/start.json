@@ -1,0 +1,23 @@
+{
+  "id": "68c2ad403f7f486191983bb197fb2b28",
+  "utc": "2026-12-27T08:06:56.894001+00:00",
+  "balances": {
+    "usd": [
+      1021595,
+      1500000
+    ],
+    "calls": [
+      238,
+      245
+    ],
+    "tokens": [
+      944291,
+      1400000
+    ],
+    "credits": [
+      20,
+      30
+    ]
+  },
+  "prompt": "Samedi 30 janvier 2027, je voudrais une exposition puis un concert gratuits à Paris. Je pars de Châtelet à 10 h, à pied, et je dois revenir à Châtelet au plus tard à 23 h."
+}

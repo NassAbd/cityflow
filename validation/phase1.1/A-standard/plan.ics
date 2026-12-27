@@ -1,0 +1,105 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CityFlow//Paris//FR
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+COMMENT:This timezone only works from 2026-02-06 to 2028-02-06.
+BEGIN:STANDARD
+DTSTART:20260206T000000
+TZNAME:CET
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0100
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20260329T030000
+RDATE:20270328T030000
+TZNAME:CEST
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:20261025T030000
+RDATE:20271031T030000
+TZNAME:CET
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+SUMMARY:Marche vers Bibliothèque Saint-Eloi\, 23 rue du Colonel Rozanoff 
+ (marge incluse)
+DTSTART;TZID=Europe/Paris:20270206T090000
+DTEND;TZID=Europe/Paris:20270206T100600
+DTSTAMP:20261227T080710Z
+UID:da5c2a48e452068a5b60b32a@cityflow.invalid
+DESCRIPTION:Durée de marche arrondie à la minute supérieure\, avec cinq
+  minutes de marge.\n\nVille de Paris · Que faire à Paris ? · mise à jo
+ ur du jeu le 2026-12-27\nhttps://opendata.paris.fr/explore/dataset/que-fai
+ re-a-paris-/information/\nODbL 1.0 · https://opendatacommons.org/licenses
+ /odbl/1-0/\n\nIGN Géoplateforme · BD TOPO® · graphe du 2026-12-25\nhtt
+ ps://www.data.gouv.fr/datasets/bd-topo-r\nBase Adresse Nationale via IGN 
+ · édition non renseignée\nhttps://www.data.gouv.fr/datasets/base-adress
+ e-nationale\nLicence Ouverte 2.0 · https://www.data.gouv.fr/pages/legal/l
+ icences/etalab-2-0
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Plume à la page\, spécial "Prix des lecteurs et lectrices"
+DTSTART;TZID=Europe/Paris:20270206T103000
+DTEND;TZID=Europe/Paris:20270206T120000
+DTSTAMP:20261227T080710Z
+UID:930f174c5b6539bc05f898b8@cityflow.invalid
+DESCRIPTION:Séance annoncée sous réserve de capacité. Aucune réservat
+ ion effectuée.\n\nVille de Paris · Que faire à Paris ? · mise à jour 
+ du jeu le 2026-12-27\nhttps://opendata.paris.fr/explore/dataset/que-faire-
+ a-paris-/information/\nODbL 1.0 · https://opendatacommons.org/licenses/od
+ bl/1-0/
+LOCATION:Bibliothèque Saint-Eloi\, 23 rue du Colonel Rozanoff
+URL:https://www.paris.fr/evenements/plume-a-la-page-special-prix-des-lecte
+ urs-et-lectrices-127011
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Marche vers Mairie du 9e arrondissement\, 6 rue Drouot (marge incl
+ use)
+DTSTART;TZID=Europe/Paris:20270206T120000
+DTEND;TZID=Europe/Paris:20270206T133000
+DTSTAMP:20261227T080710Z
+UID:0ff66df8466f1838827479ee@cityflow.invalid
+DESCRIPTION:Durée de marche arrondie à la minute supérieure\, avec cinq
+  minutes de marge.\n\nVille de Paris · Que faire à Paris ? · mise à jo
+ ur du jeu le 2026-12-27\nhttps://opendata.paris.fr/explore/dataset/que-fai
+ re-a-paris-/information/\nODbL 1.0 · https://opendatacommons.org/licenses
+ /odbl/1-0/\n\nIGN Géoplateforme · BD TOPO® · graphe du 2026-12-26\nhtt
+ ps://www.data.gouv.fr/datasets/bd-topo-r\nLicence Ouverte 2.0 · https://w
+ ww.data.gouv.fr/pages/legal/licences/etalab-2-0
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Une journée à Versailles
+DTSTART;TZID=Europe/Paris:20270206T160000
+DTEND;TZID=Europe/Paris:20270206T173000
+DTSTAMP:20261227T080710Z
+UID:4ce322f7684bf6fc31b96a9f@cityflow.invalid
+DESCRIPTION:Séance annoncée sous réserve de capacité. Aucune réservat
+ ion effectuée.\n\nVille de Paris · Que faire à Paris ? · mise à jour 
+ du jeu le 2026-12-27\nhttps://opendata.paris.fr/explore/dataset/que-faire-
+ a-paris-/information/\nODbL 1.0 · https://opendatacommons.org/licenses/od
+ bl/1-0/
+LOCATION:Mairie du 9e arrondissement\, 6 rue Drouot
+URL:https://www.paris.fr/evenements/une-journee-a-versailles-126632
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Marche vers Châtelet (marge incluse)
+DTSTART;TZID=Europe/Paris:20270206T173000
+DTEND;TZID=Europe/Paris:20270206T180900
+DTSTAMP:20261227T080710Z
+UID:829756d4b5bf0d45d08abaa8@cityflow.invalid
+DESCRIPTION:Durée de marche arrondie à la minute supérieure\, avec cinq
+  minutes de marge.\n\nVille de Paris · Que faire à Paris ? · mise à jo
+ ur du jeu le 2026-12-27\nhttps://opendata.paris.fr/explore/dataset/que-fai
+ re-a-paris-/information/\nODbL 1.0 · https://opendatacommons.org/licenses
+ /odbl/1-0/\n\nIGN Géoplateforme · BD TOPO® · graphe du 2026-12-25\nhtt
+ ps://www.data.gouv.fr/datasets/bd-topo-r\nBase Adresse Nationale via IGN 
+ · édition non renseignée\nhttps://www.data.gouv.fr/datasets/base-adress
+ e-nationale\nLicence Ouverte 2.0 · https://www.data.gouv.fr/pages/legal/l
+ icences/etalab-2-0
+END:VEVENT
+END:VCALENDAR

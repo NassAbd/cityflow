@@ -1,0 +1,59 @@
+Comparer les modes
+
+Une même demande, deux stratégies de recherche.
+
+Exécution en direct
+
+Dimanche 24 janvier 2027, je veux visiter une exposition gratuite à Paris entre 13 h et 18 h. Je pars de Châtelet à pied et je dois y revenir avant 18 h, sans réservation.
+
+Standard
+Incomplète
+
+Pas assez de séances admissibles pour exposition dans les résultats consultés. Motifs principaux — aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain (3) · ordre des heures invalide (2) · aucune heure locale explicite et applicable (2).
+
+Contraintes respectées
+Aucun plan validé
+Durée
+445 ms
+Appels LLM / outils
+1 / 1
+Tokens entrée / sortie
+206 / 68
+Coût Nebius estimé
+0,000041 $
+Crédits Tavily
+0
+Activation de l’agent
+Non
+Difficulté
+Thème ou nombre de séances manquant
+Récupération
+Sans résultat
+Agentique
+Incomplète
+
+Pas assez de séances admissibles pour exposition dans les résultats consultés. Motifs principaux — aucune heure locale explicite et applicable, gratuité non établie, réservation ou accès incertain (3) · ordre des heures invalide (2) · aucune heure locale explicite et applicable (2).
+
+Contraintes respectées
+Aucun plan validé
+Durée
+1,07 s
+Appels LLM / outils
+1 / 1
+Tokens entrée / sortie
+206 / 68
+Coût Nebius estimé
+0,000041 $
+Crédits Tavily
+0
+Activation de l’agent
+Non
+Difficulté
+Thème ou nombre de séances manquant
+Récupération
+Sans résultat
+
+Un deuxième lancement consomme des crédits. Le cache partagé peut réduire la latence du second passage.
+
+Paris · Europe/Paris
+Données issues de Que Faire à Paris ? — Ville de Paris (ODbL) · IGN · BD TOPO® · BAN via IGN · Licences

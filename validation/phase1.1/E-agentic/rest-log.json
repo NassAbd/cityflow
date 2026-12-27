@@ -1,0 +1,34 @@
+[
+  {
+    "utc": "2026-12-27T08:08:17+00:00",
+    "endpoint": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  },
+  {
+    "utc": "2026-12-27T08:08:17+00:00",
+    "endpoint": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 1
+  },
+  {
+    "utc": "2026-12-27T08:08:17+00:00",
+    "endpoint": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  },
+  {
+    "utc": "2026-12-27T08:08:17+00:00",
+    "endpoint": "https://parisdata.opendatasoft.com/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records",
+    "http": 200,
+    "cached": true,
+    "code": "ok",
+    "ms": 0
+  }
+]
