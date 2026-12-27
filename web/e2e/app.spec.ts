@@ -221,29 +221,50 @@ test('live mode reads backend eligibility without submitting a live mission', as
   expect(missions).toHaveLength(1)
 })
 
-test('an archive link opens the observed timeline without submitting a mission', async ({
-  page,
-  missions,
-}) => {
-  const trace = JSON.parse(
-    await readFile('../validation/phase1.1/E-agentic/trace.json', 'utf8'),
-  )
-  const key = trace.id
-  await page.route('**/api/archives/' + key, (route) =>
-    route.fulfill({
-      json: {
-        saved_at: '2026-12-27T09:00:00Z',
-        result: trace,
-      },
-    }),
-  )
-  const before = missions.length
-  await page.goto('/?mission=' + key)
-  await expect(page.getByText(/Archive personnelle/)).toBeVisible()
-  await expect(
-    page.getByRole('heading', { name: 'Exécution interrompue' }),
-  ).toBeVisible()
-  await page.getByRole('button', { name: 'Observabilité', exact: true }).click()
-  await expect(generate(page)).toHaveCount(0)
-  expect(missions).toHaveLength(before)
-})
+for (const width of [390, 1440]) {
+  test(`archived and normal header actions share the right edge at ${width}px`, async ({
+    page,
+    missions,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+    const rightEdge = async (selector: string) =>
+      page.locator(selector).evaluate((el) => el.getBoundingClientRect().right)
+    const normalEdge = await rightEdge('.source')
+    expect(Math.abs(normalEdge - (await rightEdge('.top .wrap')))).toBeLessThan(
+      2,
+    )
+    await expect(
+      page.getByText('Rejeu hors ligne', { exact: true }),
+    ).toBeVisible()
+    const trace = JSON.parse(
+      await readFile('../validation/phase1.1/E-agentic/trace.json', 'utf8'),
+    )
+    await page.route('**/api/archives/' + trace.id, (route) =>
+      route.fulfill({
+        json: {
+          saved_at: '2026-12-27T09:00:00Z',
+          result: trace,
+        },
+      }),
+    )
+    const before = missions.length
+    await page.goto('/?mission=' + trace.id)
+    const link = page.getByRole('link', { name: 'Nouvelle demande' })
+    await expect(
+      page.getByText(/Archive personnelle.*lecture seule/i),
+    ).toBeVisible()
+    await expect(
+      page.getByText('Exécution originale en direct', { exact: true }),
+    ).toBeVisible()
+    expect(Math.abs((await rightEdge('.top a')) - normalEdge)).toBeLessThan(2)
+    await expect(link).toHaveCSS('border-top-style', 'solid')
+    await page
+      .getByRole('button', { name: 'Observabilité', exact: true })
+      .click()
+    await expect(page.locator('.pageTitle')).toContainText(
+      'Exécution originale en direct',
+    )
+    await expect(generate(page)).toHaveCount(0)
+    expect(missions).toHaveLength(before)
+  })
+}

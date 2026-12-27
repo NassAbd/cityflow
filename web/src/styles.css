@@ -154,7 +154,9 @@ nav button:hover,
 .examples button:hover {
   color: var(--purple);
 }
-.sourceMenu {
+.headerAction {
+  grid-column: -2 / -1;
+  grid-row: 1;
   justify-self: end;
 }
 .source {

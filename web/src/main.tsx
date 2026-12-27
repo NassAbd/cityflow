@@ -352,9 +352,11 @@ function App() {
               ))}
           </nav>
           {archiveId !== null ? (
-            <a href="/">Nouvelle demande</a>
+            <a className="outline headerAction" href="/">
+              Nouvelle demande
+            </a>
           ) : (
-            <div className="popup sourceMenu">
+            <div className="popup headerAction">
               <button
                 className="source"
                 disabled={busy}
@@ -408,8 +410,8 @@ function App() {
       <main className="wrap">
         {archiveId !== null && (
           <p className="notice">
-            Archive personnelle · Lecture seule{' '}
-            {savedAt && new Date(savedAt).toLocaleString('fr-FR')}
+            Archive personnelle · Consultation en lecture seule{' '}
+            {savedAt && `· Enregistrée le ${new Date(savedAt).toLocaleString('fr-FR')}`}
           </p>
         )}
         {archiveId === null && active?.recording === 'saved' && (
@@ -588,13 +590,14 @@ function App() {
         {active && page === 'plan' && !busy && (
           <div className="layout">
             <Schedule run={active} open={open} />
-            <Overview run={active} open={open} />
+            <Overview run={active} open={open} archived={archiveId !== null} />
           </div>
         )}
         {active && page === 'trace' && (
           <Observability
             run={active}
             initial={tab}
+            archived={archiveId !== null}
             diagnostic={cfg?.diagnostic}
           />
         )}

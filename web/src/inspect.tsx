@@ -111,11 +111,18 @@ function Trace({ step: s, index }: { step: Step; index: number }) {
     </details>
   )
 }
+function executionLabel(run: Mission, archived: boolean) {
+  if (run.origin === 'replay') return 'Rejeu hors ligne'
+  return archived ? 'Exécution originale en direct' : 'En direct'
+}
+
 export function Overview({
   run,
   open,
+  archived,
 }: {
   run: Mission
+  archived: boolean
   open: (tab: string) => void
 }) {
   const total = run.usage.tokens_in + run.usage.tokens_out
@@ -155,9 +162,7 @@ export function Overview({
           {run.mode === 'standard' ? <Zap size={14} /> : <Bot size={14} />}{' '}
           {modeName(run.mode)}
         </span>
-        <span className="subtle">
-          {run.origin === 'replay' ? 'Rejeu hors ligne' : 'En direct'}
-        </span>
+        <span className="subtle">{executionLabel(run, archived)}</span>
       </div>
       <div className="metrics">
         {entries.map(({ Icon, k, v }) => (
@@ -188,7 +193,20 @@ export function Overview({
             (t) => t.status === 'error' || t.status === 'warning',
           )
           return (
-            <button key={name} onClick={() => open('timeline')}>
+            <button
+              key={name}
+              onClick={() => open('timeline')}
+              title={
+                err
+                  ? matched
+                      .filter(
+                        (t) => t.status === 'warning' || t.status === 'error',
+                      )
+                      .map((t) => t.summary)
+                      .join(' · ')
+                  : undefined
+              }
+            >
               <i className={err ? 'alert' : ''}>
                 {err ? <CircleAlert size={14} /> : <Check size={12} />}
               </i>
@@ -303,10 +321,12 @@ function RecordedChoice({ record: r }: { record: Diagnostic }) {
 export function Observability({
   run,
   initial,
+  archived,
   diagnostic,
 }: {
   run: Mission
   initial: string
+  archived: boolean
   diagnostic?: Diagnostic
 }) {
   const [view, setView] = useState(initial)
@@ -323,8 +343,8 @@ export function Observability({
           <p>
             {modeName(run.mode)} ·{' '}
             {run.origin === 'replay'
-              ? 'Rejeu du ' + day(run.recorded_at, true)
-              : 'En direct'}{' '}
+              ? 'Rejeu hors ligne du ' + day(run.recorded_at, true)
+              : executionLabel(run, archived)}{' '}
             · Mission <code>{run.id}</code>
           </p>
         </div>
