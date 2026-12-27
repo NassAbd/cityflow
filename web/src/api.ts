@@ -95,6 +95,7 @@ export interface Mission {
   tool_calls: number
   cache_hits: number
   usage: Usage
+  recording?: 'saved' | 'failed' | null
   recorded_usage: Usage | null
   activated: boolean
   recovered: boolean
@@ -121,7 +122,10 @@ export interface Mission {
   calendar_url: string | null
 }
 async function read<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, { ...init, signal: AbortSignal.timeout(15000) })
+  const res = await fetch(path, {
+    ...init,
+    signal: AbortSignal.timeout(15000),
+  })
   if (!res.ok)
     throw new Error(
       (await res.json().catch(() => ({}))).detail ||
@@ -129,6 +133,10 @@ async function read<T>(path: string, init?: RequestInit): Promise<T> {
     )
   return res.json()
 }
+export const archive = (key: string) =>
+  read<{ saved_at: string; result: Mission }>(
+    '/api/archives/' + encodeURIComponent(key),
+  )
 export const config = () => read<Config>('/api/config')
 export async function plan(
   input: MissionInput,

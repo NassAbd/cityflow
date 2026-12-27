@@ -29,6 +29,7 @@ import {
 } from 'lucide-react'
 import {
   config,
+  archive,
   plan,
   type Config,
   type Origin,
@@ -217,6 +218,10 @@ function Schedule({
 }
 
 function App() {
+  const [archiveId] = useState(() =>
+    new URLSearchParams(location.search).get('mission'),
+  )
+  const [savedAt, setSavedAt] = useState('')
   const [cfg, setCfg] = useState<Config>()
   const [page, setPage] = useState<Page>('plan')
   const [tab, setTab] = useState('timeline')
@@ -261,6 +266,16 @@ function App() {
     }
   }
   useEffect(() => {
+    if (archiveId !== null) {
+      void archive(archiveId)
+        .then(({ result, saved_at }) => {
+          setRuns([result])
+          setSavedAt(saved_at)
+        })
+        .catch(() => setError('Cette archive locale est indisponible.'))
+        .finally(() => setBusy(false))
+      return
+    }
     void config()
       .then((c) => {
         setCfg(c)
@@ -286,7 +301,7 @@ function App() {
       document.removeEventListener('pointerdown', close)
       document.removeEventListener('keydown', esc)
     }
-  }, [])
+  }, [archiveId])
   useEffect(() => {
     if (confirm) dialog.current?.showModal()
     else dialog.current?.close()
@@ -320,70 +335,95 @@ function App() {
             CityFlow
           </button>
           <nav>
-            {pages.map(({ key, label, Icon }) => (
-              <button
-                key={key}
-                disabled={(!active && key !== 'plan') || busy}
-                className={page === key ? 'sel' : ''}
-                onClick={() => (key === 'trace' ? open('timeline') : nav(key))}
-              >
-                <Icon size={17} />
-                {label}
-              </button>
-            ))}
+            {pages
+              .filter((p) => !archiveId || p.key !== 'compare')
+              .map(({ key, label, Icon }) => (
+                <button
+                  key={key}
+                  disabled={(!active && key !== 'plan') || busy}
+                  className={page === key ? 'sel' : ''}
+                  onClick={() =>
+                    key === 'trace' ? open('timeline') : nav(key)
+                  }
+                >
+                  <Icon size={17} />
+                  {label}
+                </button>
+              ))}
           </nav>
-          <div className="popup sourceMenu">
-            <button
-              className="source"
-              disabled={busy}
-              onClick={() => toggle('source')}
-              aria-expanded={menu === 'source'}
-            >
-              <i className={origin} />
-              {origin === 'replay' ? 'Démo hors ligne' : 'En direct'}{' '}
-              <ChevronDown size={15} />
-            </button>
-            {menu === 'source' && (
-              <div className="popover right-0">
-                <button
-                  onClick={() => {
-                    setOrigin('replay')
-                    setMenu('')
-                    nav('plan')
-                  }}
-                >
-                  <Database />
-                  <span>
-                    Démo hors ligne
-                    <small>Deux parcours enregistrés, sans crédits.</small>
-                  </span>
-                  {origin === 'replay' && <Check />}
-                </button>
-                <button
-                  onClick={() => {
-                    setOrigin('live')
-                    setMenu('')
-                    nav('plan')
-                  }}
-                >
-                  <Wifi />
-                  <span>
-                    En direct
-                    <small>
-                      {cfg?.services.nebius.ready
-                        ? 'Accès local configuré. Crédits requis.'
-                        : cfg?.services.nebius.reason || 'Connexion requise'}
-                    </small>
-                  </span>
-                  {origin === 'live' && <Check />}
-                </button>
-              </div>
-            )}
-          </div>
+          {archiveId !== null ? (
+            <a href="/">Nouvelle demande</a>
+          ) : (
+            <div className="popup sourceMenu">
+              <button
+                className="source"
+                disabled={busy}
+                onClick={() => toggle('source')}
+                aria-expanded={menu === 'source'}
+              >
+                <i className={origin} />
+                {origin === 'replay' ? 'Démo hors ligne' : 'En direct'}{' '}
+                <ChevronDown size={15} />
+              </button>
+              {menu === 'source' && (
+                <div className="popover right-0">
+                  <button
+                    onClick={() => {
+                      setOrigin('replay')
+                      setMenu('')
+                      nav('plan')
+                    }}
+                  >
+                    <Database />
+                    <span>
+                      Démo hors ligne
+                      <small>Deux parcours enregistrés, sans crédits.</small>
+                    </span>
+                    {origin === 'replay' && <Check />}
+                  </button>
+                  <button
+                    onClick={() => {
+                      setOrigin('live')
+                      setMenu('')
+                      nav('plan')
+                    }}
+                  >
+                    <Wifi />
+                    <span>
+                      En direct
+                      <small>
+                        {cfg?.services.nebius.ready
+                          ? 'Accès local configuré. Crédits requis.'
+                          : cfg?.services.nebius.reason || 'Connexion requise'}
+                      </small>
+                    </span>
+                    {origin === 'live' && <Check />}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </header>
       <main className="wrap">
-        {page === 'plan' && (
+        {archiveId !== null && (
+          <p className="notice">
+            Archive personnelle · Lecture seule{' '}
+            {savedAt && new Date(savedAt).toLocaleString('fr-FR')}
+          </p>
+        )}
+        {archiveId === null && active?.recording === 'saved' && (
+          <a className="notice" href={'?mission=' + active.id}>
+            Ouvrir la mission enregistrée
+          </a>
+        )}
+        {active?.recording === 'failed' && (
+          <p className="notice warn">
+            Enregistrement local impossible. La mission reste consultable
+            pendant cette session.
+          </p>
+        )}
+        {archiveId === null && page === 'plan' && (
           <>
             <section className="hero">
               <img className="sky" src="/paris.svg" alt="" />

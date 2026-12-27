@@ -205,3 +205,45 @@ test('inspect the isolated Tavily diagnostic without spending credits', async ({
   await expect(page.getByText('search_official · exposition')).toBeVisible()
   expect(missions).toHaveLength(1)
 })
+
+test('live mode reads backend eligibility without submitting a live mission', async ({
+  page,
+  missions,
+}) => {
+  await page
+    .getByRole('button', { name: 'Démo hors ligne', exact: true })
+    .click()
+  await page.getByRole('button', { name: /En direct/ }).click()
+  await expect(
+    page.getByRole('button', { name: 'En direct', exact: true }),
+  ).toBeVisible()
+  await expect(generate(page)).toBeDisabled()
+  expect(missions).toHaveLength(1)
+})
+
+test('an archive link opens the observed timeline without submitting a mission', async ({
+  page,
+  missions,
+}) => {
+  const trace = JSON.parse(
+    await readFile('../validation/phase1.1/E-agentic/trace.json', 'utf8'),
+  )
+  const key = trace.id
+  await page.route('**/api/archives/' + key, (route) =>
+    route.fulfill({
+      json: {
+        saved_at: '2026-12-27T09:00:00Z',
+        result: trace,
+      },
+    }),
+  )
+  const before = missions.length
+  await page.goto('/?mission=' + key)
+  await expect(page.getByText(/Archive personnelle/)).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Exécution interrompue' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Observabilité', exact: true }).click()
+  await expect(generate(page)).toHaveCount(0)
+  expect(missions).toHaveLength(before)
+})

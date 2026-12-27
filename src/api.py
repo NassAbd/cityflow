@@ -1,4 +1,4 @@
-"""Loopback-only API. Jobs are held in memory; no user prompt is persisted."""
+"""Loopback-only API. Active jobs are held in memory. Live sessions can archive completed results."""
 
 import json
 import time
@@ -13,6 +13,7 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from src import manual_records
 from src.flow import EXAMPLES, ROOT, execute
 from src.providers import MODEL, Providers
 from src.schema import Request as MissionRequest
@@ -94,16 +95,48 @@ def process(job: Job, request: MissionRequest) -> None:
             with lock:
                 job.snapshot = state
 
+    result: Result | None = None
+    raw = None
     try:
         result, raw = execute(job.snapshot.id, request, update)
+    finally:
+        if result is None:
+            with lock:
+                result = job.snapshot.model_copy(deep=True)
+            result.status = "error"
+            result.message = "Impossible de terminer la mission. Vérifiez la configuration locale."
+        try:
+            if manual_records.save(result, raw):
+                result.recording = "saved"
+        except (OSError, ValueError):
+            result.recording = "failed"
         with lock:
             job.calendar = raw
             job.snapshot = result
-    finally:
-        with lock:
-            if job.snapshot.status == "running":
-                job.snapshot.status = "error"
-                job.snapshot.message = "Impossible de terminer la mission. Vérifiez la configuration locale."
+
+
+@app.get("/api/archives/{key}")
+def archive(key: str) -> manual_records.Snapshot:
+    try:
+        return manual_records.load(key)
+    except (OSError, ValueError):
+        raise HTTPException(404, "Archive locale indisponible.") from None
+
+
+@app.get("/api/archives/{key}/calendar")
+def archived_calendar(key: str) -> Response:
+    result = archive(key).result
+    if result.status != "success" or not result.calendar_url:
+        raise HTTPException(404, "Calendrier indisponible.")
+    try:
+        raw = (manual_records.folder(key) / "plan.ics").read_bytes()
+    except OSError:
+        raise HTTPException(404, "Calendrier indisponible.") from None
+    return Response(
+        raw,
+        media_type="text/calendar",
+        headers={"Content-Disposition": f'attachment; filename="cityflow-{key}.ics"'},
+    )
 
 
 def expire() -> None:

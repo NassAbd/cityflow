@@ -1,4 +1,4 @@
-.PHONY: install build demo run check test
+.PHONY: install build demo run budget check test
 
 install:
 	uv sync --locked
@@ -11,8 +11,11 @@ build:
 demo:
 	env UV_NO_ENV_FILE=1 NEBIUS_API_KEY= TAVILY_API_KEY= uv run --locked --offline uvicorn src.api:app --host 127.0.0.1 --port 8000
 
+budget:
+	uv run --locked --offline --env-file .env python -m src.budget
+
 run:
-	uv run --locked --offline --env-file .env python -m src.serve
+	umask 077 && uv run --locked --offline --env-file .env python -m src.serve
 
 check:
 	uv run --locked --offline ty check

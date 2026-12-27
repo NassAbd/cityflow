@@ -37,14 +37,22 @@ def main() -> None:
     if not os.getenv("NEBIUS_API_KEY"):
         raise SystemExit("Clé Nebius absente. Lancez le serveur avec le fichier privé.")
     if budget.reserve("nebius")["calls"] == 0:
-        raise SystemExit("Plafond Nebius atteint. Lancez la démonstration avec make demo.")
+        raise SystemExit(
+            "Plafond Nebius atteint. Lancez la démonstration avec make demo."
+        )
     os.environ.update(attest(input))
+    os.environ.setdefault("CITYFLOW_RECORD_LIVE", "1")
     status = Providers().local_status()
     if not status["nebius"]["ready"]:
         raise SystemExit(status["nebius"]["reason"])
     if not status["tavily"]["ready"]:
         print(status["tavily"]["reason"])
-    uvicorn.run("src.api:app", host="127.0.0.1", port=8000, access_log=False)
+    uvicorn.run(
+        "src.api:app",
+        host="127.0.0.1",
+        port=int(os.getenv("CITYFLOW_PORT", "8000")),
+        access_log=False,
+    )
 
 
 if __name__ == "__main__":

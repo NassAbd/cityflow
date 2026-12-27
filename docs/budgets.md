@@ -1,15 +1,17 @@
 # Provider budgets
 
-CityFlow runs one provider session per mission. Its local ledger starts with the reservations carried over through the end of Phase 1.1. These figures are conservative upper bounds. The usage counters in a mission describe only the requests made during that mission.
+## Independent installations
 
-| Resource | Overall cap | Opening reservations | Opening headroom | Per mission |
-| --- | ---: | ---: | ---: | ---: |
-| Nebius credit value | $0.15 | $0.1053386 | $0.0446614 | Limited by available credit and reserved tokens |
-| Nebius generations | 245 | 245 | 0 | 9 |
-| Nebius tokens | 1,400,000 | 972,602 | 427,398 | 65,000 |
-| Tavily Basic actions | 30 | 24 | 6 | 4 |
+The private SQLite registry belongs to one installation. New registries start with zero spent in every dimension. Keep the same registry when upgrading or using the same account. Separate copies cannot coordinate concurrent spending on shared keys. Historical benchmark data never seeds a new ledger.
 
-The first exhausted limit wins. The ten manual generations approved after Phase 1 have been consumed. Model and quota metadata requests are separate from generation and search usage. A reservation remains spent after a failed request, including a timeout, since the provider may already have processed it.
+| Resource | Default cumulative ceiling for a fresh install | Per mission |
+| --- | ---: | ---: |
+| Nebius credit value | $0.04 | Limited by available credit and reserved tokens |
+| Nebius generations | 30 | 9 |
+| Nebius tokens | 200,000 | 65,000 |
+| Tavily Basic actions | 6 | 4 |
+
+The first exhausted limit wins. Set optional ceilings in `.env` before first use. On an existing registry, unspecified settings preserve each stored ceiling and configured decreases persist. Each attempted generation, search or extraction retains its reservation even if the request times out. Model catalog and quota checks produce no generations or searches.
 
 ## Local and remote checks
 
@@ -37,7 +39,7 @@ The account holder must confirm that billing beyond existing credits is disabled
 
 - `NEBIUS_API_KEY` supplies the credential to the server process.
 - `NEBIUS_GRANT_ONLY=1` attests that the account cannot bill beyond the grant.
-- `NEBIUS_GRANT_USD` is the current verified balance in US dollars. Only half of it can cover new reservations. With $0.15 verified, the allowable cumulative amount is the smaller of $0.15 and $0.1053386 + $0.075.
+- `NEBIUS_GRANT_USD` is the current verified balance in US dollars. Only half of it can cover new reservations. The server anchors that allowance to the amount already reserved when the attestation is first validated. All concurrent missions and workers reuse that opening balance. The cumulative financial ceiling still applies.
 - `NEBIUS_CHECKED_AT` must be a timezone-aware ISO timestamp from the last hour. A future timestamp fails validation.
 - `NEBIUS_GRANT_EXPIRES` must specify a timezone-aware expiry more than two minutes away. Use `no-expiry` only for confirmed non-expiring credits.
 - `NEBIUS_INPUT_USD_PER_M` and `NEBIUS_OUTPUT_USD_PER_M` default to the two model rates above.
@@ -48,7 +50,7 @@ Before sending a request, CityFlow reserves the UTF-8 byte length of its seriali
 
 The server requires `TAVILY_API_KEY` and checks the account and key quotas through the usage endpoint. It accepts a free or Researcher plan with zero pay-as-you-go usage. The pay-as-you-go limit must be zero. A null limit requires the explicit `TAVILY_PAYGO_OFF=1` attestation after checking the account settings. Missing quota fields, paid plans and insufficient balances stop the request.
 
-A quota check is cached for up to 60 seconds within a mission only if both applicable remaining quotas cover the entire 30-credit campaign. A key change or a change to the attestation invalidates this cache. Each Basic action reserves one credit, including an extraction whose reported cost can be zero. `tavily_reserved` counts these reservations and `tavily_credits` sums reported usage. Search targets paris.fr. Extraction accepts one canonical Paris municipal event page at a time.
+A quota check is cached for up to 60 seconds within a mission only if both applicable remaining quotas cover the remaining local Tavily allowance. A key change or a change to the attestation invalidates this cache. Each Basic action reserves one credit, including an extraction whose reported cost can be zero. `tavily_reserved` counts these reservations and `tavily_credits` sums reported usage. Search targets paris.fr. Extraction accepts one canonical Paris municipal event page at a time.
 
 ## Per-mission limits and timeouts
 
@@ -81,8 +83,12 @@ Run the offline checks with `uv run --locked pytest -q tests/test_providers.py`.
 
 ## Manual session
 
-The original development ceiling of 235 generations was reached with six MVP calls. The account holder then approved **ten more for manual local testing**. The SQLite ceiling for generations was updated once to 245, preserving every reservation. All financial, token and Tavily caps stayed in force. Phase 1.1 subsequently used the ten generations and reserved four additional Tavily units. These end balances seed new installations. Existing personal ledgers stay local and remain authoritative. Keep the same working copy for live trials.
+Use `make budget` to inspect cumulative reservations and ceilings locally. `make run` reads the project-root `.env`, checks for remaining generations and requests a fresh one-hour billing attestation. Confirm your free credits, their expiry and that both accounts block paid overages. The service checks model visibility and search quota before the applicable remote requests.
 
-`make run` reads the project-root `.env` and checks generation headroom before requesting a fresh one-hour billing attestation. With the current cap it stops before any remote request. Use `make demo` to replay the recorded missions.
+An existing owner can extend the call count only after verifying the grant and approving a specific new total. The following command expects the previously stored ceiling and refuses stale or repeated changes. Replace both placeholders with whole numbers. If you have an explicit `CITYFLOW_MAX_CALLS` setting in your private file, adjust it to the authorized total first. The command preserves consumption, the monetary ceiling, Tavily units and all per-mission limits.
+
+```sh
+uv run --locked --offline --env-file .env python -m src.budget --raise-calls PREVIOUS_CEILING APPROVED_TOTAL
+```
 
 The optional loop controls default to five decisions and 40 tool executions per mission. Respectively, `CITYFLOW_MAX_ITERATIONS` and `CITYFLOW_MAX_TOOLS` limit these counts. Public timeouts default to 10 seconds per operation via `CITYFLOW_PARIS_TIMEOUT` and `CITYFLOW_IGN_TIMEOUT`. The client allows one to fifteen seconds. The public cache retains Paris responses for ten minutes and IGN responses for 24 hours. API credentials and user prompts are excluded from this cache. Tavily page content stays in memory during the mission. CityFlow keeps only the relevant projected facts in the mission output.

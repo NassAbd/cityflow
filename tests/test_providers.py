@@ -1,6 +1,7 @@
 """Offline checks. All credentials, remote usage and completions here are synthetic."""
 
 import json
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 
@@ -28,10 +29,19 @@ QUOTA = {
 def offline(tmp_path, monkeypatch):
     monkeypatch.setattr(budget, "LEDGER", tmp_path / "test.sqlite3")
     # Simulate the opening of the manual trials in an isolated ledger.
-    opening = {"usd": 1_007_894, "calls": 235, "tokens": 932_390, "credits": 20}
-    for metric, spent in opening.items():
-        maximum, _, variable = budget.LIMITS[metric]
-        monkeypatch.setitem(budget.LIMITS, metric, (maximum, spent, variable))
+    with sqlite3.connect(budget.LEDGER) as db:
+        db.execute(
+            "CREATE TABLE budget(metric TEXT PRIMARY KEY, spent INTEGER NOT NULL, ceiling INTEGER NOT NULL)"
+        )
+        db.executemany(
+            "INSERT INTO budget VALUES(?,?,?)",
+            [
+                ("usd", 1_007_894, 1_500_000),
+                ("calls", 235, 245),
+                ("tokens", 932_390, 1_400_000),
+                ("credits", 20, 30),
+            ],
+        )
     for name in providers.ENV_VARS:
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(

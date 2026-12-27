@@ -98,6 +98,7 @@ class Result(BaseModel):
     tool_calls: int = 0
     cache_hits: int = 0
     usage: Usage = Usage()
+    recording: Literal["saved", "failed"] | None = None
     recorded_usage: Usage | None = None
     activated: bool = False
     recovered: bool = False

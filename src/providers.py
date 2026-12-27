@@ -33,7 +33,7 @@ ENV_VARS = (
     "NEBIUS_OUTPUT_USD_PER_M",
     "TAVILY_API_KEY",
     "TAVILY_PAYGO_OFF",
-    *(v[2] for v in budget.LIMITS.values()),
+    *(v[1] for v in budget.LIMITS.values()),
     *("CITYFLOW_MISSION_" + name for name in MISSION_CAPS),
     *(f"CITYFLOW_{name.upper()}_TIMEOUT" for name in TIMEOUTS),
 )
@@ -104,10 +104,9 @@ def _grant() -> int:
         raise Blocked("Contrôle du compte périmé ou expiration imminente.")
     if (g.input_rate, g.output_rate) != (Decimal("0.1"), Decimal("0.3")):
         raise Blocked("Les tarifs Nebius doivent être vérifiés.")
-    # Keep half the verified grant untouched, in addition to the cumulative study cap.
-    maximum, carry_over, _ = budget.LIMITS["usd"]
+    # Keep half the verified grant untouched, in addition to the cumulative local cap.
     new_allowance = int(min(g.amount, Decimal(1)) * budget.USD_UNITS / 2)
-    return min(maximum, carry_over + new_allowance)
+    return budget.attested_grant(g.checked.isoformat(), new_allowance)
 
 
 def _nebius_request(key: str, body: dict | None) -> dict:
@@ -256,9 +255,9 @@ class Providers:
             ):
                 available = _quota(self._request(service, key, "usage"))
                 self._web_key = signature
-                # Only cache when the account could cover the entire local study.
+                # Only cache when the account could cover all remaining local reservations.
                 self._web_verified_until = time.monotonic() + (
-                    60 if available >= 30 else 0
+                    60 if available >= remaining["credits"] else 0
                 )
         return remaining
 
