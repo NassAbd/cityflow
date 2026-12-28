@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Activity,
@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Bot,
   CalendarDays,
   Check,
   ChevronDown,
@@ -16,8 +15,6 @@ import {
   Database,
   Download,
   Footprints,
-  GitCompare,
-  Hourglass,
   Layers3,
   LoaderCircle,
   MapPin,
@@ -25,7 +22,6 @@ import {
   Route,
   Sparkles,
   Wifi,
-  Zap,
 } from 'lucide-react'
 import {
   config,
@@ -33,20 +29,18 @@ import {
   plan,
   type Config,
   type Origin,
-  type Mode,
   type Mission,
   type MissionInput,
   type Segment,
 } from './api'
-import { clock, day, duration, distance, minutes, modeName } from './format'
-import { Compare, Observability, Overview, ProofLink } from './inspect'
+import { clock, day, duration, distance, minutes } from './format'
+import { Observability, Overview, ProofLink } from './inspect'
 import './styles.css'
 
-type Page = 'plan' | 'trace' | 'compare'
+type Page = 'plan' | 'trace'
 const pages = [
   { key: 'plan', label: 'Planificateur', Icon: Route },
   { key: 'trace', label: 'Observabilité', Icon: Activity },
-  { key: 'compare', label: 'Comparer', Icon: GitCompare },
 ] as const
 const exampleNames = ['Deux sorties culturelles', 'Un concert en soirée']
 function EventCard({ e, open }: { e: Segment; open: () => void }) {
@@ -226,36 +220,25 @@ function App() {
   const [page, setPage] = useState<Page>('plan')
   const [tab, setTab] = useState('timeline')
   const [origin, setOrigin] = useState<Origin>('replay')
-  const [mode, setMode] = useState<Mode>('standard')
   const [prompt, setPrompt] = useState('')
   const [menu, setMenu] = useState('')
   const [busy, setBusy] = useState(true)
   const [progress, setProgress] = useState<Mission>()
-  const [runs, setRuns] = useState<Mission[]>([])
+  const [active, setActive] = useState<Mission>()
   const [error, setError] = useState('')
   const [original, setOriginal] = useState<MissionInput>()
-  const [confirm, setConfirm] = useState<MissionInput>()
-  const dialog = useRef<HTMLDialogElement>(null)
-  const active = runs[0]
   const dirty =
-    original &&
-    (original.prompt !== prompt ||
-      original.mode !== mode ||
-      original.origin !== origin)
-  async function launch(input: MissionInput, compare = false) {
+    original && (original.prompt !== prompt || original.origin !== origin)
+  async function launch(input: MissionInput) {
     setBusy(true)
     setError('')
     setProgress(undefined)
     setMenu('')
-    setConfirm(undefined)
     try {
       const r = await plan(input, setProgress)
-      if (compare) setRuns((old) => [old[0], r])
-      else {
-        setOriginal(input)
-        setRuns([r])
-        setPage('plan')
-      }
+      setOriginal(input)
+      setActive(r)
+      setPage('plan')
       setCfg(await config())
     } catch {
       setError(
@@ -269,7 +252,7 @@ function App() {
     if (archiveId !== null) {
       void archive(archiveId)
         .then(({ result, saved_at }) => {
-          setRuns([result])
+          setActive(result)
           setSavedAt(saved_at)
         })
         .catch(() => setError('Cette archive locale est indisponible.'))
@@ -281,7 +264,7 @@ function App() {
         setCfg(c)
         const prompt = c.examples[0].prompt
         setPrompt(prompt)
-        void launch({ prompt, mode: 'standard', origin: 'replay' })
+        void launch({ prompt, mode: 'agentic', origin: 'replay' })
       })
       .catch(() => {
         setBusy(false)
@@ -302,10 +285,6 @@ function App() {
       document.removeEventListener('keydown', esc)
     }
   }, [archiveId])
-  useEffect(() => {
-    if (confirm) dialog.current?.showModal()
-    else dialog.current?.close()
-  }, [confirm])
   const nav = (p: Page) => {
     setMenu('')
     setPage(p)
@@ -314,16 +293,6 @@ function App() {
   const open = (t: string) => {
     setTab(t)
     nav('trace')
-  }
-  const compare = () => {
-    if (original) {
-      const input: MissionInput = {
-        ...original,
-        mode: original.mode === 'standard' ? 'agentic' : 'standard',
-      }
-      if (input.origin === 'live') setConfirm(input)
-      else void launch(input, true)
-    }
   }
   const toggle = (s: string) => setMenu((x) => (x === s ? '' : s))
   return (
@@ -335,21 +304,17 @@ function App() {
             CityFlow
           </button>
           <nav>
-            {pages
-              .filter((p) => !archiveId || p.key !== 'compare')
-              .map(({ key, label, Icon }) => (
-                <button
-                  key={key}
-                  disabled={(!active && key !== 'plan') || busy}
-                  className={page === key ? 'sel' : ''}
-                  onClick={() =>
-                    key === 'trace' ? open('timeline') : nav(key)
-                  }
-                >
-                  <Icon size={17} />
-                  {label}
-                </button>
-              ))}
+            {pages.map(({ key, label, Icon }) => (
+              <button
+                key={key}
+                disabled={(!active && key !== 'plan') || busy}
+                className={page === key ? 'sel' : ''}
+                onClick={() => (key === 'trace' ? open('timeline') : nav(key))}
+              >
+                <Icon size={17} />
+                {label}
+              </button>
+            ))}
           </nav>
           {archiveId !== null ? (
             <a className="outline headerAction" href="/">
@@ -411,7 +376,8 @@ function App() {
         {archiveId !== null && (
           <p className="notice">
             Archive personnelle · Consultation en lecture seule{' '}
-            {savedAt && `· Enregistrée le ${new Date(savedAt).toLocaleString('fr-FR')}`}
+            {savedAt &&
+              `· Enregistrée le ${new Date(savedAt).toLocaleString('fr-FR')}`}
           </p>
         )}
         {archiveId === null && active?.recording === 'saved' && (
@@ -440,7 +406,7 @@ function App() {
                   onSubmit={(e) => {
                     e.preventDefault()
                     if (!busy && prompt.trim().length > 2)
-                      void launch({ prompt, origin, mode })
+                      void launch({ prompt, origin, mode: 'agentic' })
                   }}
                 >
                   <textarea
@@ -452,26 +418,6 @@ function App() {
                     maxLength={900}
                   />
                   <div className="formbar">
-                    <div className="selector" aria-label="Mode d’exécution">
-                      {(['standard', 'agentic'] as const).map((m) => (
-                        <button
-                          key={m}
-                          type="button"
-                          disabled={busy}
-                          className={mode === m ? 'sel' : ''}
-                          onClick={() => setMode(m)}
-                          aria-pressed={mode === m}
-                          title={
-                            m === 'standard'
-                              ? 'Replis fixes'
-                              : 'Expérimental · choix d’outils si nécessaire'
-                          }
-                        >
-                          {m === 'standard' ? <Zap /> : <Bot />}
-                          {modeName(m)}
-                        </button>
-                      ))}
-                    </div>
                     <div className="popup examples">
                       <button
                         type="button"
@@ -556,7 +502,7 @@ function App() {
             {dirty && active && !busy && (
               <div className="notice">
                 <Orbit />
-                Résultat précédent · {modeName(active.mode)} ·{' '}
+                Résultat précédent ·{' '}
                 {active.origin === 'live' ? 'En direct' : 'Rejeu hors ligne'}.
                 Générez pour appliquer les changements.
               </div>
@@ -601,14 +547,6 @@ function App() {
             diagnostic={cfg?.diagnostic}
           />
         )}
-        {active && page === 'compare' && original && (
-          <Compare
-            prompt={original.prompt}
-            runs={runs}
-            start={compare}
-            busy={busy}
-          />
-        )}
         <footer>
           <span>
             <MapPin size={14} /> Paris · Europe/Paris
@@ -631,25 +569,6 @@ function App() {
           </div>
         </footer>
       </main>
-      <dialog ref={dialog} onClose={() => setConfirm(undefined)}>
-        <Hourglass />
-        <h2>Confirmer la comparaison</h2>
-        <p>
-          Cette action lance une autre mission en direct. Les plafonds de
-          crédits et de requêtes s’appliquent à nouveau.
-        </p>
-        <div className="flex gap-2">
-          <button className="outline" onClick={() => setConfirm(undefined)}>
-            Annuler
-          </button>
-          <button
-            className="primary"
-            onClick={() => confirm && void launch(confirm, true)}
-          >
-            Continuer <ArrowRight size={16} />
-          </button>
-        </div>
-      </dialog>
     </>
   )
 }

@@ -41,7 +41,7 @@ test('the first demo produces a sourced walk and downloads its five calendar ent
   missions,
 }) => {
   expect(missions).toHaveLength(1)
-  expect(missions[0]).toMatchObject({ origin: 'replay', mode: 'standard' })
+  expect(missions[0]).toMatchObject({ origin: 'replay', mode: 'agentic' })
   await expect(page.getByRole('article')).toHaveCount(2)
   await expect(
     page.getByRole('heading', { name: /Café littéraire/ }),
@@ -110,7 +110,7 @@ test('inspect source evidence, unknown capacity and the actual tool trace', asyn
   expect(missions).toHaveLength(1)
 })
 
-test('changing the example and opening comparison wait for explicit execution', async ({
+test('a second example runs the hybrid workflow only on submission', async ({
   page,
   missions,
 }) => {
@@ -128,23 +128,13 @@ test('changing the example and opening comparison wait for explicit execution', 
   await expect(
     page.getByRole('heading', { name: 'Auditions 26-27' }),
   ).toBeVisible()
-  await page.getByRole('button', { name: 'Comparer', exact: true }).click()
-  const launch = page.getByRole('button', { name: 'Lancer en mode Agentique' })
-  await expect(launch).toBeVisible()
-  expect(missions).toHaveLength(2)
-  await launch.click()
+  await expect(page.getByRole('navigation').getByRole('button')).toHaveCount(2)
+  await expect(page.getByRole('button', { name: 'Comparer' })).toHaveCount(0)
   await expect(
-    page.getByText('Contraintes respectées', { exact: true }),
-  ).toHaveCount(2)
-  await expect(page.getByText('Auditions 26-27', { exact: true })).toHaveCount(
-    2,
-  )
-  expect(missions).toHaveLength(3)
-  expect(missions[2]).toEqual({ ...missions[1], mode: 'agentic' })
-  await page.getByRole('button', { name: 'Planificateur' }).click()
-  await page.getByRole('button', { name: 'Comparer', exact: true }).click()
-  await expect(launch).toHaveCount(0)
-  expect(missions).toHaveLength(3)
+    page.getByRole('button', { name: 'Standard', exact: true }),
+  ).toHaveCount(0)
+  expect(missions).toHaveLength(2)
+  expect(missions[1].mode).toBe('agentic')
 })
 
 test('a custom offline prompt cannot reuse the previous plan or calendar', async ({
@@ -171,7 +161,7 @@ test.describe('mobile layout', () => {
     hasTouch: true,
     isMobile: true,
   })
-  test('the schedule, evidence and comparison fit the viewport', async ({
+  test('the schedule, evidence and timeline fit the viewport', async ({
     page,
   }) => {
     const fits = async () => {
@@ -185,10 +175,7 @@ test.describe('mobile layout', () => {
     await page.getByRole('button', { name: 'Séance vérifiée' }).first().click()
     await expect(page.getByText('Capture historique')).toBeVisible()
     await fits()
-    await page.getByRole('button', { name: 'Comparer', exact: true }).click()
-    await expect(
-      page.getByRole('button', { name: 'Lancer en mode Agentique' }),
-    ).toBeVisible()
+    await page.getByRole('button', { name: 'Chronologie' }).click()
     await fits()
   })
 })

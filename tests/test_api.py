@@ -35,7 +35,7 @@ def test_local_dashboard_and_file(monkeypatch):
             if result["status"] != "running":
                 break
             sleep(0.01)
-        assert result["status"] == "success" and result["mode"] == "standard"
+        assert result["status"] == "success" and result["mode"] == "agentic"
         resp = c.get(result["calendar_url"])
         assert b"BEGIN:VCALENDAR" in resp.content
         assert "attachment" in resp.headers["content-disposition"]

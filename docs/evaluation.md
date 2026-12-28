@@ -1,10 +1,10 @@
-# Historical benchmark results
+# Evaluation
 
 **The fixed workflow B matched both agentic workflows on the 20 final requests.** Each returned 15 valid plans, handled four of five requests requiring a refusal or clarification, and solved all 12 cases that required extra information. B made one model call per mission. C averaged 5.50 calls and D averaged 2.05.
 
 All three missed F18. The shared extraction turned one dance performance into two goals and added a 60-minute minimum. The guard stopped the mission before the conflicting schedules could be examined. This counted as a failure even though the system avoided confirming an unsupported event.
 
-## Reproduce the tables
+## Reproduce the synthetic benchmark tables
 
 From the repository root, run the following command.
 
@@ -45,14 +45,26 @@ The API cost estimate uses the recorded Phase 0.2 prices of USD 0.10 per million
 
 Both files contain CityFlow's own measurements and scores from 26 December 2026 UTC. They contain synthetic case IDs, categorical outcomes, boolean judgments and numeric measurements. Prompts, provider messages, event listings, personal data and private credentials are excluded. The source reports specify no separate open-data license for these benchmark exports. References to model providers identify the evaluation environment. No model weights or third-party event databases are distributed in these CSVs.
 
-| Included data | Original internal report | Transformation |
-|---|---|---|
-| [Phase 0.1](../datasets/phase-0.1.csv) | `cityflow-phase0.1/reports/benchmark.csv` | 60 measurements, LF line endings |
-| [Phase 0.2](../datasets/phase-0.2.csv) | `cityflow-phase0.2/reports/benchmark.csv` | 120 measurements, free-text reason and trigger removed, LF line endings |
+The two [local-model](../datasets/phase-0.1.csv) and [hosted-model](../datasets/phase-0.2.csv) tables contain 60 and 120 arm-level measurements respectively.
 
-SHA-256 of the included files, in the same order as the table.
+## Live trials and offline replay
 
-```text
-484582809fc82a6b099847810c73a24b809ae9c3a7927bbe44dfe5095fdc7877  datasets/phase-0.1.csv
-02ba469faea57f94c77228eeaf6c7e1015569687a6d37ff0b8f3e476b2c1f333  datasets/phase-0.2.csv
+The first MVP trials yielded two calendars. An unsupported request and two truncated or incomplete interpretations stopped before planning. The two successful runs used deterministic transitions. Captured inputs and failed outcomes are indexed in the [record catalogue](../records/README.md).
+
+The next study paired Standard and Hybrid on four real requests. Both produced a calendar on A by reading another page deterministically. On E the hybrid policy made two actual Tavily decisions without confirming an additional time. No further calendars appeared. Each arm used its own real inference. Shared REST caches can affect latency. A supplementary restrictive case used a historic catalogue and a synthetic model. It is excluded from the eight live outcomes.
+
+Run these from the repository root after installation:
+
+```sh
+uv run --locked --offline python -m src.benchmark
+PYTHONPATH=. uv run --locked --offline python validation/phase1.1/replay.py
+uv run --locked --offline python validation/phase1.1/audit.py
 ```
+
+Replay compares decisions, final segments and calendars with recorded outputs. The audit reconciles trace metrics with recorded per-mission reservation deltas and historical UI readouts. It rewrites [results.csv](../validation/phase1.1/results.csv) deterministically. Absolute account totals have been removed from the public inputs. The paired requests and expected constraints are in [cases.json](../validation/phase1.1/cases.json).
+
+## First documented autonomous recovery
+
+A subsequent personal live mission succeeded after the model chose the second catalogue page. The first page supplied the literary event. The jazz session needed for the eventual itinerary came from the second. The independent validator accepted the plan and all five exported intervals matched the original trace. The orange validation indicator preserves the first failed solver attempt. The final validation step succeeded.
+
+The [published trace extract](../records/recovery.json) contains selected operational fields and source links. The screenshots in the README use the original read-only archive. This is a retrospective case study. The full personal archive stays local and there was no paired Standard run on that request.

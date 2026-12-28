@@ -32,3 +32,9 @@ Keep the complete notices from `web/public/licenses.txt` with every distributed 
 | [Feather-derived icons](https://lucide.dev/license) | © 2013–present Cole Bemis | Included in `lucide-react` · MIT |
 
 Keep the fonts under the OFL and include their copyright and licence texts. The OFL prohibits selling the fonts by themselves. Preserve the ISC and MIT notices with the bundled icons. Refresh the notices when upgrading packages.
+
+## Portfolio screenshots and trace extract
+
+The three images in `docs/images/` show CityFlow's own interface rendering a saved mission recorded on 27 December 2026 UTC. The public event names, session times and venue facts come from Ville de Paris. Walking estimates use IGN. [Selected events and municipal links](../records/recovery.json) · [Paris catalogue and licence](https://www.data.gouv.fr/datasets/que-faire-a-paris-evenements-et-activites) · [IGN BD TOPO®](https://www.data.gouv.fr/datasets/bd-topo-r) · [Base Adresse Nationale](https://www.data.gouv.fr/datasets/base-adresse-nationale)
+
+The extract retains selected original trace fields and public occurrence identifiers. Its catalogue-derived fields retain the ODbL notice. The screenshots use the application's original illustrations and bundled fonts and icons.

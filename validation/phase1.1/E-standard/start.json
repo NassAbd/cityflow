@@ -1,23 +1,4 @@
 {
   "id": "8bbfef50f6964a0a8cda5ab200763ce2",
-  "utc": "2026-12-27T08:08:23.046552+00:00",
-  "balances": {
-    "usd": [
-      1048823,
-      1500000
-    ],
-    "calls": [
-      244,
-      245
-    ],
-    "tokens": [
-      968639,
-      1400000
-    ],
-    "credits": [
-      22,
-      30
-    ]
-  },
-  "prompt": "Le 9 janvier 2027, je veux une exposition puis un concert gratuits à Paris. Je pars de Châtelet à 8 h et je rentre à Châtelet au plus tard à 23 h, uniquement à pied."
+  "utc": "2026-12-27T08:08:23.046552+00:00"
 }

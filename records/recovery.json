@@ -1,0 +1,131 @@
+{
+  "id": "15de475b3b8646a39f7cee825a13bb80",
+  "origin": "live",
+  "mode": "agentic",
+  "status": "success",
+  "activated": true,
+  "recovered": true,
+  "trigger": "Aucun enchaînement compatible",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "time_ms": 3080,
+  "tool_calls": 11,
+  "usage": {
+    "calls": 2,
+    "tokens_in": 778,
+    "tokens_out": 87,
+    "cost_usd": 0.0001039,
+    "tavily_credits": 0,
+    "tavily_reserved": 0
+  },
+  "steps": [
+    {
+      "tool": "search_events",
+      "status": "ok",
+      "summary": "100 fiches consultées, 40 séances correspondant aux thèmes.",
+      "action": "",
+      "alternatives": [],
+      "params": {
+        "jour": "2027-01-15",
+        "page": 1,
+        "taille": 100
+      }
+    },
+    {
+      "tool": "verify_event",
+      "status": "ok",
+      "summary": "3 admissibles sur 40. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "action": "",
+      "alternatives": [],
+      "params": {}
+    },
+    {
+      "tool": "solve_schedule",
+      "status": "warning",
+      "summary": "Pas de combinaison compatible. trajet réseau manquant, séance manquée ou chevauchement",
+      "action": "",
+      "alternatives": [],
+      "params": {
+        "séances": 3,
+        "trajets": 3
+      }
+    },
+    {
+      "tool": "select_tool",
+      "status": "ok",
+      "summary": "Lire une autre page du catalogue municipal",
+      "action": "next_page",
+      "alternatives": [
+        "Lire une autre page du catalogue municipal · 2",
+        "Vérifier la fiche officielle de la séance ciblée · 128852",
+        "Arrêter si aucune piste utile ne subsiste · end"
+      ],
+      "params": {
+        "itération": 1,
+        "cible": "2"
+      }
+    },
+    {
+      "tool": "search_events",
+      "status": "ok",
+      "summary": "58 fiches consultées, 23 séances correspondant aux thèmes.",
+      "action": "",
+      "alternatives": [],
+      "params": {
+        "jour": "2027-01-15",
+        "page": 2,
+        "taille": 100
+      }
+    },
+    {
+      "tool": "verify_event",
+      "status": "ok",
+      "summary": "5 admissibles sur 63. Vérification du lieu, de l’heure locale, du prix, du public et de l’accès.",
+      "action": "",
+      "alternatives": [],
+      "params": {}
+    },
+    {
+      "tool": "solve_schedule",
+      "status": "ok",
+      "summary": "1 combinaison(s) réalisable(s). Sélection selon les préférences et la marche.",
+      "action": "",
+      "alternatives": [],
+      "params": {
+        "séances": 5,
+        "trajets": 5
+      }
+    },
+    {
+      "tool": "validate_plan",
+      "status": "ok",
+      "summary": "Aucun chevauchement. Budget nul, durée, marges et échéance de retour respectés.",
+      "action": "",
+      "alternatives": [],
+      "params": {}
+    },
+    {
+      "tool": "export_calendar",
+      "status": "ok",
+      "summary": "5 entrées relues, heures locales et identifiants vérifiés.",
+      "action": "",
+      "alternatives": [],
+      "params": {
+        "fuseau": "Europe/Paris"
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "129382-0",
+      "start": "2027-01-15T15:00:00+01:00",
+      "end": "2027-01-15T18:00:00+01:00",
+      "url": "https://www.paris.fr/evenements/jazz-master-class-romain-pilon-et-concert-129382"
+    },
+    {
+      "id": "127528-0",
+      "start": "2027-01-15T19:00:00+01:00",
+      "end": "2027-01-15T20:30:00+01:00",
+      "url": "https://www.paris.fr/evenements/un-pieu-a-soi-virginia-woolf-regarde-buffy-rencontre-avec-ivan-berquiez-127528"
+    }
+  ]
+}

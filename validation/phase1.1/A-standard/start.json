@@ -1,23 +1,4 @@
 {
   "id": "d80cbb3edf1246b78d5f8ba75a1faec4",
-  "utc": "2026-12-27T08:07:10.291796+00:00",
-  "balances": {
-    "usd": [
-      1030736,
-      1500000
-    ],
-    "calls": [
-      240,
-      245
-    ],
-    "tokens": [
-      952232,
-      1400000
-    ],
-    "credits": [
-      20,
-      30
-    ]
-  },
-  "prompt": "Le samedi 6 février 2027, propose-moi deux activités culturelles gratuites à Paris. Départ de Châtelet à 9 h et retour à Châtelet au plus tard à 22 h. Je marche uniquement."
+  "utc": "2026-12-27T08:07:10.291796+00:00"
 }

@@ -86,8 +86,7 @@ h2 {
   line-height: 1.3;
 }
 h2 svg,
-.footnote svg,
-.compareInput svg {
+.footnote svg {
   color: var(--purple);
 }
 h3 {
@@ -248,11 +247,9 @@ textarea:focus-visible {
   outline: 0;
 }
 .formbar,
-.selector,
 .primary,
 .outline,
 .examples button,
-.selector button,
 .softButton,
 .price,
 .place,
@@ -275,14 +272,7 @@ textarea:focus-visible {
   gap: 16px;
   margin-top: 12px;
 }
-.selector {
-  border-radius: 11px;
-  background: #f3f3f9;
-  padding: 4px;
-  gap: 1px;
-}
-.examples button,
-.selector button {
+.examples button {
   font-size: 0.865rem;
   letter-spacing: -0.013em;
   font-weight: 590;
@@ -290,19 +280,9 @@ textarea:focus-visible {
   gap: 6px;
   min-height: 34px;
 }
-.selector button {
-  padding: 0 12px;
-  border-radius: 8px;
-}
-.examples svg,
-.selector svg {
+.examples svg {
   width: 16px;
   height: 16px;
-}
-.selector .sel {
-  background: #fff;
-  box-shadow: 0 1px 5px #29294f24;
-  color: var(--purple);
 }
 .primary,
 .outline,
@@ -401,8 +381,7 @@ textarea:focus-visible {
   align-items: start;
   gap: 22px;
 }
-.panel,
-dialog {
+.panel {
   background: white;
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -738,8 +717,7 @@ time small {
   white-space: nowrap;
 }
 .notice,
-.loading,
-.compareInput {
+.loading {
   margin: 20px 0;
   padding: 19px;
   border-radius: 14px;
@@ -963,53 +941,6 @@ code {
   color: var(--muted);
   margin-top: 6px;
 }
-.compareInput {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  background: white;
-  color: var(--ink);
-}
-.compareInput p {
-  margin-top: 4px;
-  color: var(--muted);
-}
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  margin: 50px 0;
-  text-align: center;
-}
-.empty > svg {
-  color: var(--purple);
-}
-.compAct {
-  display: flex;
-  gap: 9px;
-  color: var(--green);
-  font-size: 0.9rem;
-  margin: 14px 0;
-}
-dialog {
-  max-width: min(400px, 90%);
-  margin: auto;
-  padding: 26px;
-  box-shadow: 0 12px 90px #17183225;
-}
-dialog::backdrop {
-  background: #23203d66;
-}
-dialog h2,
-dialog p {
-  margin: 14px 0;
-}
-dialog p {
-  line-height: 1.65;
-  font-size: 0.95rem;
-  color: var(--muted);
-}
 .sky {
   object-fit: cover;
   object-position: right bottom;
@@ -1035,9 +966,6 @@ dialog p {
   }
   .formbar {
     gap: 12px;
-  }
-  .selector button {
-    padding: 0 10px;
   }
   .formbar .primary {
     padding: 0 12px;
@@ -1071,9 +999,6 @@ dialog p {
   }
   .formbar {
     gap: 9px;
-  }
-  .selector button {
-    padding: 0 8px;
   }
   .formbar .primary {
     font-size: 0.865rem;
@@ -1164,9 +1089,6 @@ dialog p {
   .formbar .primary {
     padding: 0 12px;
   }
-  .selector button {
-    padding: 0 10px;
-  }
 }
 @media (max-width: 780px) {
   .top .wrap {
@@ -1247,12 +1169,7 @@ dialog p {
     width: 100%;
     font-size: 0.93rem;
   }
-  .selector button {
-    padding: 0 8px;
-    gap: 4px;
-  }
-  .examples button,
-  .selector button {
+  .examples button {
     font-size: 0.78rem;
   }
   .examples > button > svg:first-child,
@@ -1260,7 +1177,8 @@ dialog p {
     display: none;
   }
   .examples .popover {
-    right: 0;
+    left: 0;
+    right: auto;
     width: min(280px, 78vw);
   }
   textarea {
@@ -1391,12 +1309,6 @@ dialog p {
 @media (max-width: 387px) {
   .formbar {
     gap: 6px;
-  }
-  .selector button {
-    padding: 0 6px;
-  }
-  .selector svg {
-    display: none;
   }
   .logo {
     font-size: 1.27rem;

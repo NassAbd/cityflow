@@ -32,7 +32,7 @@ def main():
         after = read(folder / "end.json")
         assert d["id"] == before["id"] and d["id"] not in ids
         ids.add(d["id"])
-        delta = {k: v[0] - before["balances"][k][0] for k, v in after.items()}
+        delta = after["reserved_delta"]
         assert delta["calls"] == u["calls"] and delta["credits"] == u["tavily_reserved"]
         assert (u["tokens_in"] + 3 * u["tokens_out"]) / 1e7 == u["cost_usd"]
         assert delta["tokens"] >= u["tokens_in"] + u["tokens_out"]

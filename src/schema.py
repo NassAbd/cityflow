@@ -22,7 +22,7 @@ Status = Literal[
 class Request(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     prompt: str = Field(min_length=3, max_length=900)
-    mode: Mode = "standard"
+    mode: Mode = "agentic"
     origin: Origin = "replay"
 
 

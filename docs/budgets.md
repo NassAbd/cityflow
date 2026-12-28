@@ -38,7 +38,7 @@ An omitted cumulative limit is unbounded. Zero blocks the corresponding resource
 | `CITYFLOW_NEBIUS_TIMEOUT` | 30 seconds per network operation |
 | `CITYFLOW_TAVILY_TIMEOUT` | 20 seconds per network operation |
 
-The hybrid loop defaults to five decisions and 40 tool executions. Its controls are `CITYFLOW_MAX_ITERATIONS` and `CITYFLOW_MAX_TOOLS`. Repeated actions are rejected. Paris Data and IGN default to a 10-second network timeout each. Public response caching and provider retry controls apply to both execution modes.
+The hybrid loop defaults to five decisions and 40 tool executions. Its controls are `CITYFLOW_MAX_ITERATIONS` and `CITYFLOW_MAX_TOOLS`. Repeated actions are rejected. Paris Data and IGN default to a 10-second network timeout each. The deterministic path and the conditional agent loop share public-response caching and provider retry controls.
 
 SQLite reserves every attempt before sending it. A transaction checks the configured limits and increments all affected counters together. A failed request retains its reservation. An HTTP 429 or timeout pauses the affected provider across missions. Credit and quota refusals stop the corresponding operation and appear in the trace. There is no automatic top-up or automatic inference retry.
 
